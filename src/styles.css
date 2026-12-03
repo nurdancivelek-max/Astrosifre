@@ -64,6 +64,11 @@
   --color-advice-foreground: var(--advice-foreground);
   --font-sans: "Manrope", sans-serif;
   --font-display: "Sora", sans-serif;
+  --font-baroque: "Cinzel", serif;
+  --font-serif-italic: "Cormorant Garamond", serif;
+  --color-night: var(--night);
+  --color-night-foreground: var(--night-foreground);
+  --color-gold-bright: var(--gold-bright);
 }
 
 :root {
@@ -105,6 +110,11 @@
   --sidebar-ring: oklch(0.62 0.1 80);
   --gradient-sky: radial-gradient(ellipse at top, oklch(0.93 0.04 85) 0%, oklch(0.975 0.012 85) 60%);
   --gradient-gold: linear-gradient(135deg, oklch(0.55 0.1 75), oklch(0.68 0.11 85));
+  --night: oklch(0.17 0.04 275);
+  --night-foreground: oklch(0.9 0.03 85);
+  --gold-bright: oklch(0.82 0.12 85);
+  --gradient-liquid-gold: linear-gradient(180deg, oklch(0.93 0.09 90) 0%, oklch(0.8 0.13 82) 45%, oklch(0.6 0.11 70) 100%);
+  --shadow-gold-halo: 0 0 30px -4px color-mix(in oklab, var(--gold-bright) 55%, transparent);
   --shadow-glow: 0 10px 40px -14px color-mix(in oklab, var(--primary) 40%, transparent);
 }
 
@@ -159,3 +169,9 @@
   background-clip: text;
   color: transparent;
 }
+@utility text-liquid-gold {
+  background-image: var(--gradient-liquid-gold);
+  background-clip: text;
+  color: transparent;
+}
+@utility shadow-gold-halo { box-shadow: var(--shadow-gold-halo); }
