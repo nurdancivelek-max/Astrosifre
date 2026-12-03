@@ -20,6 +20,7 @@ export type Database = {
           created_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -38,6 +39,7 @@ export type Database = {
           referred_id: string
           referrer_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           referred_id: string
@@ -67,6 +69,7 @@ export type Database = {
           tier: string
           timezone: string
         }
+        ComputedFields: never
         Insert: {
           analyst_code?: string
           birth_date: string
@@ -114,6 +117,7 @@ export type Database = {
           timezone: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           birth_date: string
           birth_time: string
@@ -156,6 +160,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           birth_date: string
           birth_time?: string | null
