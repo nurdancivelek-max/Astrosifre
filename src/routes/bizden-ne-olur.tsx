@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { calculateCompositeChart, type CompositeChart, type CircularArc } from "@/lib/composite";
+import { formatDeg, PLANETS } from "@/lib/astro";
 import { PlaceSearch } from "@/components/PlaceSearch";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,18 +14,29 @@ const EMPTY: Person = { name: "", date: "", time: "", unknown: false, place: nul
 function missing(p: Person): string[] {
   const m: string[] = [];
   if (!p.date) m.push("doğum tarihi");
+  else {
+    const parsed = new Date(`${p.date}T12:00:00Z`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date) || !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== p.date) m.push("geçerli doğum tarihi");
+  }
   if (!p.unknown && !p.time) m.push("doğum saati (ya da “bilmiyorum”)");
   if (!p.place) m.push("doğum yeri");
+  else {
+    try {
+      if (!p.place.timezone || !Number.isFinite(p.place.latitude) || !Number.isFinite(p.place.longitude)) throw new Error();
+      new Intl.DateTimeFormat("tr-TR", { timeZone: p.place.timezone }).format();
+    } catch { m.push("saat dilimi bilinen doğum yeri"); }
+  }
+  if (!p.unknown && p.time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(p.time)) m.push("geçerli doğum saati");
   return m;
 }
 
 function PersonCard({ id, label, v, set, err }: { id: string; label: string; v: Person; set: (p: Person) => void; err?: string[] }) {
   const [editPlace, setEditPlace] = useState(false);
   return (
-    <div className={`rounded-2xl border bg-card/80 p-4 shadow-sm md:p-5 ${err?.length ? "border-destructive/60" : "border-primary/30"}`}>
+    <div className={`min-w-0 rounded-2xl border bg-card/80 p-4 shadow-sm md:p-5 ${err?.length ? "border-destructive/60" : "border-primary/30"}`}>
       <h2 className="mb-3 font-display text-lg font-semibold">{label}</h2>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className="grid gap-1.5 sm:col-span-2">
+      <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid min-w-0 gap-1.5 sm:col-span-2">
           <Label htmlFor={`${id}-name`}>İsim veya takma ad <span className="text-muted-foreground">(isteğe bağlı)</span></Label>
           <Input id={`${id}-name`} value={v.name} onChange={(e) => set({ ...v, name: e.target.value })} />
         </div>
@@ -38,12 +52,12 @@ function PersonCard({ id, label, v, set, err }: { id: string; label: string; v: 
             Doğum saatimi bilmiyorum
           </label>
         </div>
-        <div className="grid gap-1.5 sm:col-span-2">
+        <div className="grid min-w-0 gap-1.5 sm:col-span-2">
           <Label>Doğum yeri (şehir / ilçe)</Label>
           {v.place && !editPlace ? (
             <div className="flex items-center justify-between rounded-md border border-primary/40 bg-primary/5 px-3 py-2 text-sm">
-              <span className="truncate">📍 {v.place.name}</span>
-              <button type="button" className="ml-2 shrink-0 text-xs font-semibold text-primary" onClick={() => setEditPlace(true)}>Değiştir</button>
+              <span className="min-w-0 truncate">📍 {v.place.name}</span>
+              <Button type="button" variant="ghost" size="sm" className="ml-2 shrink-0" onClick={() => { set({ ...v, place: null }); setEditPlace(true); }}>Değiştir</Button>
             </div>
           ) : (
             <PlaceSearch value={null} onChange={(p) => { set({ ...v, place: p }); setEditPlace(false); }} />
@@ -69,51 +83,50 @@ export const Route = createFileRoute("/bizden-ne-olur")({
   component: CompositePage,
 });
 
-function DemoBadge({ label = "DEMO · Örnek veri" }: { label?: string }) {
-  return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-primary/50 bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-primary">
-      ✦ {label}
-    </span>
-  );
+function arcLabel(arc: CircularArc) {
+  return `${formatDeg(arc.startLon)} → ${formatDeg(arc.endLon)} (yay ${arc.arcLength.toFixed(2)}°)`;
 }
 
-const DEMO_PLANETS = [
-  { glyph: "☉", title: "Composite Güneş", role: "İlişkinin amacı ve kimliği", sign: "Aslan", deg: "18° 42′" },
-  { glyph: "☽", title: "Composite Ay", role: "Duygusal güven ve ortak kalp dili", sign: "Yengeç", deg: "04° 15′" },
-  { glyph: "♀", title: "Composite Venüs", role: "Sevginin ifadesi, romantik çekim", sign: "Terazi", deg: "22° 10′" },
-  { glyph: "♂", title: "Composite Mars", role: "Tutku, ortak eylem, kriz yönetimi", sign: "Akrep", deg: "11° 50′" },
-];
-
-const DEMO_THEMES = [
-  { name: "Duygusal Bağ & Romantizm", v: 86 },
-  { name: "Zihinsel Uyum & İletişim", v: 72 },
-  { name: "Tutku & Çekim", v: 91 },
-  { name: "Gelecek & Ortak Kararlar", v: 65 },
-  { name: "Sürtüşme Riski", v: 28 },
-];
-
-const DEMO_WEEK = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
+const ASPECT_MEANINGS: Record<number, string> = {
+  0: "Bu iki gezegenin temsil ettiği konular birlikte ve yoğun biçimde öne çıkar.",
+  60: "Bu iki gezegenin konuları arasında geliştirilebilecek bir iş birliği teması vardır.",
+  90: "Bu iki gezegenin konuları arasında farklı ihtiyaçları dengeleme teması öne çıkar.",
+  120: "Bu iki gezegenin konuları arasında akış ve birbirini destekleme teması öne çıkar.",
+  180: "Bu iki gezegenin konuları arasında karşılıklı ihtiyaçları uzlaştırma teması öne çıkar.",
+};
 
 function CompositePage() {
   const [a, setA] = useState<Person>(EMPTY);
   const [b, setB] = useState<Person>(EMPTY);
-  const [shown, setShown] = useState(false);
+  const [result, setResult] = useState<CompositeChart | null>(null);
+  const [error, setError] = useState("");
   const [errs, setErrs] = useState<{ a?: string[]; b?: string[] }>({});
-  const timeUnknown = a.unknown || b.unknown;
 
+  const updateA = (p: Person) => { setA(p); setResult(null); setError(""); setErrs({}); };
+  const updateB = (p: Person) => { setB(p); setResult(null); setError(""); setErrs({}); };
   const solve = () => {
+    setResult(null);
+    setError("");
     const ea = missing(a), eb = missing(b);
     setErrs({ a: ea, b: eb });
-    if (ea.length || eb.length) { setShown(false); return; }
-    setShown(true);
-    setTimeout(() => document.getElementById("sonuc")?.scrollIntoView({ behavior: "smooth" }), 50);
+    if (ea.length || eb.length || !a.place || !b.place) return;
+    try {
+      const chart = calculateCompositeChart(
+        { date: a.date, time: a.unknown ? null : a.time, timeZone: a.place.timezone, lat: a.place.latitude, lon: a.place.longitude },
+        { date: b.date, time: b.unknown ? null : b.time, timeZone: b.place.timezone, lat: b.place.latitude, lon: b.place.longitude },
+      );
+      if (chart.timezoneFallback || chart.planets.some((p) => !Number.isFinite(p.lon))) throw new Error();
+      setResult(chart);
+      setTimeout(() => document.getElementById("sonuc")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }), 50);
+    } catch {
+      setError("Hesaplama tamamlanamadı. Doğum tarihlerini, saatlerini ve seçtiğiniz yerleri kontrol edip yeniden deneyin.");
+    }
   };
 
   return (
     <div className="mx-auto max-w-5xl px-4 pb-28 pt-3 md:py-12">
       {/* Başlık */}
       <header className="text-center">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-primary">✦ KOD: VEGA</span>
         <h1 className="mt-1.5 font-display text-3xl font-bold md:mt-3 md:text-5xl">
           Bizden <span className="text-gold">Ne Olur?</span>
         </h1>
@@ -124,105 +137,86 @@ function CompositePage() {
 
       {/* Form */}
       <div className="mt-5 grid gap-4 md:mt-8 md:grid-cols-2 md:gap-5">
-        <PersonCard id="a" label="1. Kişi · Sen" v={a} set={setA} err={errs.a} />
-        <PersonCard id="b" label="2. Kişi · O" v={b} set={setB} err={errs.b} />
+        <PersonCard id="a" label="1. Kişi · Sen" v={a} set={updateA} err={errs.a} />
+        <PersonCard id="b" label="2. Kişi · O" v={b} set={updateB} err={errs.b} />
       </div>
 
       <div className="mt-6 text-center">
-        <button
+        <Button
           type="button"
           onClick={solve}
-          className="w-full rounded-full bg-primary px-8 py-3.5 font-display font-semibold text-primary-foreground shadow-glow transition sm:w-auto"
+          size="lg"
+          className="h-auto w-full whitespace-normal px-8 py-3.5 font-display font-semibold sm:w-auto"
         >
           ✦ İlişkinin Şifresini Çöz
-        </button>
+        </Button>
         <p className="mt-2 text-xs text-muted-foreground">
-          Bilgiler yalnızca bu ekranda kullanılır; hiçbir yere kaydedilmez veya gönderilmez.
+          Doğum bilgileri bu cihazda hesaplanır ve kaydedilmez. Şehir aramasında yalnızca yazdığınız yer adı arama hizmetine gönderilir.
         </p>
       </div>
 
-      {shown && (
-        <div id="sonuc" className="mt-10 grid scroll-mt-20 gap-8">
-          <div className="rounded-xl border border-primary/40 bg-primary/5 p-4 text-center text-sm">
-            <strong>Bu ekran tasarım önizlemesidir.</strong> Aşağıdaki burçlar, yüzdeler ve haftalık akış girdiğiniz bilgilerden hesaplanmamıştır; tamamı örnek (demo) veridir.
-          </div>
-
-          {timeUnknown && (
-            <div className="rounded-xl border border-border bg-card/70 p-4 text-sm text-muted-foreground">
-              <strong className="text-foreground">Doğum saati bilinmiyor:</strong> Hesaplamada öğlen 12:00 kullanılır. Bu, gerçek doğum saatiniz değildir;
-              yalnızca hesaplama için seçilmiş yaklaşık bir saattir ve sonuçlar <em>yaklaşık</em> kabul edilmelidir.
-              Genel bir bilgi olarak Ay bir günde ortalama 12–15° ilerler; bu nedenle Composite Ay konumu gün içinde belirgin şekilde değişebilir, Ay burcu bile farklı çıkabilir.
-              Gerçek sapma aralığı yalnızca hesaplama yapıldığında gösterilecektir.
+      {error && <p role="alert" className="mt-4 text-center text-sm text-destructive">{error}</p>}
+      {result && (
+        <div id="sonuc" className="mt-10 grid scroll-mt-20 gap-8" aria-live="polite">
+          <header className="border-b border-primary/30 pb-4 text-center">
+            <h2 className="font-display text-2xl font-semibold">İlişkinin Kozmik Kimliği</h2>
+            <p className="mt-2 break-words text-sm text-muted-foreground">{a.name.trim() || "1. Kişi"} &amp; {b.name.trim() || "2. Kişi"}</p>
+          </header>
+          {!result.isExact && (
+            <div className="border-l-2 border-primary bg-primary/5 p-4 text-sm text-muted-foreground">
+              <strong className="text-foreground">Doğum saati bilinmiyor:</strong> Saat bilgisi olmayan kişi için 12:00 yalnızca yaklaşık referanstır, gerçek doğum saati değildir.
+              Aşağıdaki olası aralıklar, doğum gününün 00:00–23:59 arasındaki gezegen hareketi örneklenerek hesaplanmıştır; kesin sınır garantisi değildir.
+              Ay’ın değişimi sabit bir sapmayla değil, o güne ait hesaplamayla gösterilir.
             </div>
           )}
-
-          {/* Composite kimlik kartı */}
-          <section className="rounded-2xl border border-primary/40 bg-card p-6 shadow-glow">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-2xl font-semibold">İlişkinin Kozmik Kimliği</h2>
-              <DemoBadge />
-            </div>
-            <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
-              {DEMO_PLANETS.map((p) => (
-                <div key={p.title} className="rounded-xl border border-border bg-background/60 p-4 text-center">
-                  <div className="text-3xl text-gold">{p.glyph}</div>
-                  <div className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">{p.title}</div>
-                  <div className="mt-1 flex flex-wrap items-baseline justify-center gap-x-1.5">
-                    <span className="font-display text-lg font-semibold">{p.sign}</span>
-                    <span className="font-display text-sm tabular-nums text-gold">{p.deg}</span>
-                  </div>
-                  <div className="text-[10px] uppercase tracking-wider text-primary">demo derece</div>
-                  <p className="mt-1 text-xs text-muted-foreground">{p.role}</p>
-                  {timeUnknown && p.title === "Composite Ay" && (
-                    <p className="mt-2 text-[11px] font-semibold text-primary">Yaklaşık yerleşim</p>
+          <section aria-label="Composite gezegen konumları">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {result.planets.map((p) => (
+                <article key={p.key} className="min-w-0 rounded-lg border border-border bg-card p-4">
+                  <div className="text-3xl text-gold" aria-hidden="true">{p.glyph}</div>
+                  <h3 className="mt-2 text-sm font-semibold">Composite {p.name}</h3>
+                  {p.timeUnknown ? (
+                    <div className="mt-2 space-y-2 text-sm">
+                      <p className="font-semibold text-primary">Yaklaşık · Olası aralık</p>
+                      <p>{p.possibleArc ? arcLabel(p.possibleArc) : "Güvenilir konum aralığı bulunamadı."}</p>
+                      {p.alternateArc && <p>Alternatif aralık: {arcLabel(p.alternateArc)}</p>}
+                      {p.arcCrossesOpposition && <p className="text-xs text-muted-foreground">180° karşıtlık geçişi: iki orta nokta dalı mümkündür.</p>}
+                    </div>
+                  ) : (
+                    <div className="mt-2 space-y-2 text-sm">
+                      <p className="font-display text-lg font-semibold text-gold">{formatDeg(p.lon)}</p>
+                      {p.isOppositionAmbiguous && <p className="text-xs text-muted-foreground">180° karşıtlık: tek bir orta nokta seçilemez.</p>}
+                      {p.alternateMidpoint !== undefined && <p>Alternatif: {formatDeg(p.alternateMidpoint)}</p>}
+                    </div>
                   )}
-                </div>
+                </article>
               ))}
             </div>
+            <p className="mt-4 text-sm text-muted-foreground">Bu Composite hesaplaması gezegen orta noktalarını kapsar; yükselen ve evler hesaplanmaz.</p>
           </section>
 
-          {/* Temalar */}
-          <section className="rounded-2xl border border-border bg-card/80 p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-2xl font-semibold">İlişki Temaları</h2>
-              <DemoBadge />
-            </div>
-            <p className="mt-1 text-xs text-muted-foreground">Yüzdeler yalnızca görsel örnektir; gerçek bir uyum puanı değildir.</p>
-            <ul className="mt-5 grid gap-4">
-              {DEMO_THEMES.map((t) => (
-                <li key={t.name}>
-                  <div className="flex justify-between text-sm">
-                    <span>{t.name}</span>
-                    <span className="text-muted-foreground">%{t.v} (demo)</span>
+          <section className="border-t border-border pt-6">
+            <h2 className="font-display text-2xl font-semibold">İlişki Temaları ve Açılar</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Gezegenler arasındaki hesaplanan majör açılar. Açıklamalar astrolojik sembolizmdir; uyum yüzdesi veya ilişkinin geleceğine dair kesin hüküm değildir.</p>
+            {!result.isExact && <p className="mt-2 text-sm text-primary">Açılar 12:00 referansına bağlıdır; gerçek doğum saatinde değişebilir veya hiç oluşmayabilir.</p>}
+            <ul className="mt-5 divide-y divide-border">
+              {result.aspects.map((aspect) => (
+                <li key={`${aspect.a}-${aspect.b}`} className="py-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-semibold">{PLANETS.find((p) => p.key === aspect.a)?.name} {aspect.type.glyph} {PLANETS.find((p) => p.key === aspect.b)?.name} · {aspect.type.name}</h3>
+                    <span className="text-sm tabular-nums text-primary">{aspect.isApproximate ? "Referans orb" : "Orb"}: {aspect.orb.toFixed(2)}°</span>
                   </div>
-                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-muted">
-                    <div className="h-full rounded-full bg-primary/70" style={{ width: `${t.v}%` }} />
-                  </div>
+                  {!aspect.isApproximate && !aspect.hasAmbiguousPlanet && <p className="mt-1 text-sm text-muted-foreground">{ASPECT_MEANINGS[aspect.type.angle]}</p>}
+                  {aspect.isApproximate && <p className="mt-1 text-sm text-muted-foreground">Yaklaşık · Saat belirsizliğinden hesaplanan azami orb sapması: {aspect.maxOrbDeviation.toFixed(2)}°. Bu açı tüm olası saatler için doğrulanmış değildir.</p>}
+                  {aspect.hasAmbiguousPlanet && <p className="mt-1 text-sm text-muted-foreground">Orta nokta belirsizliği var; açı olası dallardan birine aittir. {aspect.alternate ? `Alternatif dal: ${aspect.alternate.type.name}, orb ${aspect.alternate.orb.toFixed(2)}°.` : "Alternatif dalda majör açı bulunmuyor."}</p>}
                 </li>
               ))}
             </ul>
+            {result.aspects.length === 0 && <p className="mt-4 text-sm text-muted-foreground">Kullanılan orb sınırlarında majör açı bulunamadı; bu, ilişkinin uyumsuz olduğu anlamına gelmez.</p>}
           </section>
-
-          {/* Haftalık */}
-          <section className="rounded-2xl border border-border bg-card/80 p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-2xl font-semibold">Bu Hafta Biz</h2>
-              <DemoBadge label="DEMO · Çok yakında" />
-            </div>
-            <div className="mt-4 rounded-xl border border-primary/30 bg-primary/5 p-4">
-              <div className="text-xs uppercase tracking-wider text-muted-foreground">Örnek öne çıkan açı</div>
-              <div className="mt-1 font-semibold">Transit Venüs △ Composite Ay</div>
-              <p className="mt-1 text-sm text-muted-foreground">Bu metin örnektir; haftalık transitler henüz hesaplanmıyor.</p>
-            </div>
-            <div className="mt-4 grid grid-cols-7 gap-1.5">
-              {DEMO_WEEK.map((d, i) => (
-                <div key={d} className="rounded-lg border border-border bg-background/60 py-3 text-center">
-                  <div className="text-xs text-muted-foreground">{d}</div>
-                  <div className={`mx-auto mt-2 h-2 w-2 rounded-full ${i === 2 || i === 4 ? "bg-primary" : "bg-muted"}`} />
-                </div>
-              ))}
-            </div>
-            <p className="mt-4 text-center text-sm font-semibold text-primary">Haftalık Dinamik Rapor · Premium · Çok Yakında</p>
+          <section className="border-t border-border pt-6">
+            <h2 className="font-display text-xl font-semibold">Bu Hafta Biz</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Haftalık transit raporu henüz hazır değil.</p>
           </section>
         </div>
       )}

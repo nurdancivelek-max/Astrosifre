@@ -13,3 +13,4 @@
 - Validate analysis code names in a shared browser-safe module and persist the selected code with report requests; code names are styles, not claims of human review.
 - Referral credit is granted server-side only for email-confirmed accounts under 7 days old; referral tables are service-role only so users cannot inflate counts.
 - Scope opening-page visual treatments under .homepage-light; keep tool-page tokens unchanged so homepage revisions do not restyle calculations.
+- Calculate Composite page results locally with the existing composite engine; show its uncertainty and alternatives without inventing houses, compatibility scores, or transits.

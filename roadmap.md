@@ -19,3 +19,4 @@
 
 - [x] Aydınlık ana sayfa ve üç kapı düzeni
 - [x] Bizden Ne Olur? üst ve mobil menü bağlantıları
+- [ ] Bizden Ne Olur? gerçek Composite sonuçları, saatsiz aralıklar ve ekran doğrulaması
