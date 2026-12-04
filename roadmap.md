@@ -16,3 +16,6 @@
 - [x] Raporlar 2 adımlı akış (rapor seç → analiz masası)
 - [x] 3 arkadaş davet et → premium erken erişim (sayaç + link)
 - [ ] Erken erişimi kazananlara premium raporun teslimi — premium rapor içeriği hazır olunca
+
+- [x] Aydınlık ana sayfa ve üç kapı düzeni
+- [x] Bizden Ne Olur? üst ve mobil menü bağlantıları

@@ -1,14 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowDown, ArrowUpRight, Hourglass, Heart, Sun, Compass } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { SkyToday } from "@/components/SkyToday";
-import temple from "@/assets/baroque-temple.jpg.asset.json";
+import hero from "@/assets/astrosifre-light-hero.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Astroşifre — Gökyüzünün sakladığı sırlar" },
-      { name: "description", content: "Horary, Composite ilişki haritası ve doğum saati bulucu: yıldızların kadim dilini kayıt olmadan keşfedin." },
-      { property: "og:title", content: "Astroşifre — Yıldızların kadim dili" },
-      { property: "og:description", content: "Üç kapı: Horary, Composite ve Doğum Saati Bulucu." },
+      { title: "AstroŞifre — Gökyüzü, sorularınız ve siz" },
+      {
+        name: "description",
+        content:
+          "Günün gökyüzünü, doğum haritanızı ve Horary yorumlarını keşfedin. Bizden Ne Olur? Composite deneyimini inceleyin; ücretsiz araçlar için üyelik gerekmez.",
+      },
+      { property: "og:title", content: "AstroŞifre — Gökyüzü, sorularınız ve siz" },
+      {
+        property: "og:description",
+        content: "Horary, Composite ve günün gökyüzü: kişisel keşfinize açılan üç kapı.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -16,120 +25,156 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function Divider() {
-  return (
-    <div className="mx-auto my-5 flex max-w-xs items-center gap-3 text-gold-bright" aria-hidden="true">
-      <span className="h-px flex-1 bg-gold-bright/50" />
-      <span className="text-lg">☾</span>
-      <span className="h-px flex-1 bg-gold-bright/50" />
-    </div>
-  );
-}
-
-function SectionTitle({ children }: { children: string }) {
-  return (
-    <div className="flex items-center justify-center gap-4">
-      <span className="h-px w-12 bg-gold-bright/50 sm:w-24" aria-hidden="true" />
-      <h2 className="font-baroque text-2xl font-semibold tracking-[0.12em] text-liquid-gold sm:text-3xl">{children}</h2>
-      <span className="h-px w-12 bg-gold-bright/50 sm:w-24" aria-hidden="true" />
-    </div>
-  );
-}
-
 const DOORS = [
-  { num: "I", title: "Horary", icon: "⌛", text: "Aklınızdaki tek soru, sorulduğu anın haritasıyla ele alınır.", quote: "“Arayacak mı?” sorusunun gökyüzündeki izi.", to: "/horary" as const },
-  { num: "II", title: "Composite", icon: "⚭", text: "İki haritadan doğan üçüncü harita. Sen ve ben değil, “biz” neye benziyoruz?", quote: "İlişkinin görünmeyen dinamiği.", to: "/bizden-ne-olur" as const },
-  { num: "III", title: "Doğum Saati Bulucu", icon: "☼", text: "Kayıp an gün yüzüne çıkıyor. Ezan vakti, gökyüzü ve yaşamınızın dönüm noktalarıyla doğum saatinizi arayın.", quote: "Çok yakında açılıyor.", to: null },
+  {
+    num: "01",
+    title: "Horary",
+    subtitle: "Sorunuzun an haritası",
+    icon: Hourglass,
+    text: "Aklınızdaki soruya, sorulduğu anın gökyüzünden bakın.",
+    to: "/horary" as const,
+    label: "Sorumu sor",
+  },
+  {
+    num: "02",
+    title: "Bizden Ne Olur?",
+    subtitle: "Composite ilişki haritası",
+    icon: Heart,
+    text: "İki kişinin ortak hikâyesini keşfedin. Örnek ilişki haritasını inceleyin.",
+    to: "/bizden-ne-olur" as const,
+    label: "İlişkiyi keşfet · DEMO",
+  },
+  {
+    num: "03",
+    title: "Doğum Saati Bulucu",
+    subtitle: "Kendi zamanınızın izinde",
+    icon: Sun,
+    text: "Doğum saatinizi araştırmanıza yardımcı olacak yeni bir keşif alanı.",
+    to: null,
+    label: "Çok yakında",
+  },
 ];
-
-const STEPS = [
-  { icon: "✦", title: "Sorunuzu getirin", text: "Net bir soru, net bir kapı açar." },
-  { icon: "☉", title: "Haritanız çizilsin", text: "Doğum bilgileriniz ya da sorunuzun anı, haritanın temeli olur." },
-  { icon: "☾", title: "Adımınızı seçin", text: "Yorum bir pusuladır; yürüyen sizsiniz." },
-];
-
-function DoorBody({ d }: { d: (typeof DOORS)[number] }) {
-  return (
-    <>
-      <div className="text-4xl text-gold-bright">{d.icon}</div>
-      <div className="mt-3 font-baroque text-lg text-gold-bright">{d.num}</div>
-      <h3 className="font-baroque text-xl font-semibold uppercase tracking-[0.08em] text-liquid-gold">{d.title}</h3>
-      <p className="mt-3 text-sm leading-relaxed text-night-foreground/85">{d.text}</p>
-      <p className="mt-3 font-serif-italic text-base italic text-gold-bright/90">{d.quote}</p>
-    </>
-  );
-}
 
 function Index() {
-  const doorClass = "relative flex flex-col items-center rounded-t-[999px] border-2 border-gold-bright/60 bg-night/70 px-6 pb-8 pt-14 text-center shadow-gold-halo backdrop-blur-sm transition";
   return (
-    <div>
-      <div className="bg-night text-night-foreground">
-        {/* Açılış */}
-        <section className="relative isolate overflow-hidden">
-          <img src={temple.url} alt="" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
-          <div className="absolute inset-0 -z-10 bg-linear-to-b from-night/30 via-night/40 to-night" />
-          <div className="mx-auto flex min-h-[88vh] max-w-3xl flex-col items-center justify-center px-5 pb-16 pt-40 text-center sm:pt-56">
-            <h1 className="font-baroque text-5xl font-semibold tracking-[0.06em] text-liquid-gold drop-shadow-lg sm:text-7xl">ASTROŞİFRE</h1>
-            <Divider />
-            <p className="font-serif-italic text-2xl italic text-gold-bright sm:text-3xl">Gökyüzünün sakladığı sırlar, yıldızların kadim dili.</p>
-            <p className="mt-5 max-w-lg text-sm leading-relaxed text-night-foreground/90 sm:text-base">
-              Belirsiz bir ilişkinin ortasındaysanız, haritanız size yalnızca ne olduğunu değil, hangi adımı atabileceğinizi de düşündürsün.
+    <div className="homepage-light bg-background text-foreground">
+      <section className="home-opening relative isolate overflow-hidden border-b border-border">
+        <img
+          src={hero.url}
+          alt="Fildişi zemin üzerinde altın zodyak çarkı"
+          fetchPriority="high"
+          className="home-opening-image absolute inset-0 -z-10 h-full w-full object-cover"
+        />
+        <div className="home-opening-veil absolute inset-0 -z-10" />
+        <div className="mx-auto flex min-h-[480px] max-w-6xl items-center px-5 py-14 sm:px-8 lg:min-h-[560px] lg:py-20">
+          <div className="max-w-lg">
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase text-muted-foreground">
+              <Compass className="size-4 text-primary" aria-hidden="true" /> Gökyüzü, sorularınız ve
+              siz
             </p>
-            <a href="#uc-kapi" className="mt-8 inline-flex rounded-md border-2 border-gold-bright bg-night/80 px-10 py-3 font-baroque text-lg tracking-[0.15em] text-gold-bright shadow-gold-halo transition hover:bg-gold-bright hover:text-night">
-              ŞİFREMİ AÇ
-            </a>
+            <h1 className="mt-5 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl">
+              Astro<span className="text-gold">Şifre</span>
+            </h1>
+            <p className="mt-5 text-xl leading-relaxed sm:text-2xl">
+              Kendinize açılan
+              <br />
+              göksel bir pencere.
+            </p>
+            <p className="mt-4 max-w-sm text-sm leading-7 text-muted-foreground sm:text-base">
+              Bazen bir soru, bazen bir ilişki, bazen de kendiniz. Gökyüzünün sembollerinde yeni bir
+              bakış açısı bulun.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="h-12 bg-gold text-primary-foreground">
+                <a href="#uc-kapi">
+                  Şifremi aç <ArrowDown aria-hidden="true" />
+                </a>
+              </Button>
+              <Button asChild variant="outline" className="h-12 bg-background/80">
+                <a href="#bugunun-gokyuzu">Bugünün gökyüzü</a>
+              </Button>
+            </div>
+            <p className="mt-5 text-xs text-muted-foreground">
+              Ücretsiz araçlar · Üyelik zorunlu değil
+            </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Üç Kapı */}
-        <section id="uc-kapi" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-14">
-          <SectionTitle>ÜÇ KAPI</SectionTitle>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {DOORS.map((d) =>
-              d.to ? (
-                <Link key={d.num} to={d.to} className={`${doorClass} hover:-translate-y-1 hover:border-gold-bright`}>
-                  <DoorBody d={d} />
-                </Link>
-              ) : (
-                <div key={d.num} className={`${doorClass} opacity-90`}>
-                  <span className="absolute top-5 rounded-full border border-gold-bright/60 px-3 py-0.5 text-[10px] uppercase tracking-[0.2em] text-gold-bright">Yakında</span>
-                  <DoorBody d={d} />
-                </div>
-              ),
-            )}
+      <section id="uc-kapi" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-12 sm:px-8 lg:py-16">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold uppercase text-primary">Üç kapı</p>
+            <h2 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">
+              Bugün hangi soruyla geldiniz?
+            </h2>
           </div>
-        </section>
-
-        {/* Yol Haritanız */}
-        <section className="mx-auto max-w-5xl px-5 py-14">
-          <SectionTitle>YOL HARİTANIZ</SectionTitle>
-          <div className="mt-10 grid gap-10 sm:grid-cols-3">
-            {STEPS.map((s) => (
-              <div key={s.title} className="text-center">
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-gold-bright/70 text-2xl text-gold-bright shadow-gold-halo">{s.icon}</div>
-                <h3 className="mt-4 font-baroque text-lg font-semibold text-gold-bright">{s.title}</h3>
-                <p className="mt-2 text-sm text-night-foreground/80">{s.text}</p>
+          <span className="text-sm text-muted-foreground">Keşif sizinle başlar.</span>
+        </div>
+        <div className="mt-7 grid gap-4 md:grid-cols-3">
+          {DOORS.map(({ num, title, subtitle, icon: Icon, text, to, label }) => (
+            <article
+              key={num}
+              className="flex min-w-0 flex-col rounded-lg border border-border bg-background px-6 py-7"
+            >
+              <div className="flex items-center justify-between">
+                <Icon className="size-7 text-primary" strokeWidth={1.3} aria-hidden="true" />
+                <span className="text-xs text-muted-foreground">{num}</span>
               </div>
-            ))}
-          </div>
-        </section>
+              <h3 className="mt-5 font-display text-lg font-semibold">{title}</h3>
+              <p className="mt-1 text-xs text-primary">{subtitle}</p>
+              <p className="mb-5 mt-4 text-sm leading-6 text-muted-foreground">{text}</p>
+              {to ? (
+                <Button
+                  asChild
+                  variant="link"
+                  className="mt-auto justify-between p-0 text-foreground"
+                >
+                  <Link to={to}>
+                    {label}
+                    <ArrowUpRight aria-hidden="true" />
+                  </Link>
+                </Button>
+              ) : (
+                <p className="mt-auto flex h-9 items-center text-sm text-muted-foreground">
+                  {label}
+                </p>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
 
-        {/* Kapılar yeniden açılıyor */}
-        <section className="px-5 pb-16">
-          <div className="mx-auto max-w-4xl rounded-full border-2 border-gold-bright/70 px-6 py-8 text-center shadow-gold-halo">
-            <p className="font-baroque text-2xl font-semibold tracking-[0.08em] text-liquid-gold sm:text-4xl">KAPILAR YENİDEN AÇILIYOR</p>
-            <p className="mt-2 font-serif-italic text-lg italic text-gold-bright">Astroşifre geri dönüyor. Yıldızlar yerini aldı.</p>
-          </div>
-          <p className="mx-auto mt-10 max-w-2xl text-center text-xs text-night-foreground/60">
-            Astroşifre içerikleri eğlence ve kişisel farkındalık amaçlıdır; kesin gelecek bilgisi ya da profesyonel danışmanlık yerine geçmez.
-          </p>
-        </section>
+      <div id="bugunun-gokyuzu" className="scroll-mt-24 border-y border-border bg-background">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <SkyToday />
+        </div>
       </div>
-
-      <div className="mx-auto max-w-6xl px-4">
-        <SkyToday />
-      </div>
+      <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+        <div className="grid gap-7 sm:grid-cols-3">
+          {[
+            { title: "Sorunuzu getirin", text: "Merakınız, keşfinizin başlangıcı." },
+            {
+              title: "Haritanıza bakın",
+              text: "Gökyüzünün sembollerine farklı bir açıdan yaklaşın.",
+            },
+            {
+              title: "Kendi yolunuzu seçin",
+              text: "Yorum bir pusuladır; karar her zaman sizindir.",
+            },
+          ].map((step, i) => (
+            <div key={step.title} className="border-t border-border pt-5">
+              <span className="text-xs text-primary">0{i + 1}</span>
+              <h3 className="mt-2 font-display text-base font-semibold">{step.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{step.text}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-10 max-w-3xl text-xs leading-6 text-muted-foreground">
+          AstroŞifre içerikleri eğlence ve kişisel farkındalık amaçlıdır; kesin gelecek bilgisi ya
+          da profesyonel danışmanlık yerine geçmez.
+        </p>
+      </section>
     </div>
   );
 }

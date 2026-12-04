@@ -108,12 +108,21 @@
   --sidebar-accent-foreground: oklch(0.27 0.02 55);
   --sidebar-border: oklch(0.62 0.1 80 / 28%);
   --sidebar-ring: oklch(0.62 0.1 80);
-  --gradient-sky: radial-gradient(ellipse at top, oklch(0.93 0.04 85) 0%, oklch(0.975 0.012 85) 60%);
+  --gradient-sky: radial-gradient(
+    ellipse at top,
+    oklch(0.93 0.04 85) 0%,
+    oklch(0.975 0.012 85) 60%
+  );
   --gradient-gold: linear-gradient(135deg, oklch(0.55 0.1 75), oklch(0.68 0.11 85));
   --night: oklch(0.17 0.04 275);
   --night-foreground: oklch(0.9 0.03 85);
   --gold-bright: oklch(0.82 0.12 85);
-  --gradient-liquid-gold: linear-gradient(180deg, oklch(0.93 0.09 90) 0%, oklch(0.8 0.13 82) 45%, oklch(0.6 0.11 70) 100%);
+  --gradient-liquid-gold: linear-gradient(
+    180deg,
+    oklch(0.93 0.09 90) 0%,
+    oklch(0.8 0.13 82) 45%,
+    oklch(0.6 0.11 70) 100%
+  );
   --shadow-gold-halo: 0 0 30px -4px color-mix(in oklab, var(--gold-bright) 55%, transparent);
   --shadow-glow: 0 10px 40px -14px color-mix(in oklab, var(--primary) 40%, transparent);
 }
@@ -129,39 +138,29 @@
     position: relative;
     isolation: isolate;
   }
-
-  /* Mistik altın yıldız tozu + nebula buğusu */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-      radial-gradient(circle at 12% 18%, oklch(0.6 0.12 78 / 85%) 0 1.6px, transparent 2.4px),
-      radial-gradient(circle at 28% 42%, oklch(0.6 0.12 78 / 70%) 0 1px, transparent 1.8px),
-      radial-gradient(circle at 46% 12%, oklch(0.66 0.13 85 / 90%) 0 2.2px, transparent 3.2px),
-      radial-gradient(circle at 63% 33%, oklch(0.6 0.12 78 / 70%) 0 1.2px, transparent 2px),
-      radial-gradient(circle at 81% 22%, oklch(0.66 0.13 85 / 80%) 0 1.8px, transparent 2.6px),
-      radial-gradient(circle at 92% 58%, oklch(0.6 0.12 78 / 70%) 0 1px, transparent 1.8px),
-      radial-gradient(circle at 7% 71%, oklch(0.66 0.13 85 / 80%) 0 2px, transparent 3px),
-      radial-gradient(circle at 36% 84%, oklch(0.6 0.12 78 / 70%) 0 1.2px, transparent 2px),
-      radial-gradient(circle at 57% 66%, oklch(0.66 0.13 85 / 80%) 0 1.6px, transparent 2.4px),
-      radial-gradient(circle at 74% 88%, oklch(0.6 0.12 78 / 65%) 0 1px, transparent 1.8px),
-      radial-gradient(ellipse 60% 40% at 85% 8%, oklch(0.86 0.08 75 / 60%), transparent 70%),
-      radial-gradient(ellipse 50% 35% at 8% 50%, oklch(0.88 0.07 60 / 50%), transparent 70%),
-      radial-gradient(ellipse 70% 40% at 60% 100%, oklch(0.88 0.07 85 / 55%), transparent 70%);
-    background-size: 170px 170px, 130px 130px, 210px 210px, 150px 150px, 190px 190px, 140px 140px, 180px 180px, 160px 160px, 200px 200px, 145px 145px, 100% 100%, 100% 100%, 100% 100%;
-  }
 }
 
-@utility bg-sky { background-image: var(--gradient-sky); }
-@utility bg-gold { background-image: var(--gradient-gold); }
-@utility shadow-glow { box-shadow: var(--shadow-glow); }
-@media (max-width: 767px) {
-  .mobile-page { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
-  .mobile-navigation { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px)); }
-  input, select, textarea { font-size: 16px; }
+@utility bg-sky {
+  background-image: var(--gradient-sky);
+}
+@utility bg-gold {
+  background-image: var(--gradient-gold);
+}
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+@media (max-width: 1023px) {
+  .mobile-page {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
+  .mobile-navigation {
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 @utility text-gold {
   background-image: var(--gradient-gold);
@@ -174,4 +173,38 @@
   background-clip: text;
   color: transparent;
 }
-@utility shadow-gold-halo { box-shadow: var(--shadow-gold-halo); }
+@utility shadow-gold-halo {
+  box-shadow: var(--shadow-gold-halo);
+}
+
+/* Opening-page treatment stays scoped; tools retain their existing theme. */
+.homepage-light {
+  --background: oklch(0.985 0.007 85);
+}
+.home-opening-image {
+  object-position: 65% center;
+}
+.home-opening-veil {
+  background: linear-gradient(
+    90deg,
+    var(--background) 0%,
+    color-mix(in oklab, var(--background) 80%, transparent) 30%,
+    transparent 65%
+  );
+}
+@media (max-width: 639px) {
+  .home-opening-image {
+    object-position: 76% center;
+  }
+  .home-opening-veil {
+    background: color-mix(in oklab, var(--background) 82%, transparent);
+  }
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
