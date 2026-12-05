@@ -36,15 +36,15 @@ function PersonCard({ id, label, v, set, err }: { id: string; label: string; v: 
     <div className={`min-w-0 rounded-2xl border bg-card/80 p-4 shadow-sm md:p-5 ${err?.length ? "border-destructive/60" : "border-primary/30"}`}>
       <h2 className="mb-3 font-display text-lg font-semibold">{label}</h2>
       <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="grid min-w-0 gap-1.5 sm:col-span-2">
+        <div className="grid min-w-0 grid-cols-1 gap-1.5 sm:col-span-2">
           <Label htmlFor={`${id}-name`}>İsim veya takma ad <span className="text-muted-foreground">(isteğe bağlı)</span></Label>
           <Input id={`${id}-name`} value={v.name} onChange={(e) => set({ ...v, name: e.target.value })} />
         </div>
-        <div className="grid gap-1.5">
+        <div className="grid min-w-0 grid-cols-1 gap-1.5">
           <Label htmlFor={`${id}-date`}>Doğum tarihi</Label>
           <Input id={`${id}-date`} type="date" value={v.date} onChange={(e) => set({ ...v, date: e.target.value })} />
         </div>
-        <div className="grid gap-1.5">
+        <div className="grid min-w-0 grid-cols-1 gap-1.5">
           <Label htmlFor={`${id}-time`}>Doğum saati</Label>
           <Input id={`${id}-time`} type="time" value={v.unknown ? "" : v.time} disabled={v.unknown} onChange={(e) => set({ ...v, time: e.target.value })} />
           <label className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -52,11 +52,11 @@ function PersonCard({ id, label, v, set, err }: { id: string; label: string; v: 
             Doğum saatimi bilmiyorum
           </label>
         </div>
-        <div className="grid min-w-0 gap-1.5 sm:col-span-2">
+        <div className="grid min-w-0 grid-cols-1 gap-1.5 sm:col-span-2">
           <Label>Doğum yeri (şehir / ilçe)</Label>
           {v.place && !editPlace ? (
-            <div className="flex items-center justify-between rounded-md border border-primary/40 bg-primary/5 px-3 py-2 text-sm">
-              <span className="min-w-0 truncate">📍 {v.place.name}</span>
+            <div className="flex min-w-0 items-center justify-between rounded-md border border-primary/40 bg-primary/5 px-3 py-2 text-sm">
+              <span className="min-w-0 flex-1 truncate" title={v.place.name}>📍 {v.place.name}</span>
               <Button type="button" variant="ghost" size="sm" className="ml-2 shrink-0" onClick={() => { set({ ...v, place: null }); setEditPlace(true); }}>Değiştir</Button>
             </div>
           ) : (

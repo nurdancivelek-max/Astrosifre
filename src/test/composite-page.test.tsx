@@ -45,7 +45,8 @@ describe("Composite page calculation integration", () => {
     );
     const result = calculate.mock.results[0]?.value as composite.CompositeChart;
     expect(result.planets).toHaveLength(11);
-    expect(result.planets.find((p) => p.key === "Sun")?.lon).toBeCloseTo(116.079, 2);
+    // Direct natal Sun longitudes at 07:30 / 15:45 UTC: 54.21504285° / 177.92229659°.
+    expect(result.planets.find((p) => p.key === "Sun")?.lon).toBeCloseTo(116.06866972, 6);
   });
 
   it("passes null rather than inventing a time when the birth time is unknown", () => {
@@ -57,6 +58,39 @@ describe("Composite page calculation integration", () => {
     const result = calculate.mock.results[0]?.value as composite.CompositeChart;
     expect(result.isExact).toBe(false);
     expect(result.planets.find((p) => p.key === "Moon")?.possibleArc?.arcLength).toBeGreaterThan(0);
+    expect(result.houses).toBeNull();
+  });
+
+  it("invalidates previous results when birth data changes and recalculates with the new input", () => {
+    const calculate = vi.spyOn(composite, "calculateCompositeChart");
+    const { container } = openPage();
+    fillPeople(container);
+    fireEvent.click(screen.getByRole("button", { name: /İlişkinin Şifresini Çöz/ }));
+    expect(container.querySelector("#sonuc")).not.toBeNull();
+    fireEvent.change(container.querySelector("#a-date") as HTMLInputElement, { target: { value: "1990-05-16" } });
+    expect(container.querySelector("#sonuc")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /İlişkinin Şifresini Çöz/ }));
+    expect(calculate.mock.calls[1]?.[0].date).toBe("1990-05-16");
+    const first = calculate.mock.results[0]?.value as composite.CompositeChart;
+    const next = calculate.mock.results[1]?.value as composite.CompositeChart;
+    expect(next.planets.find((p) => p.key === "Sun")?.lon).not.toBe(first.planets.find((p) => p.key === "Sun")?.lon);
+  });
+
+  it("preserves calculated uncertainty for both people with unknown birth times", () => {
+    const calculate = vi.spyOn(composite, "calculateCompositeChart");
+    const { container } = openPage();
+    fillPeople(container, true);
+    const second = screen.getAllByRole("checkbox")[1];
+    if (!second) throw new Error("Second person's unknown-time option missing");
+    fireEvent.click(second);
+    fireEvent.click(screen.getByRole("button", { name: /İlişkinin Şifresini Çöz/ }));
+    expect(calculate.mock.calls[0]?.[1].time).toBeNull();
+    const result = calculate.mock.results[0]?.value as composite.CompositeChart;
+    expect(result.timeUnknownA).toBe(true);
+    expect(result.timeUnknownB).toBe(true);
+    for (const key of ["Sun", "Moon"]) {
+      expect(result.planets.find((p) => p.key === key)?.possibleArc?.arcLength).toBeGreaterThan(0);
+    }
     expect(result.houses).toBeNull();
   });
 });
