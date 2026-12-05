@@ -209,3 +209,17 @@ describe("calculateCompositeChart", () => {
     }
   });
 });
+
+import { calculateCompositeTransits } from "@/lib/composite-transits";
+import { computeChart as cc } from "@/lib/astro";
+describe("composite transits (12 ay)", () => {
+  it("transit gezegeni tam açı yaptığı güne yakın exact tarih verir", () => {
+    const from = new Date("2026-01-01T00:00:00Z");
+    const sat = cc(new Date("2026-06-01T00:00:00Z"), 0, 0).planets.find((p) => p.key === "Saturn")!.lon;
+    const planets = [{ key: "Sun", lon: sat, isExact: true } as any];
+    const list = calculateCompositeTransits(planets, from).filter((t) => t.transit === "Saturn" && t.aspect.angle === 0);
+    expect(list.length).toBeGreaterThan(0);
+    expect(list.some((t) => t.start <= new Date("2026-06-01") && t.end >= new Date("2026-06-01"))).toBe(true);
+    expect(list.every((t) => t.end.getTime() - from.getTime() <= 365 * 86400000)).toBe(true);
+  });
+});

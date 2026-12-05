@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { calculateCompositeChart, type CompositeChart, type CircularArc } from "@/lib/composite";
 import { formatDeg, PLANETS } from "@/lib/astro";
+import { calculateCompositeTransits, planetName } from "@/lib/composite-transits";
 import { PlaceSearch } from "@/components/PlaceSearch";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -215,8 +216,28 @@ function CompositePage() {
             {result.aspects.length === 0 && <p className="mt-4 text-sm text-muted-foreground">Kullanılan orb sınırlarında majör açı bulunamadı; bu, ilişkinin uyumsuz olduğu anlamına gelmez.</p>}
           </section>
           <section className="border-t border-border pt-6">
-            <h2 className="font-display text-xl font-semibold">Bu Hafta Biz</h2>
-            <p className="mt-2 text-sm text-muted-foreground">Haftalık transit raporu henüz hazır değil.</p>
+            <h2 className="font-display text-xl font-semibold">Önümüzdeki 12 Ay</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Jüpiter, Satürn, Uranüs, Neptün ve Plüton'un composite haritanıza 1,5° orb içinde yaptığı açılar, bugünden itibaren günlük olarak hesaplandı.</p>
+            {(() => {
+              const fmt = (d: Date) => d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+              const list = calculateCompositeTransits(result.planets);
+              if (list.length === 0) return <p className="mt-4 text-sm text-muted-foreground">Önümüzdeki 12 ayda yavaş gezegenlerden belirgin bir transit yok; sakin bir dönem.</p>;
+              return (
+                <ul className="mt-4 grid gap-3">
+                  {list.map((t, i) => {
+                    const a = planetName(t.transit), b = planetName(t.target);
+                    return (
+                      <li key={i} className="min-w-0 rounded-xl border border-border bg-card/70 p-4">
+                        <p className="font-medium">{a.glyph} Transit {a.name} {t.aspect.glyph} {t.aspect.name} · Composite {b.glyph} {b.name}</p>
+                        <p className="mt-1 text-sm text-primary">{fmt(t.start)} – {fmt(t.end)} · en yakın: {fmt(t.exact)} ({t.minOrb.toFixed(2)}°)</p>
+                        <p className="mt-1 text-sm">{t.text}</p>
+                        {t.targetUncertain && <p className="mt-1 text-xs text-muted-foreground">Doğum saati bilinmediği için composite {b.name} konumu yaklaşıktır; tarihler kayabilir.</p>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              );
+            })()}
           </section>
         </div>
       )}

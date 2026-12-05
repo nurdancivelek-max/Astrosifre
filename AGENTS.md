@@ -14,3 +14,4 @@
 - Referral credit is granted server-side only for email-confirmed accounts under 7 days old; referral tables are service-role only so users cannot inflate counts.
 - Scope opening-page visual treatments under .homepage-light; keep tool-page tokens unchanged so homepage revisions do not restyle calculations.
 - Calculate Composite page results locally with the existing composite engine; show its uncertainty and alternatives without inventing houses, compatibility scores, or transits.
+- Composite 12-month transits: daily scan of Jupiter–Pluto against composite points (1.5° orb) in src/lib/composite-transits.ts; texts are deterministic templates, no AI.
