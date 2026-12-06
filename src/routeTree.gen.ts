@@ -19,6 +19,8 @@ import { Route as RaporlarRouteImport } from './routes/raporlar'
 import { Route as RuhEsimRouteImport } from './routes/ruh-esim'
 import { Route as YukselenRouteImport } from './routes/yukselen'
 import { Route as AuthenticatedHaritalarimRouteImport } from './routes/_authenticated/haritalarim'
+import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated/portal'
+import { Route as AuthenticatedPortalIndexRouteImport } from './routes/_authenticated/portal.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +72,17 @@ const AuthenticatedHaritalarimRoute =
     path: '/haritalarim',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedPortalRoute = AuthenticatedPortalRouteImport.update({
+  id: '/portal',
+  path: '/portal',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPortalIndexRoute =
+  AuthenticatedPortalIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -81,6 +94,8 @@ export interface FileRoutesByFullPath {
   '/ruh-esim': typeof RuhEsimRoute
   '/yukselen': typeof YukselenRoute
   '/haritalarim': typeof AuthenticatedHaritalarimRoute
+  '/portal': typeof AuthenticatedPortalRouteWithChildren
+  '/portal/': typeof AuthenticatedPortalIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -92,6 +107,7 @@ export interface FileRoutesByTo {
   '/ruh-esim': typeof RuhEsimRoute
   '/yukselen': typeof YukselenRoute
   '/haritalarim': typeof AuthenticatedHaritalarimRoute
+  '/portal': typeof AuthenticatedPortalIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -105,6 +121,8 @@ export interface FileRoutesById {
   '/ruh-esim': typeof RuhEsimRoute
   '/yukselen': typeof YukselenRoute
   '/_authenticated/haritalarim': typeof AuthenticatedHaritalarimRoute
+  '/_authenticated/portal': typeof AuthenticatedPortalRouteWithChildren
+  '/_authenticated/portal/': typeof AuthenticatedPortalIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -118,6 +136,8 @@ export interface FileRouteTypes {
     | '/ruh-esim'
     | '/yukselen'
     | '/haritalarim'
+    | '/portal'
+    | '/portal/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -129,6 +149,7 @@ export interface FileRouteTypes {
     | '/ruh-esim'
     | '/yukselen'
     | '/haritalarim'
+    | '/portal'
   id:
     | '__root__'
     | '/'
@@ -141,6 +162,8 @@ export interface FileRouteTypes {
     | '/ruh-esim'
     | '/yukselen'
     | '/_authenticated/haritalarim'
+    | '/_authenticated/portal'
+    | '/_authenticated/portal/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -227,15 +250,42 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedHaritalarimRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/portal': {
+      id: '/_authenticated/portal'
+      path: '/portal'
+      fullPath: '/portal'
+      preLoaderRoute: typeof AuthenticatedPortalRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/portal/': {
+      id: '/_authenticated/portal/'
+      path: '/'
+      fullPath: '/portal/'
+      preLoaderRoute: typeof AuthenticatedPortalIndexRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
   }
 }
 
+interface AuthenticatedPortalRouteChildren {
+  AuthenticatedPortalIndexRoute: typeof AuthenticatedPortalIndexRoute
+}
+
+const AuthenticatedPortalRouteChildren: AuthenticatedPortalRouteChildren = {
+  AuthenticatedPortalIndexRoute: AuthenticatedPortalIndexRoute,
+}
+
+const AuthenticatedPortalRouteWithChildren =
+  AuthenticatedPortalRoute._addFileChildren(AuthenticatedPortalRouteChildren)
+
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedHaritalarimRoute: typeof AuthenticatedHaritalarimRoute
+  AuthenticatedPortalRoute: typeof AuthenticatedPortalRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedHaritalarimRoute: AuthenticatedHaritalarimRoute,
+  AuthenticatedPortalRoute: AuthenticatedPortalRouteWithChildren,
 }
 
 const AuthenticatedRouteRouteWithChildren =

@@ -1,22 +1,13 @@
-# Astrosifre roadmap
-- [x] Telefon alt menüsü ve mobil gezinme (telefon / bilgisayar kontrol edildi)
-- [x] Raporlarda Altair / Vega / Sirius seçimi ve kaydı (gerçek talep akışı kontrol edildi)
-- [ ] Ödeme kurulumu — Türkiye ve ürün için hazır sağlayıcı uygun değil; yerel hizmet seçimi ve hesap bağlantısı gerekiyor
-- [x] Yükseleni bul (saat bilinmeden pencere listesi)
-- [x] Horary
-- [x] Doğum haritası + kaydetme
-- [x] Opsiyonel hesap (e-posta + Google), Haritalarım
-- [x] Ücretsiz rapor talebi ve sıra (48 saat / 1 hafta)
-- [ ] Rapor e-postalarını gönderme — blocked: needs user's own email domain
-- [ ] Ücretli anlık raporlar (tek seferlik ödeme) — ödeme sağlayıcısı bağlantısı gerekiyor
-- [x] Ruh Eşim sinastri aracı
-- [x] Ruh eşi havuzu (üyeler arası eşleşme)
-- [ ] Kozmik Selam (eşleşen üyeler arası karşılıklı iletişim)
-- [ ] Burç sohbet odaları
-- [x] Raporlar 2 adımlı akış (rapor seç → analiz masası)
-- [x] 3 arkadaş davet et → premium erken erişim (sayaç + link)
-- [ ] Erken erişimi kazananlara premium raporun teslimi — premium rapor içeriği hazır olunca
-
-- [x] Aydınlık ana sayfa ve üç kapı düzeni
-- [x] Bizden Ne Olur? üst ve mobil menü bağlantıları
-- [x] Bizden Ne Olur? gerçek Composite sonuçları, saatsiz aralıklar ve ekran doğrulaması (telefon / bilgisayar; 45 test geçti)
+# AstroŞifre — bütünleşik özel kulüp
+- [ ] Kamusal gökyüzü vitrini, VIP kapısı ve dört üyelik paketi
+- [ ] E-posta doğrulaması, sabit danışan profili, VIP başvurusu ve güvenli yönetici onayı
+- [ ] Danışan portalı: günlük natal + transit çift çember, ücretsiz kısa özet
+- [ ] Sinastri: kişinin kendi haritası ve iki sabit partner yuvası
+- [ ] AstroŞifre Danışma Hattı ve harita önizlemeli yönetici mesaj kutusu
+- [ ] Özel astrolog masası: Kompozit, seçilebilir transit tarihleri, 150° ve Horary
+- [ ] Telefon / bilgisayar, erişim güvenliği ve hesaplama testleri
+- [ ] Yönetici hesabını tanımlama — kullanıcının e-posta yanıtı bekleniyor
+- [ ] Gerçek ödeme alma — ödeme hizmeti ve hesap bağlantısı bekleniyor; ilk sürüm manuel ödeme teyidi
+- [ ] Rapor e-postası gönderimi — kullanıcının e-posta alan adı ve gönderim bağlantısı bekleniyor
+- [ ] Kullanıcının kendi yorum metinleri — metinler bekleniyor
+- [ ] Sesli / görsel rehber — sonraki aşama, bu çalışmanın dışında

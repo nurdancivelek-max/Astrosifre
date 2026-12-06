@@ -14,6 +14,142 @@ export type Database = {
   }
   public: {
     Tables: {
+      club_memberships: {
+        Row: {
+          approved_by: string | null
+          ends_at: string | null
+          plan: string | null
+          requested_plan: string | null
+          starts_at: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved_by?: string | null
+          ends_at?: string | null
+          plan?: string | null
+          requested_plan?: string | null
+          starts_at?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          approved_by?: string | null
+          ends_at?: string | null
+          plan?: string | null
+          requested_plan?: string | null
+          starts_at?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "club_memberships_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      club_messages: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          sender_id: string
+          sender_kind: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          sender_id: string
+          sender_kind: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          sender_id?: string
+          sender_kind?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "club_messages_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_charts: {
+        Row: {
+          birth_data: NonNullable<Json>
+          created_at: string
+          id: string
+          slot: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          birth_data: NonNullable<Json>
+          created_at?: string
+          id?: string
+          slot: number
+          user_id: string
+        }
+        Update: {
+          birth_data?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          slot?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_charts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          birth_data: Json | null
+          created_at: string
+          display_name: string
+          email: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          birth_data?: Json | null
+          created_at?: string
+          display_name?: string
+          email: string
+          id: string
+        }
+        Update: {
+          birth_data?: Json | null
+          created_at?: string
+          display_name?: string
+          email?: string
+          id?: string
+        }
+        Relationships: []
+      }
       referral_codes: {
         Row: {
           code: string
@@ -193,15 +329,49 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      approve_vip: {
+        Args: { _plan: string; _user_id: string }
+        Returns: undefined
+      }
+      confirmed_account: { Args: { _user_id: string }; Returns: boolean }
+      decline_vip: { Args: { _user_id: string }; Returns: undefined }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_vip: { Args: { _user_id: string }; Returns: boolean }
+      request_vip: { Args: { _plan: string }; Returns: undefined }
+      validate_club_birth: { Args: { b: Json }; Returns: undefined }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -328,6 +498,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const

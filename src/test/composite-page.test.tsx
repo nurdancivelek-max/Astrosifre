@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as composite from "@/lib/composite";
-import { Route } from "@/routes/bizden-ne-olur";
+import { CompositeWorkspace } from "@/components/club/CompositeWorkspace";
 
 vi.mock("@/components/PlaceSearch", () => ({
   PlaceSearch: ({ onChange }: { onChange: (p: { name: string; latitude: number; longitude: number; timezone: string }) => void }) => (
@@ -12,9 +12,7 @@ vi.mock("@/components/PlaceSearch", () => ({
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 function openPage() {
-  const Page = Route.options.component;
-  if (!Page) throw new Error("Composite page missing");
-  return render(<Page />);
+  return render(<CompositeWorkspace />);
 }
 
 function fillPeople(container: HTMLElement, unknown = false) {

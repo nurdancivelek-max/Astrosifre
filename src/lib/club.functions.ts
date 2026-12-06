@@ -1,0 +1,54 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { clubBirthSchema, planSchema } from "@/lib/club-rules";
+
+export const getClub = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  const { supabase: db, userId } = context;
+  const [profile, membership, role, partners, messages] = await Promise.all([
+    db.from("profiles").select("*").eq("id", userId).single(),
+    db.from("club_memberships").select("*").eq("user_id", userId).single(),
+    db.rpc("has_role", { _user_id: userId, _role: "admin" }),
+    db.from("partner_charts").select("*").eq("user_id", userId).order("slot"),
+    db.from("club_messages").select("*").eq("user_id", userId).order("created_at", { ascending: false }).limit(100),
+  ]);
+  for (const r of [profile, membership, role, partners, messages]) if (r.error) throw new Error("Hesap bilgileri yüklenemedi.");
+  return { profile: profile.data!, membership: membership.data!, isAdmin: role.data === true, partners: partners.data ?? [], messages: (messages.data ?? []).reverse() };
+});
+export const saveClubProfile = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((d) => clubBirthSchema.parse(d)).handler(async ({ data, context }) => {
+  const { error } = await context.supabase.from("profiles").update({ birth_data: data, display_name: data.name || "Danışan" }).eq("id",context.userId);
+  if (error) throw new Error("Haritanız kaydedilemedi. Kayıtlı doğum bilgileri yalnızca AstroŞifre tarafından düzeltilebilir.");
+  return { ok: true };
+});
+export const requestVip = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((d) => z.object({ plan: planSchema }).parse(d)).handler(async ({data,context}) => {
+  const { error } = await context.supabase.rpc("request_vip", { _plan: data.plan });
+  if (error) throw new Error("Başvuru alınamadı. Önce e-posta adresinizi doğrulayın."); return { ok: true };
+});
+export const savePartner = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((d) => z.object({ slot: z.union([z.literal(1),z.literal(2)]), birth: clubBirthSchema }).parse(d)).handler(async ({data,context}) => {
+  const { error } = await context.supabase.from("partner_charts").insert({ user_id: context.userId, slot: data.slot, birth_data: data.birth });
+  if (error) throw new Error("Partner kaydedilemedi. Aktif VIP üyeliği ve boş bir partner yuvası gerekir."); return { ok: true };
+});
+export const sendClubMessage = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((d) => z.object({ body: z.string().trim().min(1).max(4000), userId: z.string().uuid().optional() }).parse(d)).handler(async ({data,context}) => {
+  const { data: admin, error: roleError } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+  if (roleError || (data.userId && data.userId !== context.userId && !admin)) throw new Error("Bu görüşmeye erişiminiz yok.");
+  const { error } = await context.supabase.from("club_messages").insert({ user_id: admin && data.userId ? data.userId : context.userId, sender_id: context.userId, sender_kind: admin ? "team" : "client", body: data.body });
+  if (error) throw new Error("Mesaj gönderilemedi. Yeni mesajlar için aktif VIP üyeliği gerekir."); return { ok: true };
+});
+export const getAstrolog = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).inputValidator((d: unknown) => z.object({ page: z.number().int().min(0).default(0), search: z.string().trim().max(80).default("") }).parse(d ?? {})).handler(async ({data,context}) => {
+  const { data: admin } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+  if (!admin) return { allowed: false as const, profiles: [], memberships: [], messages: [] };
+  let q = context.supabase.from("profiles").select("*").order("created_at", { ascending: false }).range(data.page*50,data.page*50+49);
+  if (data.search) q = q.ilike("email", `%${data.search.replace(/[%_]/g, "")}%`);
+  const p = await q; if (p.error) throw new Error("Danışan listesi yüklenemedi.");
+  const ids = (p.data ?? []).map(x => x.id);
+  const [m, msgs] = ids.length ? await Promise.all([
+    context.supabase.from("club_memberships").select("*").in("user_id", ids),
+    context.supabase.from("club_messages").select("*").in("user_id", ids).order("created_at", { ascending: false }).limit(100),
+  ]) : [{ data: [], error: null },{ data: [], error: null }];
+  if (m.error || msgs.error) throw new Error("Üyelikler veya mesajlar yüklenemedi.");
+  return { allowed: true as const, profiles: p.data ?? [], memberships: m.data ?? [], messages: (msgs.data ?? []).reverse() };
+});
+export const decideVip = createServerFn({method:"POST"}).middleware([requireSupabaseAuth]).inputValidator((d) => z.object({ userId:z.string().uuid(), plan:z.union([planSchema,z.literal("gift"),z.literal("decline")]) }).parse(d)).handler(async ({data,context}) => {
+  const r = data.plan === "decline" ? await context.supabase.rpc("decline_vip",{_user_id:data.userId}) : await context.supabase.rpc("approve_vip",{_user_id:data.userId,_plan:data.plan});
+  if (r.error) throw new Error("Onay verilemedi. Yönetici yetkisi ve doğrulanmış danışan e-postası gerekir."); return {ok:true};
+});
