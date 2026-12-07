@@ -9,3 +9,6 @@
 
 - [x] Sinastri ve günlük gökyüzü dilini sadeleştir; açıları ve hesaplamaları koru
 - [x] Dil düzenlemesi: 101 test ve 375px/1280px günlük gökyüzü kontrolü; sinastri oturumlu ekran kontrolü bu turda yapılamadı
+- [x] Sinastri sonunda mevcut açı puanlamasına dayanan özet ve tavsiye
+- [x] AstroŞifre Masası PDF hazırlama alanı ve mevcut kompozit/Horary raporlarını indirme
+- [x] 107 test; oturumlu sinastri özeti, masa PDF, kompozit/Horary PDF indirmeleri ve yetkisiz erişim kontrolü; 375px/1280px

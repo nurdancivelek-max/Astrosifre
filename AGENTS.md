@@ -41,3 +41,5 @@
 - Keep code-free application validation and signup in browser-safe club-registration.ts; pass no role, entitlement or invitation metadata.
 
 - Keep synastry and daily-sky readings in deterministic, concise Turkish templates; retain visible planet names, aspect names and orb values, and avoid guaranteed outcomes.
+- Derive synastry conclusions from the existing weighted aspect model; label scores as symbolic balance, never success probability, and omit scores without aspects.
+- Build PDF reports from plain data in browser event handlers with embedded Unicode fonts; prepare before download/share, preserve uncertainty, and never persist or auto-send drafts.

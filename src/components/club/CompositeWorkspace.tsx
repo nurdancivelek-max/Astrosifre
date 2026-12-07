@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { transitRangeDays } from "@/lib/club-rules";
 import type { Place } from "@/lib/geo";
+import { PdfReportButton } from './PdfReportButton';
 
 interface Person { name: string; date: string; time: string; unknown: boolean; place: Place | null }
 const EMPTY: Person = { name: "", date: "", time: "", unknown: false, place: null };
@@ -93,6 +94,15 @@ export function CompositeWorkspace() {
   const [scanning, setScanning] = useState(false);
   const [progress, setProgress] = useState(0);
   const [quincunx, setQuincunx] = useState(true);
+  const pdfReport = useMemo(() => result ? ({
+    title: 'Kompozit ve transit raporu', subtitle: `${a.name.trim() || '1. Kişi'} & ${b.name.trim() || '2. Kişi'}`,
+    sections: [
+      {title:'Hesaplama sınırları', text:`Gezegen orta noktaları hesaplanır; yükselen ve evler hesaplanmaz.${!result.isExact?' Doğum saati eksik: 12:00 yaklaşık referanstır; gezegenler, açılar ve transit tarihleri değişebilir; olası aralıklar kesin sınır garantisi değildir.':''}`},
+      {title:'Kompozit gezegenleri', text:result.planets.map(p=>`${p.name}: ${p.timeUnknown ? `Yaklaşık · ${p.possibleArc?arcLabel(p.possibleArc):'Güvenilir aralık bulunamadı'}`:formatDeg(p.lon)}${p.alternateArc?` · Alternatif aralık: ${arcLabel(p.alternateArc)}`:''}${p.alternateMidpoint!==undefined?` · Alternatif: ${formatDeg(p.alternateMidpoint)}`:''}${p.isOppositionAmbiguous||p.arcCrossesOpposition?' · 180° karşıtlık / orta nokta belirsizliği':''}`).join('\n\n')},
+      {title:'İlişki temaları ve açılar',text:result.aspects.map(x=>`${planetName(x.a).name} · ${x.type.name} · ${planetName(x.b).name} · Orb ${x.orb.toFixed(2)}°\n${x.isApproximate?`Yaklaşık; azami orb sapması ${x.maxOrbDeviation.toFixed(2)}°; tüm olası saatler için doğrulanmamıştır.`:!x.hasAmbiguousPlanet?ASPECT_MEANINGS[x.type.angle]:''}${x.hasAmbiguousPlanet?` Orta nokta belirsizliği var; ${x.alternate?`alternatif dal ${x.alternate.type.name}, orb ${x.alternate.orb.toFixed(2)}°`:'alternatif dalda majör açı yok'}.`:''}`).join('\n\n')||'Kullanılan sınırlarda açı bulunamadı; uyumsuzluk anlamına gelmez.'},
+      ...(transits ? [{title:`Transitler · ${from} – ${to}`,text:`Günlük tarama, 1,5° orb; tarihler kesin olay zamanları değildir.\n\n${transits.map(t=>`${planetName(t.transit).name} · ${t.aspect.name} · Kompozit ${planetName(t.target).name}\n${t.start.toLocaleDateString('tr-TR')} – ${t.end.toLocaleDateString('tr-TR')} · En yakın günlük örnek ${t.exact.toLocaleDateString('tr-TR')} · Orb ${t.minOrb.toFixed(2)}°${t.startsBeforeRange?' · Dönemden önce başlamış; başlangıç tarama sınırıdır.':''}${t.endsAfterRange?' · Dönemden sonra sürüyor; bitiş tarama sınırıdır.':''}\n${t.text}${t.targetUncertain||result.planets.find(p=>p.key===t.target)?.alternateMidpoint!==undefined?'\nBelirsiz veya alternatifli konum; bu transit referans dalına aittir, tarihler değişebilir.':''}`).join('\n\n')||'Bu dönemde kullanılan sınırlarda transit bulunamadı.'}`}]:[]),
+    ],
+  }) : null, [result,a.name,b.name,transits,from,to]);
   const scan = async () => {
     if (!result) return;
     setError(""); setTransits(null);
@@ -167,6 +177,7 @@ export function CompositeWorkspace() {
       {error && <p role="alert" className="mt-4 text-center text-sm text-destructive">{error}</p>}
       {result && (
         <div id="sonuc" className="mt-10 grid scroll-mt-20 gap-8" aria-live="polite">
+          {pdfReport&&<PdfReportButton report={pdfReport}/>}
           <header className="border-b border-primary/30 pb-4 text-center">
             <h2 className="font-display text-2xl font-semibold">İlişkinin Kozmik Kimliği</h2>
             <p className="mt-2 break-words text-sm text-muted-foreground">{a.name.trim() || "1. Kişi"} &amp; {b.name.trim() || "2. Kişi"}</p>
