@@ -70,7 +70,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "AstroŞifre" },
-      { name: "description", content: "Başvuru ve AstroŞifre onayıyla erişilen dijital danışan keşif alanı." },
+      { name: "description", content: "Göksel şifrenizi keşfedin: günün gökyüzü ve AstroŞifre Kulübü." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -79,7 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap",
       },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
@@ -117,11 +117,11 @@ function Header() {
   const router = useRouter();
   const queryClient = useQueryClient();
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background/80 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-border bg-background/70 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-center px-4 py-3 lg:justify-between lg:gap-4">
         <Link
           to="/"
-          aria-label="Astrosifre ana sayfa"
+          aria-label="AstroŞifre ana sayfa"
           className="flex shrink-0 items-center gap-2.5"
         >
           <svg viewBox="0 0 48 48" className="h-10 w-10 text-primary" aria-hidden="true">
@@ -159,14 +159,14 @@ function Header() {
           </svg>
           <span className="flex flex-col leading-none">
             <span className="font-display text-xl font-bold tracking-[0.12em] text-gold">
-              ASTROSIFRE
+              ASTROŞİFRE
             </span>
             <span className="mt-1 text-[9px] uppercase tracking-[0.35em] text-muted-foreground">
               Kozmik Rehber
             </span>
           </span>
         </Link>
-        <nav aria-label="Ana menü" className="hidden items-center gap-0 text-xs lg:flex">
+        <nav aria-label="Ana menü" className="hidden items-center gap-2 text-sm lg:flex">
           {NAV.filter(n => user || n.to === "/" || n.to === "/portal").map((n) => (
             <Link
               key={n.to}
@@ -228,18 +228,16 @@ function RootComponent() {
         <main>
           <Outlet />
         </main>
-        <footer className="mt-24 border-t border-border px-4 py-8 text-center text-xs text-muted-foreground">
-          <div className="mx-auto max-w-3xl">
-            <p className="font-display text-base font-semibold text-foreground">AstroŞifre</p>
-            <p className="mt-3 leading-6">Astrolojik yorumlar eğlence ve kişisel keşif amaçlıdır; tıbbi, hukuki veya finansal tavsiye değildir.</p>
-            <nav aria-label="Yasal bilgiler" className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2">
-              <Link to="/kvkk" className="py-2 underline underline-offset-4 hover:text-foreground">KVKK Aydınlatma Metni</Link>
-              <Link to="/gizlilik" className="py-2 underline underline-offset-4 hover:text-foreground">Gizlilik Politikası</Link>
-              <Link to="/kullanim-kosullari" className="py-2 underline underline-offset-4 hover:text-foreground">Kullanım Koşulları</Link>
-            </nav>
-            <a href="mailto:astrosifre@gmail.com" className="mt-4 inline-block break-all py-2 text-primary underline underline-offset-4">astrosifre@gmail.com</a>
-            <p className="mt-4">© {new Date().getFullYear()} AstroŞifre</p>
-          </div>
+        <footer className="mt-24 px-5 pb-8 text-center text-xs text-muted-foreground">
+          <div className="hairline-gold mx-auto mb-8 max-w-3xl" />
+          <nav aria-label="Yasal bilgiler" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+            <span>© {new Date().getFullYear()} AstroŞifre</span>
+            <Link to="/gizlilik" className="py-2 hover:text-foreground">Gizlilik</Link>
+            <Link to="/kullanim-kosullari" className="py-2 hover:text-foreground">Kullanım Koşulları</Link>
+            <Link to="/kvkk" className="py-2 hover:text-foreground">KVKK</Link>
+            <a href="mailto:astrosifre@gmail.com" className="py-2 hover:text-foreground">İletişim</a>
+          </nav>
+          <p className="mt-2 opacity-70">Yorumlar kişisel keşif amaçlıdır; profesyonel tavsiye değildir.</p>
         </footer>
         <MobileNavigation />
       </div>

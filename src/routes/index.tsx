@@ -1,22 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Heart, Sun, Compass, DoorOpen } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SkyToday } from "@/components/SkyToday";
-import hero from "@/assets/astrosifre-light-hero.png.asset.json";
+import { SIGN_GLYPHS } from "@/lib/astro";
+import hero from "@/assets/cosmos-hero.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AstroŞifre — Özel danışan keşif alanı" },
+      { title: "AstroŞifre — Göksel şifrenizi keşfedin" },
       {
         name: "description",
         content:
-          "AstroŞifre özel danışanlarına başvuru ve yönetici onayıyla sunulan dijital bir keşif alanıdır.",
+          "Günün gökyüzü herkese açık. Kişisel haritanız, sinastri ve Danışma Hattı AstroŞifre Kulübü'nde.",
       },
-      { property: "og:title", content: "AstroŞifre — Özel danışan keşif alanı" },
+      { property: "og:title", content: "AstroŞifre — Göksel şifrenizi keşfedin" },
       {
         property: "og:description",
-        content: "Onaylı üyelik, kişisel harita ve AstroŞifre ile sürdürülen danışan bağı.",
+        content: "Günün gökyüzü, kişisel haritanız ve AstroŞifre Kulübü.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -26,129 +27,107 @@ export const Route = createFileRoute("/")({
 });
 
 const DOORS = [
-  { num: "01", title: "AstroŞifre Kulübü", subtitle: "Size özel gökyüzü", icon: DoorOpen, text: "Başvurunuz AstroŞifre tarafından onaylandığında içeri girin. Kişisel doğum haritanız ve bugünün transitleri AstroŞifre Kulübü’nda sizi bekliyor.", to: "/portal" as const, label: "Kulübe gir" },
-  { num: "02", title: "Bizden Ne Olur?", subtitle: "İki harita · Sinastri", icon: Heart, text: "Kendi haritanız ve en fazla iki partner ile ilişkinizin sevgi, iletişim ve denge temalarını keşfedin.", to: "/portal/sinastri" as const, label: "Sinastri alanına gir" },
-  { num: "03", title: "AstroŞifre Danışma Hattı", subtitle: "Yalnızca size özel", icon: Sun, text: "AstroŞifre Kulübü’nda AstroŞifre Ekibi ile doğrudan, özel olarak yazışın. Kişisel sorularınız ortak bir alanda görünmez.", to: "/portal/mesajlar" as const, label: "Danışma hattını aç" },
+  {
+    num: "I",
+    title: "AstroŞifre Kulübü",
+    text: "Doğum haritanız ve bugünün gökyüzü, tek çemberde.",
+    to: "/portal" as const,
+    label: "Kulübe gir",
+  },
+  {
+    num: "II",
+    title: "Bizden Ne Olur?",
+    text: "İki harita yan yana: sevgi, iletişim ve denge.",
+    to: "/portal/sinastri" as const,
+    label: "Sinastriye bak",
+  },
+  {
+    num: "III",
+    title: "Danışma Hattı",
+    text: "AstroŞifre ile baş başa, size özel yazışma.",
+    to: "/portal/mesajlar" as const,
+    label: "Danışma Hattı'nı aç",
+  },
 ];
 
 function Index() {
   return (
-    <div className="homepage-light bg-background text-foreground">
-      <section className="home-opening relative isolate overflow-hidden border-b border-border">
+    <div>
+      <section className="relative isolate overflow-hidden">
         <img
           src={hero.url}
-          alt="Fildişi zemin üzerinde altın zodyak çarkı"
+          alt=""
+          width={1792}
+          height={1008}
           fetchPriority="high"
-          className="home-opening-image absolute inset-0 -z-10 h-full w-full object-cover"
+          className="home-opening-image absolute inset-x-0 top-0 -z-10 h-[24rem] w-full object-cover sm:h-full"
         />
-        <div className="home-opening-veil absolute inset-0 -z-10" />
-        <div className="mx-auto flex min-h-[480px] max-w-6xl items-center px-5 py-14 sm:px-8 lg:min-h-[560px] lg:py-20">
-          <div className="max-w-lg">
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase text-muted-foreground">
-              <Compass className="size-4 text-primary" aria-hidden="true" /> Gökyüzü, sorularınız ve
-              siz
-            </p>
-            <h1 className="mt-5 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl">
-              Astro<span className="text-gold">Şifre</span>
-            </h1>
-            <p className="mt-5 text-xl leading-relaxed sm:text-2xl">
-              Kendinize açılan
+        <div className="home-opening-veil absolute inset-x-0 top-0 -z-10 h-[24rem] sm:h-full" />
+        <div className="mx-auto flex max-w-6xl items-center px-6 pb-16 pt-[17rem] sm:min-h-[620px] sm:px-8 sm:py-24 lg:min-h-[720px]">
+          <div className="max-w-xl">
+            <p className="text-xs uppercase tracking-[0.35em] text-primary">AstroŞifre Kulübü</p>
+            <h1 className="mt-6 pb-1 font-display text-[3.25rem] font-medium leading-[1.05] sm:text-7xl lg:text-8xl">
+              Göksel <span className="text-gold">Şifrenizi</span>
               <br />
-              göksel bir pencere.
+              Keşfedin
+            </h1>
+            <p className="mt-6 max-w-md text-lg leading-8 text-muted-foreground">
+              Haritanız, ilişkiniz ve gökyüzü; size özel tek bir alanda.
             </p>
-            <p className="mt-4 max-w-sm text-sm leading-7 text-muted-foreground sm:text-base">
-              AstroŞifre, özel danışanlara sunulan dijital bir keşif alanıdır. Kişisel haritanız, ilişkinizin dinamikleri ve AstroŞifre ile özel yazışmalarınız tek bir yerde; yalnızca AstroŞifre onayıyla.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button asChild size="lg" className="h-12 bg-gold text-primary-foreground">
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="h-13 bg-gold px-7 text-base text-primary-foreground">
                 <a href="#uc-kapi">
                   Üç kapıyı gör <ArrowDown aria-hidden="true" />
                 </a>
               </Button>
-              <Button asChild variant="outline" className="h-12 bg-background/80">
+              <Button asChild size="lg" variant="outline" className="glass h-13 border-primary/50 px-7 text-base">
                 <Link to="/auth">Giriş / Başvuru</Link>
               </Button>
             </div>
-            <p className="mt-5 text-xs text-muted-foreground">
-              Kulüp, AstroŞifre onayıyla üye alır.
-            </p>
+            <p className="mt-6 text-sm text-muted-foreground">Kulüp, AstroŞifre onayıyla üye alır.</p>
           </div>
         </div>
+        <div className="hairline-gold" />
+        <div
+          aria-hidden="true"
+          className="mx-auto flex max-w-6xl justify-between px-6 py-5 text-xl text-primary/60 sm:px-8 sm:text-2xl"
+        >
+          {SIGN_GLYPHS.map((glyph, i) => (
+            <span key={i} className={i % 2 ? "hidden sm:inline" : ""}>
+              {`${glyph}\uFE0E`}
+            </span>
+          ))}
+        </div>
+        <div className="hairline-gold" />
       </section>
 
-
-      <section id="uc-kapi" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-12 sm:px-8 lg:py-16">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="text-xs font-semibold uppercase text-primary">Üç kapı</p>
-            <h2 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">
-              Üç kapı, tek AstroŞifre Kulübü
-            </h2>
-          </div>
-          <span className="text-sm text-muted-foreground">Keşif sizinle başlar.</span>
-        </div>
-        <div className="mt-7 grid gap-4 md:grid-cols-3">
-          {DOORS.map(({ num, title, subtitle, icon: Icon, text, to, label }) => (
-            <article
-              key={num}
-              className="flex min-w-0 flex-col rounded-lg border border-border bg-background px-6 py-7"
-            >
-              <div className="flex items-center justify-between">
-                <Icon className="size-7 text-primary" strokeWidth={1.3} aria-hidden="true" />
-                <span className="text-xs text-muted-foreground">{num}</span>
-              </div>
-              <h3 className="mt-5 font-display text-lg font-semibold">{title}</h3>
-              <p className="mt-1 text-xs text-primary">{subtitle}</p>
-              <p className="mb-5 mt-4 text-sm leading-6 text-muted-foreground">{text}</p>
-              {to ? (
-                <Button
-                  asChild
-                  variant="link"
-                  className="mt-auto justify-between p-0 text-foreground"
-                >
-                  <Link to={to}>
-                    {label}
-                    <ArrowUpRight aria-hidden="true" />
-                  </Link>
-                </Button>
-              ) : (
-                <p className="mt-auto flex h-9 items-center text-sm text-muted-foreground">
-                  {label}
-                </p>
-              )}
+      <section id="uc-kapi" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20 sm:px-8 sm:py-28">
+        <p className="text-xs uppercase tracking-[0.35em] text-primary">Üç kapı</p>
+        <h2 className="mt-4 max-w-xl font-display text-4xl font-medium leading-tight sm:text-5xl">
+          Üç kapı, tek kulüp
+        </h2>
+        <div className="mt-14 grid gap-14 md:grid-cols-3 md:gap-10">
+          {DOORS.map(({ num, title, text, to, label }) => (
+            <article key={num} className="flex min-w-0 flex-col border-t border-primary/40 pt-7">
+              <span className="font-display text-3xl text-gold">{num}</span>
+              <h3 className="mt-5 font-display text-3xl font-medium">{title}</h3>
+              <p className="mt-3 text-base leading-7 text-muted-foreground">{text}</p>
+              <Link
+                to={to}
+                className="mt-7 inline-flex items-center gap-2 self-start py-2 text-base text-primary underline-offset-8 hover:underline"
+              >
+                {label}
+                <ArrowUpRight aria-hidden="true" className="size-4" />
+              </Link>
             </article>
           ))}
         </div>
       </section>
 
-      <div id="bugunun-gokyuzu" className="scroll-mt-24 border-y border-border bg-background"><div className="mx-auto max-w-6xl px-5 sm:px-8"><SkyToday /></div></div>
-      <section aria-label="AstroŞifre Hakkında" className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
-        <div className="mb-10 max-w-3xl"><h2 className="font-display text-2xl">AstroŞifre Yaklaşımı</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">Gökyüzünün sembollerine birlikte bakmak için bir alan. Kendi haritanız, günlük gezegen döngüleri ve ilişkinizin dinamikleri üzerine düşünmenize eşlik eder; kesin bir kader veya gelecek vaadi sunmaz.</p><p className="mt-3 text-sm leading-7 text-muted-foreground">Yorumların bir bölümü otomatik hazırlanır. Yorum bir pusuladır; karar her zaman sizindir.</p></div>
-        <div className="mb-10 rounded-2xl border border-border bg-card p-6 sm:p-8"><h2 className="font-display text-2xl">AstroŞifre Kulübü</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">Kulüp, AstroŞifre onayıyla üye alır. Günün gökyüzü herkese açıktır. Kişisel harita, transitler, sinastri ve özel yazışmalar yalnızca AstroŞifre’nin onayladığı üyelere açıktır. Ödeme alınmaz.</p><Button asChild className="mt-5"><a href="mailto:astrosifre@gmail.com">Bana yazın</a></Button></div>
-        <div className="grid gap-7 sm:grid-cols-3">
-          {[
-            { title: "Sorunuzu getirin", text: "Merakınız, keşfinizin başlangıcı." },
-            {
-              title: "Haritanıza bakın",
-              text: "Gökyüzünün sembollerine farklı bir açıdan yaklaşın.",
-            },
-            {
-              title: "Kendi yolunuzu seçin",
-              text: "Yorum bir pusuladır; karar her zaman sizindir.",
-            },
-          ].map((step, i) => (
-            <div key={step.title} className="border-t border-border pt-5">
-              <span className="text-xs text-primary">0{i + 1}</span>
-              <h3 className="mt-2 font-display text-base font-semibold">{step.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{step.text}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-10 max-w-3xl text-xs leading-6 text-muted-foreground">
-          AstroŞifre içerikleri eğlence ve kişisel farkındalık amaçlıdır; kesin gelecek bilgisi ya
-          da profesyonel danışmanlık yerine geçmez.
-        </p>
-      </section>
+      <div className="hairline-gold" />
+      <div id="bugunun-gokyuzu" className="mx-auto max-w-6xl scroll-mt-24 px-6 sm:px-8">
+        <SkyToday />
+      </div>
     </div>
   );
 }

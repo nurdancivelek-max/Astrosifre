@@ -36,13 +36,13 @@ export function SkyToday() {
   const mood = harmonious > tense ? "akıcı ve destekleyici" : tense > harmonious ? "hareketli ve zorlayıcı" : "dengeli";
 
   return (
-    <section className="py-10">
+    <section className="py-16 sm:py-24">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm uppercase tracking-[0.3em] text-primary">Bugünün Gökyüzü</p>
-          <h1 className="mt-2 font-display text-3xl font-bold sm:text-5xl">
+          <p className="text-xs uppercase tracking-[0.35em] text-primary">Bugünün Gökyüzü</p>
+          <h2 className="mt-3 font-display text-4xl font-medium sm:text-5xl">
             Şu an <span className="text-gold">gökyüzünde</span> neler var?
-          </h1>
+          </h2>
           <p className="mt-2 text-muted-foreground">{new Intl.DateTimeFormat("tr-TR", { timeZone: place.timezone, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now)} · {formatInZone(now, place.timezone)} · {place.name}</p>
         </div>
         <div className="w-full sm:w-72">
@@ -50,7 +50,7 @@ export function SkyToday() {
         </div>
       </div>
 
-      <div className="mt-6 rounded-xl border border-primary/40 bg-card/70 p-5 shadow-glow">
+      <div className="mt-6 glass rounded-2xl border border-primary/40 p-6 shadow-glow sm:p-8">
         <p className="text-lg leading-relaxed">
           Güneş <b className="text-gold">{signOf(sun.lon).name}</b>, Ay <b className="text-gold">{signOf(moon.lon).name}</b> burcunda.
           Gökyüzünde {harmonious} uyumlu, {tense} zorlayıcı açı var; günün genel tonu <b>{mood}</b>.

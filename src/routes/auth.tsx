@@ -61,12 +61,11 @@ function AuthPage() {
     } finally { setBusy(false); }
   };
 
-  return <div className="mx-auto max-w-md px-4 py-16">
-    <div className="rounded-xl border border-border bg-card/80 p-6 shadow-glow sm:p-8">
-      <h1 className="font-display text-2xl font-bold">AstroŞifre Kulübü</h1>
-      <p className="mt-2 text-sm text-primary">Kulüp, AstroŞifre onayıyla üye alır.</p>
-      <p className="mt-4 text-sm leading-6 text-muted-foreground">E-posta ve şifrenizle başvurun. E-postanızı doğrulayın; AstroŞifre onayından sonra haritanız ve Danışma Hattı açılır. Ödeme alınmaz.</p>
-      <div className="mt-5 grid grid-cols-2 gap-2">
+  return <div className="mx-auto max-w-md px-5 py-16 sm:py-24">
+    <div className="glass rounded-2xl border border-primary/30 p-7 shadow-glow sm:p-10">
+      <h1 className="text-center font-display text-4xl font-medium">Astro<span className="text-gold">Şifre</span> Kulübü</h1>
+      <p className="mt-3 text-center text-sm text-muted-foreground">Kulüp, AstroŞifre onayıyla üye alır.</p>
+      <div className="mt-7 grid grid-cols-2 gap-2">
         <Button type="button" variant="outline" className={!inviteMode ? 'border-primary bg-advice text-foreground' : ''} aria-pressed={!inviteMode} disabled={!ready || busy}
           onClick={() => { setInviteMode(false); setPassword(''); setConfirmationEmail(''); }}>Giriş yap</Button>
         <Button type="button" variant="outline" className={inviteMode ? 'border-primary bg-advice text-foreground' : ''} aria-pressed={inviteMode} disabled={!ready || busy}
@@ -84,12 +83,11 @@ function AuthPage() {
         }}>Onay e-postasını yeniden gönder</Button>
         <Button onClick={() => { setInviteMode(false); setConfirmationEmail(''); }}>Giriş ekranına dön</Button>
       </div> : <form onSubmit={submit} className="mt-6 grid gap-4">
-        <div className="grid gap-1.5"><Label htmlFor="em">E-posta</Label><Input id="em" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} /></div>
-        <div className="grid gap-1.5"><Label htmlFor="pw">{inviteMode ? 'Yeni şifre' : 'Şifre'}</Label><Input id="pw" type="password" autoComplete={inviteMode ? 'new-password' : 'current-password'} required minLength={inviteMode ? 8 : 6} maxLength={128} value={password} onChange={e => setPassword(e.target.value)} /></div>
-        <Button type="submit" disabled={!ready || busy} className="bg-gold text-primary-foreground">{busy ? 'İşlem yapılıyor…' : inviteMode ? 'Başvurumu gönder' : 'Hesabıma giriş yap'}</Button>
+        <div className="grid gap-1.5"><Label htmlFor="em">E-posta</Label><Input id="em" className="h-12" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} /></div>
+        <div className="grid gap-1.5"><Label htmlFor="pw">{inviteMode ? 'Yeni şifre' : 'Şifre'}</Label><Input id="pw" className="h-12" type="password" autoComplete={inviteMode ? 'new-password' : 'current-password'} required minLength={inviteMode ? 8 : 6} maxLength={128} value={password} onChange={e => setPassword(e.target.value)} /></div>
+        <Button type="submit" size="lg" disabled={!ready || busy} className="h-12 bg-gold text-base text-primary-foreground">{busy ? 'İşlem yapılıyor…' : inviteMode ? 'Başvurumu gönder' : 'Hesabıma giriş yap'}</Button>
       </form>}
-      <Button asChild variant="outline" className="mt-4 w-full"><a href="mailto:astrosifre@gmail.com">Bana yazın</a></Button>
-      <p className="mt-5 text-xs leading-6 text-muted-foreground">Yasal bilgilendirmeler taslaktır; resmi kimlik, adres, saklama ve aktarım şartları henüz kesinleşmemiştir.</p>
+      <Button asChild variant="link" className="mt-4 w-full text-muted-foreground"><a href="mailto:astrosifre@gmail.com">Bana yazın</a></Button>
     </div>
   </div>;
 }
