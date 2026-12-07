@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Hourglass, Heart, Sun, Compass } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Heart, Sun, Compass, DoorOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SkyToday } from "@/components/SkyToday";
 import hero from "@/assets/astrosifre-light-hero.png.asset.json";
@@ -11,12 +11,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Günün gökyüzünü, doğum haritanızı ve Horary yorumlarını keşfedin. Bizden Ne Olur? Composite deneyimini inceleyin; ücretsiz araçlar için üyelik gerekmez.",
+          "Günün gökyüzü herkese açık. Onaylı AstroŞifre üyelerine özel günlük harita, sinastri ve danışma hattını keşfedin.",
       },
       { property: "og:title", content: "AstroŞifre — Gökyüzü, sorularınız ve siz" },
       {
         property: "og:description",
-        content: "Horary, Composite ve günün gökyüzü: kişisel keşfinize açılan üç kapı.",
+        content: "Günlük gökyüzü rehberi ve size özel AstroŞifre danışan portalı.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -26,33 +26,9 @@ export const Route = createFileRoute("/")({
 });
 
 const DOORS = [
-  {
-    num: "01",
-    title: "Horary",
-    subtitle: "Sorunuzun an haritası",
-    icon: Hourglass,
-    text: "Aklınızdaki soruya, sorulduğu anın gökyüzünden bakın.",
-    to: "/horary" as const,
-    label: "Sorumu sor",
-  },
-  {
-    num: "02",
-    title: "Bizden Ne Olur?",
-    subtitle: "Composite ilişki haritası",
-    icon: Heart,
-    text: "İki kişinin ortak hikâyesini keşfedin. Örnek ilişki haritasını inceleyin.",
-    to: "/bizden-ne-olur" as const,
-    label: "İlişkiyi keşfet · DEMO",
-  },
-  {
-    num: "03",
-    title: "Doğum Saati Bulucu",
-    subtitle: "Kendi zamanınızın izinde",
-    icon: Sun,
-    text: "Doğum saatinizi araştırmanıza yardımcı olacak yeni bir keşif alanı.",
-    to: null,
-    label: "Çok yakında",
-  },
+  { num: "01", title: "Danışan Kapısı", subtitle: "Size özel gökyüzü", icon: DoorOpen, text: "E-posta hesabınızla içeri girin. Kişisel doğum haritanız ve bugünün transitleri onaylı VIP alanında sizi bekliyor.", to: "/portal" as const, label: "Özel alanıma gir" },
+  { num: "02", title: "Bizden Ne Olur?", subtitle: "İki harita · Sinastri", icon: Heart, text: "Kendi haritanız ve en fazla iki partner ile ilişkinizin sevgi, iletişim ve denge temalarını keşfedin.", to: "/portal/sinastri" as const, label: "Sinastri alanına gir" },
+  { num: "03", title: "AstroŞifre Danışma Hattı", subtitle: "Yalnızca size özel", icon: Sun, text: "VIP alanında AstroŞifre Ekibi ile doğrudan, özel olarak yazışın. Kişisel sorularınız ortak bir alanda görünmez.", to: "/portal/mesajlar" as const, label: "Danışma hattını aç" },
 ];
 
 function Index() {
@@ -95,7 +71,7 @@ function Index() {
               </Button>
             </div>
             <p className="mt-5 text-xs text-muted-foreground">
-              Ücretsiz araçlar · Üyelik zorunlu değil
+              Günün gökyüzü ücretsiz · Kişisel alan e-posta hesabı ve VIP onayıyla açılır
             </p>
           </div>
         </div>
@@ -106,7 +82,7 @@ function Index() {
           <div>
             <p className="text-xs font-semibold uppercase text-primary">Üç kapı</p>
             <h2 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">
-              Bugün hangi soruyla geldiniz?
+              Size özel alanın kapısını açın
             </h2>
           </div>
           <span className="text-sm text-muted-foreground">Keşif sizinle başlar.</span>
@@ -151,6 +127,7 @@ function Index() {
         </div>
       </div>
       <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+        <div className="mb-10 rounded-2xl border border-border bg-card p-6 sm:p-8"><h2 className="font-display text-2xl">AstroŞifre VIP Kulübü</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">1 ay 200 TL · 3 ay 500 TL · 6 ay 850 TL · 1 yıl 1.200 TL. Özel danışanlara 1 yıl hediye erişim. Başvurular ödeme teyidi ve AstroŞifre onayıyla açılır.</p><Button asChild className="mt-5"><Link to="/portal" hash="uyelik">Üyelik seçeneklerini gör</Link></Button></div>
         <div className="grid gap-7 sm:grid-cols-3">
           {[
             { title: "Sorunuzu getirin", text: "Merakınız, keşfinizin başlangıcı." },

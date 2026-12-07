@@ -68,8 +68,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Astrosifre" },
-      { name: "description", content: "Ücretsiz astroloji hesaplamaları ve kişisel raporlar." },
+      { title: "AstroŞifre" },
+      { name: "description", content: "Günlük gökyüzü rehberi ve onaylı danışanlara özel AstroŞifre Kulübü." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -105,16 +105,15 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 const NAV = [
-  { to: "/yukselen", label: "Yükselen" },
-  { to: "/dogum-haritasi", label: "Doğum Haritası" },
-  { to: "/horary", label: "Horary" },
-  { to: "/bizden-ne-olur", label: "Bizden Ne Olur?" },
-  { to: "/ruh-esim", label: "Ruh Eşim" },
-  { to: "/raporlar", label: "Raporlar" },
+  { to: "/", label: "Günün Gökyüzü" },
+  { to: "/portal", label: "Danışan Portalı" },
+  { to: "/portal/sinastri", label: "Bizden Ne Olur?" },
+  { to: "/portal/mesajlar", label: "Danışma Hattı" },
 ] as const;
 
 function Header() {
   const { user } = useAuth();
+  const router = useRouter();
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/80 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-center px-4 py-3 lg:justify-between lg:gap-4">
@@ -178,10 +177,10 @@ function Header() {
           ))}
           {user ? (
             <Link
-              to="/haritalarim"
+              to="/portal"
               className="hidden rounded-md border border-primary/40 px-3 py-1.5 text-primary lg:inline-flex"
             >
-              Haritalarım
+              Hesabım
             </Link>
           ) : (
             <Link
@@ -191,6 +190,7 @@ function Header() {
               Giriş
             </Link>
           )}
+          {user && <button className="ml-3 text-xs text-muted-foreground" onClick={async () => { const { error } = await supabase.auth.signOut(); if (!error) { router.navigate({ to: "/" }); } }}>Çıkış yap</button>}
         </nav>
       </div>
     </header>
@@ -204,7 +204,7 @@ function RootComponent() {
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       router.invalidate();
-      if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
+      if (event === "SIGNED_OUT") queryClient.clear(); else queryClient.invalidateQueries();
     });
     return () => data.subscription.unsubscribe();
   }, [router, queryClient]);

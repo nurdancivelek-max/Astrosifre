@@ -2,10 +2,11 @@ import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { calculateCompositeChart, type CompositeChart, type CircularArc } from "@/lib/composite";
 import { formatDeg, PLANETS } from "@/lib/astro";
-import { calculateCompositeTransits, planetName } from "@/lib/composite-transits";
+import { scanCompositeRange, planetName, type CompositeTransit } from "@/lib/composite-transits";
 import { PlaceSearch } from "@/components/PlaceSearch";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { transitRangeDays } from "@/lib/club-rules";
 import type { Place } from "@/lib/geo";
 
 interface Person { name: string; date: string; time: string; unknown: boolean; place: Place | null }
@@ -86,10 +87,27 @@ export function CompositeWorkspace() {
   const [b, setB] = useState<Person>(EMPTY);
   const [result, setResult] = useState<CompositeChart | null>(null);
   const [error, setError] = useState("");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [transits, setTransits] = useState<CompositeTransit[] | null>(null);
+  const [scanning, setScanning] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [quincunx, setQuincunx] = useState(true);
+  const scan = async () => {
+    if (!result) return;
+    setError(""); setTransits(null);
+    try {
+      const days = transitRangeDays(from, to);
+      setScanning(true); setProgress(0);
+      const list = await scanCompositeRange(result.planets, new Date(`${from}T12:00:00Z`), days, quincunx, setProgress);
+      setTransits(list);
+    } catch { setError("Geçerli bir başlangıç ve bitiş tarihi seçin."); }
+    finally { setScanning(false); }
+  };
   const [errs, setErrs] = useState<{ a?: string[]; b?: string[] }>({});
 
-  const updateA = (p: Person) => { setA(p); setResult(null); setError(""); setErrs({}); };
-  const updateB = (p: Person) => { setB(p); setResult(null); setError(""); setErrs({}); };
+  const updateA = (p: Person) => { setA(p); setResult(null); setTransits(null); setError(""); setErrs({}); };
+  const updateB = (p: Person) => { setB(p); setResult(null); setTransits(null); setError(""); setErrs({}); };
   const solve = () => {
     setResult(null);
     setError("");
@@ -103,6 +121,10 @@ export function CompositeWorkspace() {
       );
       if (chart.timezoneFallback || chart.planets.some((p) => !Number.isFinite(p.lon))) throw new Error();
       setResult(chart);
+      setTransits(null);
+      const today = new Date();
+      setFrom(today.toISOString().slice(0,10));
+      setTo(new Date(today.getTime()+365*86400000).toISOString().slice(0,10));
       setTimeout(() => document.getElementById("sonuc")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }), 50);
     } catch {
       setError("Hesaplama tamamlanamadı. Doğum tarihlerini, saatlerini ve seçtiğiniz yerleri kontrol edip yeniden deneyin.");
@@ -122,15 +144,16 @@ export function CompositeWorkspace() {
       </header>
 
       {/* Form */}
-      <div className="mt-5 grid gap-4 md:mt-8 md:grid-cols-2 md:gap-5">
+      <fieldset disabled={scanning} className="mt-5 grid gap-4 md:mt-8 md:grid-cols-2 md:gap-5">
         <PersonCard id="a" label="1. Kişi · Sen" v={a} set={updateA} err={errs.a} />
         <PersonCard id="b" label="2. Kişi · O" v={b} set={updateB} err={errs.b} />
-      </div>
+      </fieldset>
 
       <div className="mt-6 text-center">
         <Button
           type="button"
           onClick={solve}
+          disabled={scanning}
           size="lg"
           className="h-auto w-full whitespace-normal px-8 py-3.5 font-display font-semibold sm:w-auto"
         >
@@ -201,28 +224,17 @@ export function CompositeWorkspace() {
             {result.aspects.length === 0 && <p className="mt-4 text-sm text-muted-foreground">Kullanılan orb sınırlarında majör açı bulunamadı; bu, ilişkinin uyumsuz olduğu anlamına gelmez.</p>}
           </section>
           <section className="border-t border-border pt-6">
-            <h2 className="font-display text-xl font-semibold">Önümüzdeki 12 Ay</h2>
-            <p className="mt-2 text-sm text-muted-foreground">Jüpiter, Satürn, Uranüs, Neptün ve Plüton'un composite haritanıza 1,5° orb içinde yaptığı açılar, bugünden itibaren günlük olarak hesaplandı.</p>
-            {(() => {
-              const fmt = (d: Date) => d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
-              const list = calculateCompositeTransits(result.planets);
-              if (list.length === 0) return <p className="mt-4 text-sm text-muted-foreground">Önümüzdeki 12 ayda yavaş gezegenlerden belirgin bir transit yok; sakin bir dönem.</p>;
-              return (
-                <ul className="mt-4 grid gap-3">
-                  {list.map((t, i) => {
-                    const a = planetName(t.transit), b = planetName(t.target);
-                    return (
-                      <li key={i} className="min-w-0 rounded-xl border border-border bg-card/70 p-4">
-                        <p className="font-medium">{a.glyph} Transit {a.name} {t.aspect.glyph} {t.aspect.name} · Composite {b.glyph} {b.name}</p>
-                        <p className="mt-1 text-sm text-primary">{fmt(t.start)} – {fmt(t.end)} · en yakın: {fmt(t.exact)} ({t.minOrb.toFixed(2)}°)</p>
-                        <p className="mt-1 text-sm">{t.text}</p>
-                        {t.targetUncertain && <p className="mt-1 text-xs text-muted-foreground">Doğum saati bilinmediği için composite {b.name} konumu yaklaşıktır; tarihler kayabilir.</p>}
-                      </li>
-                    );
-                  })}
-                </ul>
-              );
-            })()}
+            <h2 className="font-display text-xl font-semibold">Seçtiğiniz Dönemin Transitleri</h2>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">Jüpiter–Plüton gezegenlerinin kompozit noktalarına 1,5° orb içindeki açıları. Dönemi siz seçin; günlük örnekleme yapılır, tarihler kesin olay zamanları değildir.</p>
+            <fieldset disabled={scanning} className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div><Label htmlFor="transit-from">Transit başlangıcı</Label><Input id="transit-from" type="date" value={from} onChange={e=>{setFrom(e.target.value);setTransits(null);}}/></div>
+              <div><Label htmlFor="transit-to">Transit bitişi</Label><Input id="transit-to" type="date" value={to} onChange={e=>{setTo(e.target.value);setTransits(null);}}/></div>
+              <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={quincunx} onChange={e=>{setQuincunx(e.target.checked);setTransits(null);}}/>150° uyumlama açılarını dahil et</label>
+            </fieldset>
+            <Button className="mt-4" disabled={scanning} onClick={scan}>{scanning?`Transitler hesaplanıyor · %${progress}`:"Seçili dönem transitlerini hesapla"}</Button>
+            <p className="mt-3 text-xs text-muted-foreground">Geniş tarih aralıklarının taranması daha uzun sürer. Yorumlar sembolik fırsat ve dikkat temalarıdır; somut güzellik veya tehlike garantisi değildir.</p>
+            {transits?.length===0&&<p className="mt-4 text-sm">Bu dönemde kullanılan sınırlar içinde transit bulunamadı; bu, olay yaşanmayacağı anlamına gelmez.</p>}
+            {transits&&<ul className="mt-5 grid gap-3">{transits.map((t,i)=>{const a=planetName(t.transit),b=planetName(t.target),fmt=(d:Date)=>d.toLocaleDateString('tr-TR',{timeZone:'UTC'});return <li key={i} className="min-w-0 rounded-xl border border-border bg-card p-5"><h3 className="font-semibold">{a.glyph} Transit {a.name} {t.aspect.glyph} {t.aspect.name} · Kompozit {b.name}</h3><p className="mt-2 text-sm text-primary">{fmt(t.start)} – {fmt(t.end)} · En yakın günlük örnek: {fmt(t.exact)} ({t.minOrb.toFixed(2)}°)</p><p className="mt-2 text-sm leading-6">{t.text}</p>{(t.targetUncertain||result.planets.find(p=>p.key===t.target)?.alternateMidpoint!==undefined)&&<p className="mt-2 text-xs text-muted-foreground">Kompozit konumu belirsiz veya alternatifli; bu transit seçili referans dalına aittir. Tarihler değişebilir.</p>}</li>})}</ul>}
           </section>
         </div>
       )}

@@ -37,6 +37,7 @@ const ASPECT_TONE: Record<string, string> = {
   "Kare": "gerilim ve karar gerektiren anlarla sınar",
   "Üçgen": "akışkan ve kolaylaştırıcı biçimde destekler",
   "Karşıt": "dışarıdan gelen etkiler ve karşı karşıya gelmelerle dengelemeye zorlar",
+  "150°": "farklı ihtiyaçlar arasında sürekli ayarlama ve uyum arayışıyla öne çıkarır",
 };
 
 export function transitText(t: PlanetKey, target: PlanetKey, aspectName: string) {
@@ -45,7 +46,8 @@ export function transitText(t: PlanetKey, target: PlanetKey, aspectName: string)
 
 const sepOf = (a: number, b: number) => Math.abs(((b - a + 540) % 360) - 180);
 
-export function calculateCompositeTransits(planets: CompositePlanet[], from: Date = new Date(), days = HORIZON_DAYS): CompositeTransit[] {
+export function calculateCompositeTransits(planets: CompositePlanet[], from: Date = new Date(), days = HORIZON_DAYS, includeQuincunx = false): CompositeTransit[] {
+  if (!Number.isFinite(from.getTime()) || !Number.isInteger(days) || days < 0) throw new Error("Geçerli bir transit tarih aralığı seçin.");
   const targets = planets.filter((p) => p.key !== "Node");
   const daily: Record<string, number>[] = [];
   for (let d = 0; d <= days; d++) {
@@ -55,7 +57,8 @@ export function calculateCompositeTransits(planets: CompositePlanet[], from: Dat
     daily.push(row);
   }
   const out: CompositeTransit[] = [];
-  for (const t of TRANSITING) for (const target of targets) for (const asp of ASPECTS) {
+  const aspects = includeQuincunx ? [...ASPECTS, { name: "150°", angle: 150, glyph: "⚻", orb: TRANSIT_ORB }] : ASPECTS;
+  for (const t of TRANSITING) for (const target of targets) for (const asp of aspects) {
     let open: { s: number; best: number; bestOrb: number } | null = null;
     const close = (endIdx: number) => {
       if (!open) return;
@@ -82,3 +85,23 @@ export function calculateCompositeTransits(planets: CompositePlanet[], from: Dat
 }
 
 export const planetName = (k: PlanetKey) => PLANETS.find((p) => p.key === k)!;
+
+/** Scan in small browser batches and merge windows crossing batch boundaries. */
+export async function scanCompositeRange(planets: CompositePlanet[], from: Date, days: number, includeQuincunx = true, progress?: (percent: number) => void) {
+  if (!Number.isFinite(from.getTime()) || !Number.isInteger(days) || days < 0) throw new Error("Geçerli bir transit tarih aralığı seçin.");
+  const result: CompositeTransit[] = [];
+  for (let offset = 0; offset <= days; offset += 31) {
+    const count = Math.min(30, days - offset);
+    const rows = calculateCompositeTransits(planets, new Date(from.getTime() + offset * 86400000), count, includeQuincunx);
+    for (const row of rows) {
+      const previous = [...result].reverse().find(t => t.transit === row.transit && t.target === row.target && t.aspect.angle === row.aspect.angle);
+      if (previous && row.start.getTime() - previous.end.getTime() === 86400000) {
+        previous.end = row.end;
+        if (row.minOrb < previous.minOrb) { previous.minOrb = row.minOrb; previous.exact = row.exact; }
+      } else result.push(row);
+    }
+    progress?.(Math.round((offset + count + 1) / (days + 1) * 100));
+    await new Promise(resolve => setTimeout(resolve, 0));
+  }
+  return result.sort((a,b)=>a.start.getTime()-b.start.getTime());
+}

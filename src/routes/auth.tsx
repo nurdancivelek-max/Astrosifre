@@ -11,9 +11,9 @@ export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
       { title: "Giriş / Hesap Oluştur — Astrosifre" },
-      { name: "description", content: "Birden çok kişinin haritasını kaydetmek için ücretsiz Astrosifre hesabı açın." },
+      { name: "description", content: "AstroŞifre danışan portalı için e-posta hesabınızı oluşturun. VIP erişimi AstroŞifre onayına tabidir." },
       { property: "og:title", content: "Giriş — Astrosifre" },
-      { property: "og:description", content: "Haritalarınızı kaydedin." },
+      { property: "og:description", content: "Kişisel haritanız ve onaylı VIP üyeliğiniz." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -33,7 +33,7 @@ function AuthPage() {
     setBusy(true);
     if (mode === "in") {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) toast.error("E-posta veya şifre hatalı"); else navigate({ to: "/haritalarim" });
+      if (error) toast.error("E-posta veya şifre hatalı"); else navigate({ to: "/portal" });
     } else {
       const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } });
       if (error) toast.error(error.message); else toast.success("Hesabınızı onaylamak için e-postanızı kontrol edin.");
@@ -45,14 +45,14 @@ function AuthPage() {
     const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
     if (r.error) return toast.error("Google ile giriş başarısız");
     if (r.redirected) return;
-    navigate({ to: "/haritalarim" });
+    navigate({ to: "/portal" });
   };
 
   return (
     <div className="mx-auto max-w-md px-4 py-16">
       <div className="rounded-xl border border-border bg-card/80 p-8 shadow-glow">
         <h1 className="font-display text-2xl font-bold">{mode === "in" ? "Giriş yap" : "Hesap oluştur"}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Hesap opsiyoneldir; yalnızca haritaları kaydetmek için gerekir.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Günün gökyüzü herkese açık. Kişisel alanınız için e-posta hesabı oluşturun; VIP erişimi ayrıca AstroŞifre onayı gerektirir.</p>
         <Button variant="outline" className="mt-6 w-full" onClick={google}>Google ile devam et</Button>
         <div className="my-5 text-center text-xs text-muted-foreground">veya</div>
         <form onSubmit={submit} className="grid gap-4">
