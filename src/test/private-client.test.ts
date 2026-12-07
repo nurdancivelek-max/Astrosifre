@@ -3,7 +3,7 @@ import { clientAccess, invitationCodeSchema, partnerInputSchema, privacyRequestS
 import { isPrivateToolPath } from '@/lib/private-paths';
 vi.mock('@tanstack/react-start',()=>({createServerFn:()=>({middleware(){return this;},inputValidator(){return this;},handler(fn:unknown){return fn;}})}));
 vi.mock('@/integrations/supabase/auth-middleware',()=>({requireSupabaseAuth:{}}));
-import { getPrivateAdministration, claimClientInvitation, issueClientInvitation, reviewPrivacyRequest } from '@/lib/private-client.functions';
+import { registerWithPersonalInvitation, getPrivateAdministration, claimClientInvitation, issueClientInvitation, reviewPrivacyRequest } from '@/lib/private-client.functions';
 import { saveClubProfile, savePartner, decideVip, requestVip } from '@/lib/club.functions';
 import { requestFreeReport } from '@/lib/reports.functions';
 import { getSoulmateMatches } from '@/lib/soulmate.functions';
@@ -14,6 +14,7 @@ const call=(fn:unknown,db:unknown,data?:unknown)=>(fn as Handler)({data,context:
 const denied=()=>({rpc:vi.fn().mockResolvedValue({data:false,error:null}),from:vi.fn()});
 const birth={name:'Unnecessary partner name',date:'1990-05-15',time:'',place:{name:'İstanbul',latitude:41,longitude:29,timezone:'Europe/Istanbul'}};
 describe('private client boundaries',()=>{
+ it('retires legacy invitation signup without creating an account',async()=>{const db=denied();await expect(call(registerWithPersonalInvitation,db,{email:'friend@example.test',password:'test-password',code:'a'.repeat(64)})).rejects.toThrow('Davet kodları kaldırıldı');expect(db.from).not.toHaveBeenCalled();});
  it('rejects preregistration before any database operation',async()=>{const db=denied();await expect(call(requestVip,db,{plan:'annual'})).rejects.toThrow('ön kayıt kapalıdır');expect(db.rpc).not.toHaveBeenCalled();});
  it('excludes every tool and account path from indexing without hiding public legal pages',()=>{
   for(const path of ['/auth','/portal','/portal/sinastri','/astrolog/horary','/astrolog/kompozit','/dogum-haritasi','/yukselen','/bizden-ne-olur','/ruh-esim','/raporlar','/haritalarim','/horary']) expect(isPrivateToolPath(path)).toBe(true);

@@ -5,30 +5,21 @@ import { invitationCodeSchema, invitationEmailSchema, invitationRegistrationSche
 
 export const registerWithPersonalInvitation = createServerFn({ method: "POST" })
   .inputValidator(d => invitationRegistrationSchema.parse(d))
-  .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { registerInvitedAccount } = await import("./invitation-registration.server");
-    return registerInvitedAccount(supabaseAdmin, data);
+  .handler(async () => {
+    throw new Error("Davet kodları kaldırıldı. Siteden Kulübe başvurabilirsiniz.");
   });
 
 export const getPrivateClientSettings = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
-  const [friends, requests] = await Promise.all([
-    context.supabase.from("friend_invite_requests").select("*").eq("user_id", context.userId).order("created_at", { ascending: false }).limit(50),
-    context.supabase.from("privacy_requests").select("*").eq("user_id", context.userId).order("created_at", { ascending: false }).limit(50),
-  ]);
-  if (friends.error || requests.error) throw new Error("Talepleriniz yüklenemedi.");
-  return { friends: friends.data, requests: requests.data };
+  const requests = await context.supabase.from("privacy_requests").select("*").eq("user_id", context.userId).order("created_at", { ascending: false }).limit(50);
+  if (requests.error) throw new Error("Talepleriniz yüklenemedi.");
+  return { requests: requests.data };
 });
 export const getPrivateAdministration = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const { requireClubAccess } = await import("./club-access.server");
   await requireClubAccess(context.supabase, context.userId, "admin");
-  const [invitations, friends, requests] = await Promise.all([
-    context.supabase.from("client_invitations").select("id,email,created_at,expires_at,claimed_at,revoked_at").order("created_at", { ascending: false }).limit(100),
-    context.supabase.from("friend_invite_requests").select("*").eq("status", "pending").order("created_at").limit(100),
-    context.supabase.from("privacy_requests").select("*").neq("status", "answered").order("created_at").limit(100),
-  ]);
-  if (invitations.error || friends.error || requests.error) throw new Error("Yönetim talepleri yüklenemedi.");
-  return { invitations: invitations.data, friends: friends.data, requests: requests.data };
+  const requests = await context.supabase.from("privacy_requests").select("*").neq("status", "answered").order("created_at").limit(100);
+  if (requests.error) throw new Error("Yönetim talepleri yüklenemedi.");
+  return { requests: requests.data };
 });
 export const issueClientInvitation = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
   .inputValidator(d => z.object({ email: invitationEmailSchema, requestId: z.string().uuid().optional() }).parse(d))

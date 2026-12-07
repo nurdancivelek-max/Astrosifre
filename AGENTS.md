@@ -23,16 +23,18 @@
 - Use unique IDs for every birth-form instance and invalidate selected place coordinates when its text changes; labels and calculations must target the same person/place.
 - Mark composite windows active beyond the selected date range; clipped dates must not appear to be the true beginning or ending.
 
-- Keep public signup/preregistration closed and paid activation rejected in decision validation and approve_vip; consulting gifts remain admin-only so direct calls cannot bypass owner-controlled access.
+- Email/password applications create pending memberships; keep paid activation rejected in decision validation and approve_vip; consulting gifts remain admin-only so direct calls cannot bypass owner-controlled access.
 - Keep legal pages in public routes with a shared LegalPage layout; retain draft notices until controller identity, retention and transfer terms are verified. Describe actual providers and analytics settings rather than promising no third-party sharing.
 
 - Public pages expose daily sky only, no personal astrology computation entry; keep dormant mini-analysis code pure and browser-local, with city-only geocoding, so it cannot store birth data if reused.
 
 - Preserve the client platform with its original table grants and row-level access; reverse temporary access suspensions through forward migrations, never by deleting legacy client rows.
 
-- Keep hosted public signup disabled (all providers) and preregistration RPC revoked; only the invitation-registration server handler may provision an unconfirmed account after validating the email-bound code. The signup trigger repeats validation and consumes hashed, expiring, single-use codes with row locking; email confirmation and admin-granted entitlement remain separate.
-- Keep WhatsApp contact and personal invitation message construction in the browser-safe whatsapp-contact module; send manually, never include codes in app URLs or claim provider delivery.
-- Disable legacy shared referral access; friends submit requests and administrators issue personal codes to prevent uncontrolled registration.
+- Email/password signup uses the standard confirmed-email flow; create_club_profile always creates a pending membership regardless of user metadata. Only administrator approve_vip may grant client access; Google remains disabled.
+- Keep any WhatsApp contact construction browser-safe; never claim automatic provider delivery.
+- Retire invitation-code and shared-referral entry points without deleting historical rows; friends apply directly and administrators approve access.
 - Strip partner names before persistence and require separate notice/authority declarations with version/timestamp; these declarations never substitute for the partner’s legal consent.
 - Track deletion requests with owner/admin RLS and administrator responses; status changes are not deletion fulfillment and must never claim otherwise.
 - Administrator tool entitlement is role-derived, separate from client gifts; reject gifts to administrator accounts so self-approval cannot mint membership.
+
+- Keep code-free application validation and signup in browser-safe club-registration.ts; pass no role, entitlement or invitation metadata.

@@ -11,12 +11,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "AstroŞifre özel danışanlarına davet ve yönetici onayıyla sunulan dijital bir keşif alanıdır.",
+          "AstroŞifre özel danışanlarına başvuru ve yönetici onayıyla sunulan dijital bir keşif alanıdır.",
       },
       { property: "og:title", content: "AstroŞifre — Özel danışan keşif alanı" },
       {
         property: "og:description",
-        content: "Özel davet, kişisel harita ve AstroŞifre ile sürdürülen danışan bağı.",
+        content: "Onaylı üyelik, kişisel harita ve AstroŞifre ile sürdürülen danışan bağı.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
 });
 
 const DOORS = [
-  { num: "01", title: "AstroŞifre Kulübü", subtitle: "Size özel gökyüzü", icon: DoorOpen, text: "Kişisel davetiniz ve AstroŞifre onayıyla içeri girin. Kişisel doğum haritanız ve bugünün transitleri AstroŞifre Kulübü’nda sizi bekliyor.", to: "/portal" as const, label: "Kulübe gir" },
+  { num: "01", title: "AstroŞifre Kulübü", subtitle: "Size özel gökyüzü", icon: DoorOpen, text: "Başvurunuz AstroŞifre tarafından onaylandığında içeri girin. Kişisel doğum haritanız ve bugünün transitleri AstroŞifre Kulübü’nda sizi bekliyor.", to: "/portal" as const, label: "Kulübe gir" },
   { num: "02", title: "Bizden Ne Olur?", subtitle: "İki harita · Sinastri", icon: Heart, text: "Kendi haritanız ve en fazla iki partner ile ilişkinizin sevgi, iletişim ve denge temalarını keşfedin.", to: "/portal/sinastri" as const, label: "Sinastri alanına gir" },
   { num: "03", title: "AstroŞifre Danışma Hattı", subtitle: "Yalnızca size özel", icon: Sun, text: "AstroŞifre Kulübü’nda AstroŞifre Ekibi ile doğrudan, özel olarak yazışın. Kişisel sorularınız ortak bir alanda görünmez.", to: "/portal/mesajlar" as const, label: "Danışma hattını aç" },
 ];
@@ -57,7 +57,7 @@ function Index() {
               göksel bir pencere.
             </p>
             <p className="mt-4 max-w-sm text-sm leading-7 text-muted-foreground sm:text-base">
-              AstroŞifre, özel danışanlara sunulan dijital bir keşif alanıdır. Kişisel haritanız, ilişkinizin dinamikleri ve AstroŞifre ile özel yazışmalarınız tek bir yerde; yalnızca kişisel davet ve onayla.
+              AstroŞifre, özel danışanlara sunulan dijital bir keşif alanıdır. Kişisel haritanız, ilişkinizin dinamikleri ve AstroŞifre ile özel yazışmalarınız tek bir yerde; yalnızca AstroŞifre onayıyla.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button asChild size="lg" className="h-12 bg-gold text-primary-foreground">
@@ -66,11 +66,11 @@ function Index() {
                 </a>
               </Button>
               <Button asChild variant="outline" className="h-12 bg-background/80">
-                <Link to="/auth">Davetli giriş</Link>
+                <Link to="/auth">Giriş / Başvuru</Link>
               </Button>
             </div>
             <p className="mt-5 text-xs text-muted-foreground">
-              Kulüp davetle üye alır.
+              Kulüp, AstroŞifre onayıyla üye alır.
             </p>
           </div>
         </div>
@@ -124,7 +124,7 @@ function Index() {
       <div id="bugunun-gokyuzu" className="scroll-mt-24 border-y border-border bg-background"><div className="mx-auto max-w-6xl px-5 sm:px-8"><SkyToday /></div></div>
       <section aria-label="AstroŞifre Hakkında" className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
         <div className="mb-10 max-w-3xl"><h2 className="font-display text-2xl">AstroŞifre Yaklaşımı</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">Gökyüzünün sembollerine birlikte bakmak için bir alan. Kendi haritanız, günlük gezegen döngüleri ve ilişkinizin dinamikleri üzerine düşünmenize eşlik eder; kesin bir kader veya gelecek vaadi sunmaz.</p><p className="mt-3 text-sm leading-7 text-muted-foreground">Yorumların bir bölümü otomatik hazırlanır. Yorum bir pusuladır; karar her zaman sizindir.</p></div>
-        <div className="mb-10 rounded-2xl border border-border bg-card p-6 sm:p-8"><h2 className="font-display text-2xl">AstroŞifre Kulübü</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">Kulüp davetle üye alır. Günün gökyüzü herkese açıktır. Kişisel harita, transitler, sinastri ve özel yazışmalar yalnızca AstroŞifre’nin davet ettiği üyelere açıktır. Ödeme alınmaz.</p><Button asChild className="mt-5"><a href="mailto:astrosifre@gmail.com">Bana yazın</a></Button></div>
+        <div className="mb-10 rounded-2xl border border-border bg-card p-6 sm:p-8"><h2 className="font-display text-2xl">AstroŞifre Kulübü</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">Kulüp, AstroŞifre onayıyla üye alır. Günün gökyüzü herkese açıktır. Kişisel harita, transitler, sinastri ve özel yazışmalar yalnızca AstroŞifre’nin onayladığı üyelere açıktır. Ödeme alınmaz.</p><Button asChild className="mt-5"><a href="mailto:astrosifre@gmail.com">Bana yazın</a></Button></div>
         <div className="grid gap-7 sm:grid-cols-3">
           {[
             { title: "Sorunuzu getirin", text: "Merakınız, keşfinizin başlangıcı." },

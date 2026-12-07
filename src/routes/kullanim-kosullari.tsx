@@ -3,19 +3,19 @@ import { LegalPage, LegalSection } from "@/components/LegalPage";
 import { legalHead } from "@/lib/legal-head";
 
 export const Route = createFileRoute("/kullanim-kosullari")({
-  head: () => legalHead("Kullanım Koşulları", "AstroŞifre davetli danışan erişimi ve astrolojik yorumların sınırları hakkında kullanım koşulları taslağı.", "/kullanim-kosullari"),
+  head: () => legalHead("Kullanım Koşulları", "AstroŞifre onaylı danışan erişimi ve astrolojik yorumların sınırları hakkında kullanım koşulları taslağı.", "/kullanim-kosullari"),
   component: TermsPage,
 });
 
 function TermsPage() {
-  return <LegalPage title="Kullanım Koşulları" intro="Özel davetli AstroŞifre Kulübü’nün kullanım çerçevesi.">
+  return <LegalPage title="Kullanım Koşulları" intro="Onaylı üyeler için AstroŞifre Kulübü’nün kullanım çerçevesi.">
     <p>Site / kulüp adı: AstroŞifre. İletişim: astrosifre@gmail.com. Veri sorumlusunun resmi kimliği ve başvuru adresi henüz belirlenmemiştir.</p>
     <LegalSection title="1. Astrolojik yorumların sınırları">
       <p>AstroŞifre’deki hesaplamalar ve yorumlar astrolojik sembolizm, eğlence ve kişisel keşif amaçlıdır. Bilimsel olarak doğrulanmış gelecek öngörüsü, kesin sonuç veya ilişki başarısı garantisi sunmaz. Otomatik yorumlar birebir insan değerlendirmesi anlamına gelmez.</p>
       <p>İçerikler tıbbi, psikolojik, hukuki veya finansal tavsiye yerine geçmez. Önemli kararlar için ilgili alandaki yetkin uzmana başvurun. Doğum saati bilinmiyorsa veya bilgiler hatalıysa hesaplama belirsizliği artar.</p>
     </LegalSection>
-    <LegalSection title="2. Davetli hesap ve erişim">
-      <p>Günün gökyüzü ve tanıtım herkese açıktır. AstroŞifre Kulübü davetle üye alır. Herkese açık kayıt ve ön kayıt, Google dahil kapalıdır. Özel araçlar yalnızca AstroŞifre’nin davet edip erişim verdiği mevcut hesaplara açıktır. Davet kodu veya e-posta doğrulaması tek başına yeni hesap ya da araç erişimi sağlamaz.</p>
+    <LegalSection title="2. Başvuru ve erişim">
+      <p>Günün gökyüzü ve tanıtım herkese açıktır. AstroŞifre Kulübü, AstroŞifre onayıyla üye alır. Sitede e-posta ve şifreyle başvuru yapılabilir; kod gerekmez. E-posta doğrulanana ve AstroŞifre onay verene kadar özel araçlar kapalıdır. Google ile giriş sunulmaz.</p>
       <p>Özel danışanlara yönetici tarafından bir yıllık hediye erişim tanımlanabilir. Ücretli üyelik satışı, ödeme toplama, otomatik ücretlendirme ve ücretli üyeliğe otomatik geçiş yoktur.</p>
     </LegalSection>
     <LegalSection title="3. AstroŞifre Kulübü’nün kullanımı">

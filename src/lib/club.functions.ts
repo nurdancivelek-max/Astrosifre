@@ -41,7 +41,7 @@ export const sendClubMessage = createServerFn({ method: "POST" }).middleware([re
 });
 export const getAstrolog = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).inputValidator((d: unknown) => z.object({ page: z.number().int().min(0).default(0), search: z.string().trim().max(80).default("") }).parse(d ?? {})).handler(async ({data,context}) => {
   const { data: admin } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
-  if (!admin) return { allowed: false as const, profiles: [], memberships: [], messages: [] };
+  if (!admin) return { allowed: false as const, viewerId: context.userId, profiles: [], memberships: [], messages: [] };
   let q = context.supabase.from("profiles").select("*").order("created_at", { ascending: false }).range(data.page*50,data.page*50+49);
   if (data.search) q = q.ilike("email", `%${data.search.replace(/[%_]/g, "")}%`);
   const p = await q; if (p.error) throw new Error("Danışan listesi yüklenemedi.");
@@ -59,7 +59,7 @@ export const getAstrolog = createServerFn({ method: "GET" }).middleware([require
       messages.push(...(r.data ?? []));
     }
   }
-  return { allowed: true as const, profiles: p.data ?? [], memberships: m.data ?? [], messages };
+  return { allowed: true as const, viewerId: context.userId, profiles: p.data ?? [], memberships: m.data ?? [], messages };
 });
 export const decideVip = createServerFn({method:"POST"}).middleware([requireSupabaseAuth]).inputValidator((d) => z.object({ userId:z.string().uuid(), plan:vipDecisionSchema }).parse(d)).handler(async ({data,context}) => {
   if(data.plan === "gift" && data.userId === context.userId) throw new Error("Yönetici erişimi danışan üyeliğinden ayrıdır.");

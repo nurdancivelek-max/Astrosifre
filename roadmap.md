@@ -1,10 +1,8 @@
-# AstroŞifre — WhatsApp kişisel davet akışı
-- [x] WhatsApp’tan davet iste düğmesi: +90 533 143 49 49
-- [x] E-postaya bağlı, tek kullanımlık davetle ilk hesap oluşturma; e-posta doğrulama ve yönetici erişim onayı ayrı
-- [x] Yönetici kişisel davet mesajını WhatsApp ile manuel paylaşma düğmesi
-- [x] 96 test; gerçek sunucuda yanlış e-posta, ilk hesap oluşturma, onay e-postası isteği, tekrar kod kullanma ve e-posta doğrulanmadan giriş engeli; 375px / 1280px giriş ekranı
-- [ ] Gerçek telefonda WhatsApp gönderimi ve e-posta bağlantısına tıklayarak tamamlanan doğrulama — kullanıcı kontrolü bekliyor; yönetici düğmesi gerçek hesapta denenemedi
-- [ ] Hukuki hazırlık — resmi kimlik/adres, sebepler, saklama ve aktarım şartları doğrulanmayı bekliyor; taslak uyarıları korunur
+# AstroŞifre — sade başvuru ve onay
+- [x] Davet kodlarını ekranlardan kaldır; e-posta/şifre ile başvuruyu aç
+- [x] Yeni hesapları beklemede tut; yalnız yönetici onayıyla 1 yıllık erişim ver
+- [x] Masada tek Onayla / Reddet; mevcut veriler ve hesaplamalar korunur
+- [x] 101 test; gerçek başvuru, tek onay, ret ve izinsiz veri erişimi kontrolleri; 375px / 1280px ekranlar; geçici hesaplar temizlendi
+- [ ] Hukuki hazırlık — resmi kimlik/adres, sebepler, saklama ve aktarım şartları kullanıcı doğrulamasını bekliyor
 - [ ] Yayın — açık kullanıcı onayı bekleniyor
-
-Mevcut tasarım, hesaplamalar, hesaplar ve veriler korunur. Ödeme ve otomatik ücretli geçiş eklenmez.
+- [ ] Gerçek e-posta bağlantısını açarak doğrulama ve fiziksel telefonda deneme — kullanıcı kontrolünü bekliyor
