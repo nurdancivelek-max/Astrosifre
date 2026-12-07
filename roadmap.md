@@ -1,4 +1,6 @@
 # AstroŞifre — güncel işler
+- [x] Gerçek kompozit göstergelerine dayalı tek metin özet ve AstroŞifre imzası; ekran ve PDF
+- [x] PDF açma alternatifi; masaüstü indirme ve telefon benzetiminde paylaşma/açma kontrolü, 119 test; fiziksel iPhone kullanıcı denemesini bekliyor
 - [x] Davet kodlarını ekranlardan kaldır; e-posta/şifre ile başvuruyu aç
 - [x] Yeni hesapları beklemede tut; yalnız yönetici onayıyla 1 yıllık erişim ver
 - [x] Masada tek Onayla / Reddet; mevcut veriler ve hesaplamalar korunur

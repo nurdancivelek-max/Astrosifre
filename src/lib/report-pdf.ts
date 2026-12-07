@@ -41,8 +41,24 @@ export async function buildReportPdf(report:PdfReport, fontBytes?:Uint8Array):Pr
 }
 export async function deliverReportPdf(blob:Blob){
  const filename='AstroSifre-rapor.pdf';const file=new File([blob],filename,{type:blob.type});
- if(matchMedia('(pointer: coarse)').matches&&navigator.canShare?.({files:[file]})){
-  try{await navigator.share({files:[file],title:'AstroŞifre raporu'});return;}catch(e){if((e as DOMException).name==='AbortError')return;}
+ if(matchMedia('(pointer: coarse)').matches&&navigator.share&&navigator.canShare?.({files:[file]})){
+  try{await navigator.share({files:[file],title:'AstroŞifre raporu'});return;}catch(e){if((e as DOMException).name==='AbortError')return;throw e;}
  }
+ // No awaited fallback: Safari may lose user activation after a failed share.
+ if(isAppleMobile()) { openReportPdf(blob); return; }
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+
+export function isAppleMobile() {
+ return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+}
+
+/** Invoke synchronously from a click, never after generation or a failed share. */
+export function openReportPdf(blob:Blob) {
+ const url=URL.createObjectURL(blob);
+ const tab=window.open(url,'_blank');
+ if(tab) tab.opener=null;
+ else window.location.assign(url);
+ // A PDF reader can fetch pages after navigation; do not revoke immediately.
+ setTimeout(()=>URL.revokeObjectURL(url),300000);
 }

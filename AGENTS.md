@@ -43,3 +43,5 @@
 - Keep synastry and daily-sky readings in deterministic, concise Turkish templates; retain visible planet names, aspect names and orb values, and avoid guaranteed outcomes.
 - Derive synastry conclusions from the existing weighted aspect model; label scores as symbolic balance, never success probability, and omit scores without aspects.
 - Build PDF reports from plain data in browser event handlers with embedded Unicode fonts; prepare before download/share, preserve uncertainty, and never persist or auto-send drafts.
+- Compose composite summaries locally from unambiguous calculated aspects; share one text between screen and PDF to avoid invented narrative.
+- Open prepared PDFs synchronously from a separate click; failed native sharing must offer an explicit open action rather than lose Safari user activation.
