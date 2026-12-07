@@ -9,7 +9,7 @@ export function MobileNavigation() {
     { to: "/", label: "Gökyüzü", icon: Home },
     { to: "/portal/sinastri", label: "Bizden Ne Olur?", icon: Heart },
     { to: "/portal/mesajlar", label: "Danışma Hattı", icon: ScrollText },
-    { to: user ? "/portal" : "/auth", label: user ? "Portalım" : "Giriş", icon: UserRound },
+    { to: user ? "/portal" : "/auth", label: user ? "AstroŞifre Danışan Alanı" : "Giriş", icon: UserRound },
   ] as const;
   return (
     <nav

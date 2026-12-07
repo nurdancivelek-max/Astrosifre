@@ -25,3 +25,5 @@
 
 - Keep preregistration separate from VIP activation: enforce paused paid sales in both decision validation and approve_vip; consulting gifts remain admin-only so direct calls cannot bypass the launch restriction.
 - Keep legal pages in public routes with a shared LegalPage layout; retain draft notices until controller identity, retention and transfer terms are verified. Describe actual providers and analytics settings rather than promising no third-party sharing.
+
+- Keep the public mini analysis pure and browser-local with transient React state only; show no ascendant without time and check the full local calendar day for lunar sign uncertainty. Geocoding may send only the city query, never birth data.

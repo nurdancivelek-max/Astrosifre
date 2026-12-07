@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Heart, Sun, Compass, DoorOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { MiniAnalysis } from "@/components/MiniAnalysis";
 import { SkyToday } from "@/components/SkyToday";
 import hero from "@/assets/astrosifre-light-hero.png.asset.json";
 
@@ -16,7 +17,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "AstroŞifre — Gökyüzü, sorularınız ve siz" },
       {
         property: "og:description",
-        content: "Günlük gökyüzü rehberi ve size özel AstroŞifre danışan portalı.",
+        content: "Günlük gökyüzü rehberi ve size özel AstroŞifre Danışan Alanı.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -26,9 +27,9 @@ export const Route = createFileRoute("/")({
 });
 
 const DOORS = [
-  { num: "01", title: "Danışan Kapısı", subtitle: "Size özel gökyüzü", icon: DoorOpen, text: "E-posta hesabınızla içeri girin. Kişisel doğum haritanız ve bugünün transitleri onaylı VIP alanında sizi bekliyor.", to: "/portal" as const, label: "Özel alanıma gir" },
+  { num: "01", title: "AstroŞifre Danışan Alanı", subtitle: "Size özel gökyüzü", icon: DoorOpen, text: "E-posta hesabınızla içeri girin. Kişisel doğum haritanız ve bugünün transitleri AstroŞifre Danışan Alanı’nda sizi bekliyor.", to: "/portal" as const, label: "Danışan Alanı’na gir" },
   { num: "02", title: "Bizden Ne Olur?", subtitle: "İki harita · Sinastri", icon: Heart, text: "Kendi haritanız ve en fazla iki partner ile ilişkinizin sevgi, iletişim ve denge temalarını keşfedin.", to: "/portal/sinastri" as const, label: "Sinastri alanına gir" },
-  { num: "03", title: "AstroŞifre Danışma Hattı", subtitle: "Yalnızca size özel", icon: Sun, text: "VIP alanında AstroŞifre Ekibi ile doğrudan, özel olarak yazışın. Kişisel sorularınız ortak bir alanda görünmez.", to: "/portal/mesajlar" as const, label: "Danışma hattını aç" },
+  { num: "03", title: "AstroŞifre Danışma Hattı", subtitle: "Yalnızca size özel", icon: Sun, text: "AstroŞifre Danışan Alanı’nda AstroŞifre Ekibi ile doğrudan, özel olarak yazışın. Kişisel sorularınız ortak bir alanda görünmez.", to: "/portal/mesajlar" as const, label: "Danışma hattını aç" },
 ];
 
 function Index() {
@@ -57,13 +58,12 @@ function Index() {
               göksel bir pencere.
             </p>
             <p className="mt-4 max-w-sm text-sm leading-7 text-muted-foreground sm:text-base">
-              Bazen bir soru, bazen bir ilişki, bazen de kendiniz. Gökyüzünün sembollerinde yeni bir
-              bakış açısı bulun.
+              Aklınızdaki o soru için gökyüzüne bir de birlikte bakalım. Bugünün gökyüzü herkese açık. Kendi haritanız ve ilişkiniz için ücretsiz ön kayıt bırakabilirsiniz.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button asChild size="lg" className="h-12 bg-gold text-primary-foreground">
                 <a href="#uc-kapi">
-                  Şifremi aç <ArrowDown aria-hidden="true" />
+                  Üç kapıyı gör <ArrowDown aria-hidden="true" />
                 </a>
               </Button>
               <Button asChild variant="outline" className="h-12 bg-background/80">
@@ -71,18 +71,20 @@ function Index() {
               </Button>
             </div>
             <p className="mt-5 text-xs text-muted-foreground">
-              Günün gökyüzü ücretsiz · Kişisel alan e-posta hesabı ve VIP onayıyla açılır
+              Günün gökyüzü ücretsiz · Ön kayıt erişim başlatmaz; özel danışanlara AstroŞifre onayıyla 1 yıl hediye erişim verilebilir.
             </p>
           </div>
         </div>
       </section>
+
+      <MiniAnalysis />
 
       <section id="uc-kapi" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-12 sm:px-8 lg:py-16">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase text-primary">Üç kapı</p>
             <h2 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">
-              Size özel alanın kapısını açın
+              Üç kapı, tek AstroŞifre Danışan Alanı
             </h2>
           </div>
           <span className="text-sm text-muted-foreground">Keşif sizinle başlar.</span>
@@ -126,8 +128,9 @@ function Index() {
           <SkyToday />
         </div>
       </div>
-      <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
-        <div className="mb-10 rounded-2xl border border-border bg-card p-6 sm:p-8"><h2 className="font-display text-2xl">AstroŞifre VIP Kulübü</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">Şimdilik yalnızca ücretsiz ön kayıt alıyoruz. Ödeme alınmaz; ön kayıt VIP erişimi başlatmaz. Özel danışanlara AstroŞifre onayıyla 1 yıl hediye erişim verilebilir.</p><Button asChild className="mt-5"><Link to="/portal" hash="uyelik">VIP ön kayıt seçeneklerini gör</Link></Button></div>
+      <section aria-label="AstroŞifre Hakkında" className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+        <div className="mb-10 max-w-3xl"><h2 className="font-display text-2xl">AstroŞifre Yaklaşımı</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">Gökyüzünün sembollerine birlikte bakmak için bir alan. Kendi haritanız, günlük gezegen döngüleri ve ilişkinizin dinamikleri üzerine düşünmenize eşlik eder; kesin bir kader veya gelecek vaadi sunmaz.</p><p className="mt-3 text-sm leading-7 text-muted-foreground">Yorumların bir bölümü otomatik hazırlanır. Yorum bir pusuladır; karar her zaman sizindir.</p></div>
+        <div className="mb-10 rounded-2xl border border-border bg-card p-6 sm:p-8"><h2 className="font-display text-2xl">AstroŞifre Danışan Alanı</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">Ücretsiz ön kayıt bırakabilirsiniz. Ön kayıt erişim başlatmaz; özel danışanlara AstroŞifre onayıyla 1 yıl hediye erişim verilebilir. Ödeme alınmaz.</p><Button asChild className="mt-5"><Link to="/portal" hash="uyelik">Ön kayıt seçeneklerini gör</Link></Button></div>
         <div className="grid gap-7 sm:grid-cols-3">
           {[
             { title: "Sorunuzu getirin", text: "Merakınız, keşfinizin başlangıcı." },

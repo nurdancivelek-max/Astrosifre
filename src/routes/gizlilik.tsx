@@ -9,7 +9,8 @@ export const Route = createFileRoute("/gizlilik")({
 
 function PrivacyPage() {
   return <LegalPage title="Gizlilik Politikası" intro="Hesap bilgileriniz, tarayıcıda tutulan oturum verileri ve siteyi çalıştırmak için kullanılan hizmetler hakkında açık bilgi.">
-    <LegalSection title="1. Hesap ve özel alan bilgileri">
+    <LegalSection title="1. Hesap ve AstroŞifre Danışan Alanı bilgileri">
+      <p>Üyeliksiz mini analize girilen doğum tarihi, saati ve seçilen yer yalnızca tarayıcı belleğinde hesaplanır; hesap kaydına, yerel depolamaya veya rapor talebine yazılmaz ve analiz amacıyla dış hizmetlere gönderilmez. Şehir araması ve ziyaret ölçümü aşağıda açıklanan dış hizmetleri kullanır. Sayfadan ayrıldığınızda mini analiz bilgileri korunmaz.</p>
       <p>E-posta, profil, doğum ve partner bilgileri, üyelik kayıtları, mesajlar ve kullanılan özelliğe göre rapor talepleri Lovable Cloud üzerinde işlenir. Giriş ve hesap doğrulaması da bu hizmet üzerinden yürütülür. Google ile giriş yapmayı seçerseniz Google kimlik doğrulama sürecine katılır ve hesap bilgileri giriş hizmetiyle paylaşılır.</p>
       <p>Şifrenizi veya sağlık, finans, kimlik belgesi gibi gereksiz hassas bilgileri mesajlara yazmayın. Başkasına ait doğum bilgilerini yalnızca bu bilgileri kullanmaya yetkiliyseniz ekleyin.</p>
     </LegalSection>

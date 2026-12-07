@@ -108,7 +108,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 const NAV = [
   { to: "/", label: "Günün Gökyüzü" },
-  { to: "/portal", label: "Danışan Portalı" },
+  { to: "/portal", label: "AstroŞifre Danışan Alanı" },
   { to: "/portal/sinastri", label: "Bizden Ne Olur?" },
   { to: "/portal/mesajlar", label: "Danışma Hattı" },
 ] as const;

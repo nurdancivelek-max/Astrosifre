@@ -26,3 +26,9 @@
 - Denemeler geçici danışan ve yönetici hesabıyla yapıldı; gerçek hesap verileri değiştirilmedi.
 - Google ile canlı giriş ve gerçek e-posta doğrulama teslimatı bu kontrolde denenmedi.
 - Kalan danışman kontrolleri bilerek yalnızca doğrulanmış hesaplardan çağrılabilir; referans/rapor tabloları hizmet hesabı dışında kilitli.
+
+## Üyeliksiz keşif ve metin birliği
+- [x] Üç kapıyı gör, AstroŞifre Danışan Alanı adı ve onaylanan açıklamalar
+- [x] Yerel mini analiz, isteğe bağlı saat ve Ay belirsizliği
+- [x] Mini analiz veri akışı, 375px / 1280px ekran kontrolleri, gerçek Ay burcu geçişi ve 70 test; doğum tarihi/saatinin ağ isteklerine veya tarayıcı depolamasına yazılmadığı doğrulandı (şehir sonuçları denemede sabitlendi).
+- [ ] Yeni kayıtları geçici durdurma — kullanıcı kararı bekleniyor
