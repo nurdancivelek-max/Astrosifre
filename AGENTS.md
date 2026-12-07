@@ -39,3 +39,5 @@
 - Administrator tool entitlement is role-derived, separate from client gifts; reject gifts to administrator accounts so self-approval cannot mint membership.
 
 - Keep code-free application validation and signup in browser-safe club-registration.ts; pass no role, entitlement or invitation metadata.
+
+- Keep synastry and daily-sky readings in deterministic, concise Turkish templates; retain visible planet names, aspect names and orb values, and avoid guaranteed outcomes.

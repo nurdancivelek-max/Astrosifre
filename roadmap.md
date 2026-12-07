@@ -1,4 +1,4 @@
-# AstroŞifre — sade başvuru ve onay
+# AstroŞifre — güncel işler
 - [x] Davet kodlarını ekranlardan kaldır; e-posta/şifre ile başvuruyu aç
 - [x] Yeni hesapları beklemede tut; yalnız yönetici onayıyla 1 yıllık erişim ver
 - [x] Masada tek Onayla / Reddet; mevcut veriler ve hesaplamalar korunur
@@ -6,3 +6,6 @@
 - [ ] Hukuki hazırlık — resmi kimlik/adres, sebepler, saklama ve aktarım şartları kullanıcı doğrulamasını bekliyor
 - [ ] Yayın — açık kullanıcı onayı bekleniyor
 - [ ] Gerçek e-posta bağlantısını açarak doğrulama ve fiziksel telefonda deneme — kullanıcı kontrolünü bekliyor
+
+- [x] Sinastri ve günlük gökyüzü dilini sadeleştir; açıları ve hesaplamaları koru
+- [x] Dil düzenlemesi: 101 test ve 375px/1280px günlük gökyüzü kontrolü; sinastri oturumlu ekran kontrolü bu turda yapılamadı

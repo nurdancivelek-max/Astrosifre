@@ -22,10 +22,23 @@ export const ASPECT_TONE: Record<string, { kind: "uyumlu" | "zorlayıcı" | "nö
   Karşıt: { kind: "zorlayıcı", verb: "denge kurmayı gerektiriyor" },
 };
 
+const DAILY_FOCUS: Record<PlanetKey, string> = {
+  Sun: "Kendinizi ifade etmek", Moon: "Duygularınızı anlamak", Mercury: "Konuşmak ve düşüncelerinizi paylaşmak",
+  Venus: "Yakınlık kurmak ve keyif aldığınız şeylere zaman ayırmak", Mars: "Harekete geçmek",
+  Jupiter: "Yeni imkânları değerlendirmek", Saturn: "Sorumlulukları düzenlemek", Uranus: "Alışılmışın dışına çıkmak",
+  Neptune: "Hayallerinizi anlamak", Pluto: "Değiştirmek istediğiniz şeylerle yüzleşmek", Node: "Yolunuzu gözden geçirmek",
+};
+
 export function aspectSentence(a: Aspect) {
-  const tone = ASPECT_TONE[a.type.name];
-  const when = a.applying ? "Etkisi güçleniyor." : "Etkisi azalıyor.";
-  return `${PLANET_THEME[a.a]} ile ${PLANET_THEME[a.b]} arasında ${tone.verb}. ${when}`;
+  const p = FAST.indexOf(a.a) <= FAST.indexOf(a.b) ? a.a : a.b;
+  const focus = DAILY_FOCUS[p];
+  const when = a.applying ? "açı tam hâline yaklaşıyor" : "açı tam hâlinden uzaklaşıyor";
+  const ending = a.type.name === "Üçgen" ? "daha kolay gelebilir"
+    : a.type.name === "Altmışlık" ? "için küçük fırsatlar doğabilir"
+    : a.type.name === "Kare" ? "biraz sabır ve çaba isteyebilir"
+    : a.type.name === "Karşıt" ? "için farklı beklentiler arasında denge kurmanız gerekebilir"
+    : "bugün daha çok dikkatinizi çekebilir";
+  return `${focus} ${ending}; ${when}.`;
 }
 
 export function aspectStrength(orb: number) {
@@ -35,30 +48,30 @@ export function aspectStrength(orb: number) {
 }
 
 const ADVICE_EASY: Record<PlanetKey, string> = {
-  Sun: "kendinizi göstermek için uygun bir an, inisiyatif alın",
-  Moon: "sevdiklerinizle vakit geçirin, içinizden geleni dinleyin",
-  Mercury: "konuşmalar, yazışmalar ve anlaşmalar için verimli",
-  Venus: "ilişkilere, güzelliğe ve keyfe zaman ayırın",
-  Mars: "ertelediğiniz işlere enerjiyle girişin",
-  Jupiter: "fırsatlara açık olun, büyük düşünün",
-  Saturn: "kalıcı planlar yapın, düzen kurun",
-  Uranus: "yeni fikirleri deneyin, rutini kırın",
-  Neptune: "sezgilerinize güvenin, yaratıcı işlere yönelin",
-  Pluto: "derin konularla yüzleşmek için güçlü bir zaman",
-  Node: "hedefinize uygun adımlar atın",
+  Sun: "Aklınızdaki bir fikri paylaşmak için küçük bir adım atabilirsiniz",
+  Moon: "Size iyi gelen insanlara ve alışkanlıklara zaman ayırabilirsiniz",
+  Mercury: "Bekleyen bir konuşmayı sakin bir dille başlatabilirsiniz",
+  Venus: "Sevginizi küçük bir jestle göstermek iyi gelebilir",
+  Mars: "Enerjinizi uzun süredir ertelediğiniz bir işe verebilirsiniz",
+  Jupiter: "Yeni bir seçeneğe şans verirken beklentilerinizi gerçekçi tutabilirsiniz",
+  Saturn: "Yapılacakları sıraya koymak yükünüzü hafifletebilir",
+  Uranus: "Günlük düzeninizde küçük bir yenilik deneyebilirsiniz",
+  Neptune: "Müzik, resim ya da sessiz bir mola size iyi gelebilir",
+  Pluto: "Sizi yoran bir alışkanlığa daha yakından bakabilirsiniz",
+  Node: "Sizin için önemli olan bir hedefe küçük bir adımla yaklaşabilirsiniz",
 };
 const ADVICE_HARD: Record<PlanetKey, string> = {
-  Sun: "ego çatışmalarından kaçının, inat etmeyin",
-  Moon: "duygusal tepkiler yükselebilir, hemen karar vermeyin",
-  Mercury: "fikir ayrılıkları olabilir, tartışmaya girmeyin; yazdıklarınızı iki kez kontrol edin",
-  Venus: "ilişkilerde kırgınlık ve aşırı harcamaya dikkat",
-  Mars: "sabırsızlık ve öfke artabilir, aceleci davranmayın",
-  Jupiter: "abartıya ve fazla söz vermeye dikkat",
-  Saturn: "engeller ve gecikmeler olabilir, sabırlı olun",
-  Uranus: "ani değişikliklere hazırlıklı olun, riskli adımları erteleyin",
-  Neptune: "kafa karışıklığı olabilir, önemli imzaları erteleyin",
-  Pluto: "güç mücadelelerine girmeyin, kontrolü bırakın",
-  Node: "eski alışkanlıklara dönmemeye çalışın",
+  Sun: "Kendinizi anlatırken karşı tarafa da söz hakkı bırakmak yardımcı olabilir",
+  Moon: "Yoğun bir duygu geldiğinde yanıt vermeden önce biraz durabilirsiniz",
+  Mercury: "Bir sözü yanlış anlamış olabileceğinizi düşünerek ne kastedildiğini sorabilirsiniz",
+  Venus: "Beklediğiniz ilgiyi karşı tarafın tahmin etmesini beklemek yerine söyleyebilirsiniz",
+  Mars: "Acele etmek yerine enerjinizi tek bir işe yönlendirmek iyi gelebilir",
+  Jupiter: "Üstlenmeden önce bir sözün ya da planın gerçekten yapılabilir olup olmadığına bakabilirsiniz",
+  Saturn: "Her şeyi bir günde bitirmeye çalışmak yerine önceliklerinizi seçebilirsiniz",
+  Uranus: "Plan değişirse hemen karar vermek yerine seçeneklerinize yeniden bakabilirsiniz",
+  Neptune: "Belirsiz bir konuda varsayım yapmak yerine ayrıntıları netleştirebilirsiniz",
+  Pluto: "Her şeyi kontrol etmeye çalışmadan kendi sınırlarınızı ifade edebilirsiniz",
+  Node: "Alıştığınız yolun hâlâ size uygun olup olmadığını düşünebilirsiniz",
 };
 
 const FAST: PlanetKey[] = ["Moon", "Mercury", "Venus", "Sun", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto", "Node"];
@@ -67,12 +80,9 @@ const FAST: PlanetKey[] = ["Moon", "Mercury", "Venus", "Sun", "Mars", "Jupiter",
 export function aspectAdvice(a: Aspect) {
   const kind = ASPECT_TONE[a.type.name].kind;
   const p = FAST.indexOf(a.a) <= FAST.indexOf(a.b) ? a.a : a.b;
-  const other = p === a.a ? a.b : a.a;
-  if (kind === "uyumlu") return capital(ADVICE_EASY[p]) + ".";
-  if (kind === "zorlayıcı") return capital(ADVICE_HARD[p]) + ".";
-  return capital(ADVICE_EASY[p]) + `; ancak ${PLANET_THEME[other]} konusunda ölçülü olun.`;
+  if (kind === "zorlayıcı") return ADVICE_HARD[p] + ".";
+  return ADVICE_EASY[p] + ".";
 }
-const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** Açının etkisinin kaç gün daha süreceği (orb dışına çıkana kadar). speeds: derece/gün */
 export function aspectRemainingDays(a: Aspect, speedA: number, speedB: number) {

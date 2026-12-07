@@ -71,7 +71,7 @@ export function SkyToday() {
             <Stat label="Ay" value={formatDeg(moon.lon)} sub={voc.voc ? "Boşlukta (VOC)" : `Son açısına doğru`} />
             <Stat label="Yükselen" value={`${asc.glyph} ${asc.name}`} sub={place.name} />
             <Stat label="Ay burç değiştirir" value={`~${voc.signChangeHours} saat`} sub="sonra" />
-            <Stat label="Retro" value={retros.length ? retros.map((r) => r.glyph).join(" ") : "Yok"} sub={retros.map((r) => r.name).join(", ") || "Tüm gezegenler direkt"} />
+            <Stat label="Retro" value={retros.length ? retros.map((r) => r.glyph).join(" ") : "Yok"} sub={retros.map((r) => r.name).join(", ") || "Gezegenlerin hepsi ileri harekette"} />
           </div>
 
           <div className="rounded-xl border border-border bg-card/50 p-4">
@@ -131,7 +131,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub: string
 function Advice({ text, duration }: { text: string; duration: string }) {
   return (
     <div className="mt-2 rounded-md bg-advice px-3 py-2 text-sm text-advice-foreground">
-      <p><b>Günün enerjisi:</b> {text}</p>
+      <p><b>Bugün için:</b> {text}</p>
       <p className="mt-0.5 text-xs opacity-80">⏳ {duration}</p>
     </div>
   );
