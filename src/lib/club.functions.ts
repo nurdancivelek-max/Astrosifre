@@ -52,3 +52,11 @@ export const decideVip = createServerFn({method:"POST"}).middleware([requireSupa
   const r = data.plan === "decline" ? await context.supabase.rpc("decline_vip",{_user_id:data.userId}) : await context.supabase.rpc("approve_vip",{_user_id:data.userId,_plan:data.plan});
   if (r.error) throw new Error("Onay verilemedi. Yönetici yetkisi ve doğrulanmış danışan e-postası gerekir."); return {ok:true};
 });
+
+export const getClubThread = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).inputValidator(d=>z.object({userId:z.string().uuid()}).parse(d)).handler(async({data,context})=>{
+ const {data:admin,error}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});
+ if(error||!admin) throw new Error('Bu görüşmeye erişiminiz yok.');
+ const [p,m]=await Promise.all([context.supabase.from('profiles').select('*').eq('id',data.userId).single(),context.supabase.from('club_messages').select('*').eq('user_id',data.userId).order('created_at',{ascending:false}).limit(100)]);
+ if(p.error||m.error) throw new Error('Görüşme yüklenemedi.');
+ return {profile:p.data,messages:m.data.reverse()};
+});

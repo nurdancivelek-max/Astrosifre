@@ -1,0 +1,12 @@
+import { useState } from 'react';
+import { useMutation,useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
+import { sendClubMessage } from '@/lib/club.functions';
+import type { Tables } from '@/integrations/supabase/types';
+export function MessageThread({messages,userId,canSend=true}:{messages:Tables<'club_messages'>[];userId?:string;canSend?:boolean}){
+ const [body,setBody]=useState(''),qc=useQueryClient(),send=useServerFn(sendClubMessage);
+ const mutation=useMutation({mutationFn:send,onSuccess:()=>{setBody('');qc.invalidateQueries({queryKey:['club']});qc.invalidateQueries({queryKey:['astrolog']});qc.invalidateQueries({queryKey:['club-thread']});toast.success('Mesajınız gönderildi.');},onError:e=>toast.error(e.message)});
+ return <section aria-label="Özel görüşme" className="grid gap-5"><div className="grid max-h-[600px] gap-3 overflow-y-auto rounded-2xl border border-border bg-background p-4">{!messages.length&&<p className="py-8 text-center text-sm text-muted-foreground">Henüz mesaj yok. İlk mesajınızı aşağıdan yazabilirsiniz.</p>}{messages.map(m=><article key={m.id} className={`max-w-[90%] rounded-xl p-4 ${m.sender_kind==='team'?'mr-auto bg-advice text-advice-foreground':'ml-auto bg-primary/10'}`}><p className="text-xs font-semibold text-primary">{m.sender_kind==='team'?'AstroŞifre Ekibi':'Danışan'}</p><p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6">{m.body}</p><p className="mt-2 text-xs text-muted-foreground">{new Date(m.created_at).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})}</p></article>)}</div>{canSend&&<form onSubmit={e=>{e.preventDefault();mutation.mutate({data:{body,...(userId?{userId}:{})}});}} className="grid gap-3"><label htmlFor="club-message" className="text-sm font-medium">Mesajınız</label><textarea id="club-message" required maxLength={4000} value={body} onChange={e=>setBody(e.target.value)} rows={4} className="w-full rounded-xl border border-input bg-background p-4"/><div className="flex justify-between gap-3"><span className="text-xs text-muted-foreground">{body.length}/4000 · Yalnızca size ve AstroŞifre Ekibi’ne görünür.</span><Button disabled={mutation.isPending||!body.trim()}>{mutation.isPending?'Gönderiliyor…':'Mesajı gönder'}</Button></div></form>}<p className="text-xs leading-6 text-muted-foreground">Bu alan eşzamanlı sohbet veya acil destek hizmeti değildir. Yeni yanıtları görmek için görüşmeyi yenileyebilirsiniz.</p></section>;
+}

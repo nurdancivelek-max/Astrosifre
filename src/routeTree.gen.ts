@@ -18,9 +18,18 @@ import { Route as HoraryRouteImport } from './routes/horary'
 import { Route as RaporlarRouteImport } from './routes/raporlar'
 import { Route as RuhEsimRouteImport } from './routes/ruh-esim'
 import { Route as YukselenRouteImport } from './routes/yukselen'
+import { Route as AuthenticatedAstrologRouteImport } from './routes/_authenticated/astrolog'
 import { Route as AuthenticatedHaritalarimRouteImport } from './routes/_authenticated/haritalarim'
 import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated/portal'
+import { Route as AuthenticatedAstrologIndexRouteImport } from './routes/_authenticated/astrolog.index'
+import { Route as AuthenticatedAstrologHoraryRouteImport } from './routes/_authenticated/astrolog.horary'
+import { Route as AuthenticatedAstrologKompozitRouteImport } from './routes/_authenticated/astrolog.kompozit'
+import { Route as AuthenticatedAstrologMesajlarRouteImport } from './routes/_authenticated/astrolog.mesajlar'
 import { Route as AuthenticatedPortalIndexRouteImport } from './routes/_authenticated/portal.index'
+import { Route as AuthenticatedPortalMesajlarRouteImport } from './routes/_authenticated/portal.mesajlar'
+import { Route as AuthenticatedPortalSinastriRouteImport } from './routes/_authenticated/portal.sinastri'
+import { Route as AuthenticatedAstrologMesajlarIndexRouteImport } from './routes/_authenticated/astrolog.mesajlar.index'
+import { Route as AuthenticatedAstrologMesajlarUserIdRouteImport } from './routes/_authenticated/astrolog.mesajlar.$userId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -66,6 +75,11 @@ const YukselenRoute = YukselenRouteImport.update({
   path: '/yukselen',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAstrologRoute = AuthenticatedAstrologRouteImport.update({
+  id: '/astrolog',
+  path: '/astrolog',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedHaritalarimRoute =
   AuthenticatedHaritalarimRouteImport.update({
     id: '/haritalarim',
@@ -77,11 +91,59 @@ const AuthenticatedPortalRoute = AuthenticatedPortalRouteImport.update({
   path: '/portal',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAstrologIndexRoute =
+  AuthenticatedAstrologIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedAstrologRoute,
+  } as any)
+const AuthenticatedAstrologHoraryRoute =
+  AuthenticatedAstrologHoraryRouteImport.update({
+    id: '/horary',
+    path: '/horary',
+    getParentRoute: () => AuthenticatedAstrologRoute,
+  } as any)
+const AuthenticatedAstrologKompozitRoute =
+  AuthenticatedAstrologKompozitRouteImport.update({
+    id: '/kompozit',
+    path: '/kompozit',
+    getParentRoute: () => AuthenticatedAstrologRoute,
+  } as any)
+const AuthenticatedAstrologMesajlarRoute =
+  AuthenticatedAstrologMesajlarRouteImport.update({
+    id: '/mesajlar',
+    path: '/mesajlar',
+    getParentRoute: () => AuthenticatedAstrologRoute,
+  } as any)
 const AuthenticatedPortalIndexRoute =
   AuthenticatedPortalIndexRouteImport.update({
     id: '/',
     path: '/',
     getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalMesajlarRoute =
+  AuthenticatedPortalMesajlarRouteImport.update({
+    id: '/mesajlar',
+    path: '/mesajlar',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalSinastriRoute =
+  AuthenticatedPortalSinastriRouteImport.update({
+    id: '/sinastri',
+    path: '/sinastri',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedAstrologMesajlarIndexRoute =
+  AuthenticatedAstrologMesajlarIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedAstrologMesajlarRoute,
+  } as any)
+const AuthenticatedAstrologMesajlarUserIdRoute =
+  AuthenticatedAstrologMesajlarUserIdRouteImport.update({
+    id: '/$userId',
+    path: '/$userId',
+    getParentRoute: () => AuthenticatedAstrologMesajlarRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -93,9 +155,18 @@ export interface FileRoutesByFullPath {
   '/raporlar': typeof RaporlarRoute
   '/ruh-esim': typeof RuhEsimRoute
   '/yukselen': typeof YukselenRoute
+  '/astrolog': typeof AuthenticatedAstrologRouteWithChildren
   '/haritalarim': typeof AuthenticatedHaritalarimRoute
   '/portal': typeof AuthenticatedPortalRouteWithChildren
+  '/astrolog/horary': typeof AuthenticatedAstrologHoraryRoute
+  '/astrolog/kompozit': typeof AuthenticatedAstrologKompozitRoute
+  '/astrolog/mesajlar': typeof AuthenticatedAstrologMesajlarRouteWithChildren
+  '/portal/mesajlar': typeof AuthenticatedPortalMesajlarRoute
+  '/portal/sinastri': typeof AuthenticatedPortalSinastriRoute
+  '/astrolog/': typeof AuthenticatedAstrologIndexRoute
   '/portal/': typeof AuthenticatedPortalIndexRoute
+  '/astrolog/mesajlar/$userId': typeof AuthenticatedAstrologMesajlarUserIdRoute
+  '/astrolog/mesajlar/': typeof AuthenticatedAstrologMesajlarIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -107,7 +178,14 @@ export interface FileRoutesByTo {
   '/ruh-esim': typeof RuhEsimRoute
   '/yukselen': typeof YukselenRoute
   '/haritalarim': typeof AuthenticatedHaritalarimRoute
+  '/astrolog/horary': typeof AuthenticatedAstrologHoraryRoute
+  '/astrolog/kompozit': typeof AuthenticatedAstrologKompozitRoute
+  '/portal/mesajlar': typeof AuthenticatedPortalMesajlarRoute
+  '/portal/sinastri': typeof AuthenticatedPortalSinastriRoute
+  '/astrolog': typeof AuthenticatedAstrologIndexRoute
   '/portal': typeof AuthenticatedPortalIndexRoute
+  '/astrolog/mesajlar/$userId': typeof AuthenticatedAstrologMesajlarUserIdRoute
+  '/astrolog/mesajlar': typeof AuthenticatedAstrologMesajlarIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -120,9 +198,18 @@ export interface FileRoutesById {
   '/raporlar': typeof RaporlarRoute
   '/ruh-esim': typeof RuhEsimRoute
   '/yukselen': typeof YukselenRoute
+  '/_authenticated/astrolog': typeof AuthenticatedAstrologRouteWithChildren
   '/_authenticated/haritalarim': typeof AuthenticatedHaritalarimRoute
   '/_authenticated/portal': typeof AuthenticatedPortalRouteWithChildren
+  '/_authenticated/astrolog/horary': typeof AuthenticatedAstrologHoraryRoute
+  '/_authenticated/astrolog/kompozit': typeof AuthenticatedAstrologKompozitRoute
+  '/_authenticated/astrolog/mesajlar': typeof AuthenticatedAstrologMesajlarRouteWithChildren
+  '/_authenticated/portal/mesajlar': typeof AuthenticatedPortalMesajlarRoute
+  '/_authenticated/portal/sinastri': typeof AuthenticatedPortalSinastriRoute
+  '/_authenticated/astrolog/': typeof AuthenticatedAstrologIndexRoute
   '/_authenticated/portal/': typeof AuthenticatedPortalIndexRoute
+  '/_authenticated/astrolog/mesajlar/$userId': typeof AuthenticatedAstrologMesajlarUserIdRoute
+  '/_authenticated/astrolog/mesajlar/': typeof AuthenticatedAstrologMesajlarIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -135,9 +222,18 @@ export interface FileRouteTypes {
     | '/raporlar'
     | '/ruh-esim'
     | '/yukselen'
+    | '/astrolog'
     | '/haritalarim'
     | '/portal'
+    | '/astrolog/horary'
+    | '/astrolog/kompozit'
+    | '/astrolog/mesajlar'
+    | '/portal/mesajlar'
+    | '/portal/sinastri'
+    | '/astrolog/'
     | '/portal/'
+    | '/astrolog/mesajlar/$userId'
+    | '/astrolog/mesajlar/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -149,7 +245,14 @@ export interface FileRouteTypes {
     | '/ruh-esim'
     | '/yukselen'
     | '/haritalarim'
+    | '/astrolog/horary'
+    | '/astrolog/kompozit'
+    | '/portal/mesajlar'
+    | '/portal/sinastri'
+    | '/astrolog'
     | '/portal'
+    | '/astrolog/mesajlar/$userId'
+    | '/astrolog/mesajlar'
   id:
     | '__root__'
     | '/'
@@ -161,9 +264,18 @@ export interface FileRouteTypes {
     | '/raporlar'
     | '/ruh-esim'
     | '/yukselen'
+    | '/_authenticated/astrolog'
     | '/_authenticated/haritalarim'
     | '/_authenticated/portal'
+    | '/_authenticated/astrolog/horary'
+    | '/_authenticated/astrolog/kompozit'
+    | '/_authenticated/astrolog/mesajlar'
+    | '/_authenticated/portal/mesajlar'
+    | '/_authenticated/portal/sinastri'
+    | '/_authenticated/astrolog/'
     | '/_authenticated/portal/'
+    | '/_authenticated/astrolog/mesajlar/$userId'
+    | '/_authenticated/astrolog/mesajlar/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -243,6 +355,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof YukselenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/astrolog': {
+      id: '/_authenticated/astrolog'
+      path: '/astrolog'
+      fullPath: '/astrolog'
+      preLoaderRoute: typeof AuthenticatedAstrologRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/haritalarim': {
       id: '/_authenticated/haritalarim'
       path: '/haritalarim'
@@ -257,6 +376,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPortalRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/astrolog/': {
+      id: '/_authenticated/astrolog/'
+      path: '/'
+      fullPath: '/astrolog/'
+      preLoaderRoute: typeof AuthenticatedAstrologIndexRouteImport
+      parentRoute: typeof AuthenticatedAstrologRoute
+    }
+    '/_authenticated/astrolog/horary': {
+      id: '/_authenticated/astrolog/horary'
+      path: '/horary'
+      fullPath: '/astrolog/horary'
+      preLoaderRoute: typeof AuthenticatedAstrologHoraryRouteImport
+      parentRoute: typeof AuthenticatedAstrologRoute
+    }
+    '/_authenticated/astrolog/kompozit': {
+      id: '/_authenticated/astrolog/kompozit'
+      path: '/kompozit'
+      fullPath: '/astrolog/kompozit'
+      preLoaderRoute: typeof AuthenticatedAstrologKompozitRouteImport
+      parentRoute: typeof AuthenticatedAstrologRoute
+    }
+    '/_authenticated/astrolog/mesajlar': {
+      id: '/_authenticated/astrolog/mesajlar'
+      path: '/mesajlar'
+      fullPath: '/astrolog/mesajlar'
+      preLoaderRoute: typeof AuthenticatedAstrologMesajlarRouteImport
+      parentRoute: typeof AuthenticatedAstrologRoute
+    }
     '/_authenticated/portal/': {
       id: '/_authenticated/portal/'
       path: '/'
@@ -264,14 +411,84 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPortalIndexRouteImport
       parentRoute: typeof AuthenticatedPortalRoute
     }
+    '/_authenticated/portal/mesajlar': {
+      id: '/_authenticated/portal/mesajlar'
+      path: '/mesajlar'
+      fullPath: '/portal/mesajlar'
+      preLoaderRoute: typeof AuthenticatedPortalMesajlarRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/sinastri': {
+      id: '/_authenticated/portal/sinastri'
+      path: '/sinastri'
+      fullPath: '/portal/sinastri'
+      preLoaderRoute: typeof AuthenticatedPortalSinastriRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/astrolog/mesajlar/': {
+      id: '/_authenticated/astrolog/mesajlar/'
+      path: '/'
+      fullPath: '/astrolog/mesajlar/'
+      preLoaderRoute: typeof AuthenticatedAstrologMesajlarIndexRouteImport
+      parentRoute: typeof AuthenticatedAstrologMesajlarRoute
+    }
+    '/_authenticated/astrolog/mesajlar/$userId': {
+      id: '/_authenticated/astrolog/mesajlar/$userId'
+      path: '/$userId'
+      fullPath: '/astrolog/mesajlar/$userId'
+      preLoaderRoute: typeof AuthenticatedAstrologMesajlarUserIdRouteImport
+      parentRoute: typeof AuthenticatedAstrologMesajlarRoute
+    }
   }
 }
 
+interface AuthenticatedAstrologMesajlarRouteChildren {
+  AuthenticatedAstrologMesajlarUserIdRoute: typeof AuthenticatedAstrologMesajlarUserIdRoute
+  AuthenticatedAstrologMesajlarIndexRoute: typeof AuthenticatedAstrologMesajlarIndexRoute
+}
+
+const AuthenticatedAstrologMesajlarRouteChildren: AuthenticatedAstrologMesajlarRouteChildren =
+  {
+    AuthenticatedAstrologMesajlarUserIdRoute:
+      AuthenticatedAstrologMesajlarUserIdRoute,
+    AuthenticatedAstrologMesajlarIndexRoute:
+      AuthenticatedAstrologMesajlarIndexRoute,
+  }
+
+const AuthenticatedAstrologMesajlarRouteWithChildren =
+  AuthenticatedAstrologMesajlarRoute._addFileChildren(
+    AuthenticatedAstrologMesajlarRouteChildren,
+  )
+
+interface AuthenticatedAstrologRouteChildren {
+  AuthenticatedAstrologHoraryRoute: typeof AuthenticatedAstrologHoraryRoute
+  AuthenticatedAstrologKompozitRoute: typeof AuthenticatedAstrologKompozitRoute
+  AuthenticatedAstrologMesajlarRoute: typeof AuthenticatedAstrologMesajlarRouteWithChildren
+  AuthenticatedAstrologIndexRoute: typeof AuthenticatedAstrologIndexRoute
+}
+
+const AuthenticatedAstrologRouteChildren: AuthenticatedAstrologRouteChildren = {
+  AuthenticatedAstrologHoraryRoute: AuthenticatedAstrologHoraryRoute,
+  AuthenticatedAstrologKompozitRoute: AuthenticatedAstrologKompozitRoute,
+  AuthenticatedAstrologMesajlarRoute:
+    AuthenticatedAstrologMesajlarRouteWithChildren,
+  AuthenticatedAstrologIndexRoute: AuthenticatedAstrologIndexRoute,
+}
+
+const AuthenticatedAstrologRouteWithChildren =
+  AuthenticatedAstrologRoute._addFileChildren(
+    AuthenticatedAstrologRouteChildren,
+  )
+
 interface AuthenticatedPortalRouteChildren {
+  AuthenticatedPortalMesajlarRoute: typeof AuthenticatedPortalMesajlarRoute
+  AuthenticatedPortalSinastriRoute: typeof AuthenticatedPortalSinastriRoute
   AuthenticatedPortalIndexRoute: typeof AuthenticatedPortalIndexRoute
 }
 
 const AuthenticatedPortalRouteChildren: AuthenticatedPortalRouteChildren = {
+  AuthenticatedPortalMesajlarRoute: AuthenticatedPortalMesajlarRoute,
+  AuthenticatedPortalSinastriRoute: AuthenticatedPortalSinastriRoute,
   AuthenticatedPortalIndexRoute: AuthenticatedPortalIndexRoute,
 }
 
@@ -279,11 +496,13 @@ const AuthenticatedPortalRouteWithChildren =
   AuthenticatedPortalRoute._addFileChildren(AuthenticatedPortalRouteChildren)
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAstrologRoute: typeof AuthenticatedAstrologRouteWithChildren
   AuthenticatedHaritalarimRoute: typeof AuthenticatedHaritalarimRoute
   AuthenticatedPortalRoute: typeof AuthenticatedPortalRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAstrologRoute: AuthenticatedAstrologRouteWithChildren,
   AuthenticatedHaritalarimRoute: AuthenticatedHaritalarimRoute,
   AuthenticatedPortalRoute: AuthenticatedPortalRouteWithChildren,
 }

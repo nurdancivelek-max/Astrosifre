@@ -36,6 +36,13 @@
       "when": 1796542817459,
       "tag": "0004_astrosifre_private_club",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796601735769,
+      "tag": "0005_verified_astrosifre_owner",
+      "breakpoints": true
     }
   ]
 }
