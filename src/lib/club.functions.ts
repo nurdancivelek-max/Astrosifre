@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { clubBirthSchema, planSchema } from "@/lib/club-rules";
+import { clubBirthSchema, planSchema, vipDecisionSchema } from "@/lib/club-rules";
 import { MESSAGE_PAGE_SIZE, olderMessagesSchema } from "@/lib/club-messages";
 
 export const getClub = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
@@ -23,7 +23,7 @@ export const saveClubProfile = createServerFn({ method: "POST" }).middleware([re
 });
 export const requestVip = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((d) => z.object({ plan: planSchema }).parse(d)).handler(async ({data,context}) => {
   const { error } = await context.supabase.rpc("request_vip", { _plan: data.plan });
-  if (error) throw new Error("Başvuru alınamadı. Önce e-posta adresinizi doğrulayın."); return { ok: true };
+  if (error) throw new Error("Ön kayıt alınamadı. Önce e-posta adresinizi doğrulayın."); return { ok: true };
 });
 export const savePartner = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((d) => z.object({ slot: z.union([z.literal(1),z.literal(2)]), birth: clubBirthSchema }).parse(d)).handler(async ({data,context}) => {
   const { error } = await context.supabase.from("partner_charts").insert({ user_id: context.userId, slot: data.slot, birth_data: data.birth });
@@ -57,7 +57,7 @@ export const getAstrolog = createServerFn({ method: "GET" }).middleware([require
   }
   return { allowed: true as const, profiles: p.data ?? [], memberships: m.data ?? [], messages };
 });
-export const decideVip = createServerFn({method:"POST"}).middleware([requireSupabaseAuth]).inputValidator((d) => z.object({ userId:z.string().uuid(), plan:z.union([planSchema,z.literal("gift"),z.literal("decline")]) }).parse(d)).handler(async ({data,context}) => {
+export const decideVip = createServerFn({method:"POST"}).middleware([requireSupabaseAuth]).inputValidator((d) => z.object({ userId:z.string().uuid(), plan:vipDecisionSchema }).parse(d)).handler(async ({data,context}) => {
   const r = data.plan === "decline" ? await context.supabase.rpc("decline_vip",{_user_id:data.userId}) : await context.supabase.rpc("approve_vip",{_user_id:data.userId,_plan:data.plan});
   if (r.error) throw new Error("Onay verilemedi. Yönetici yetkisi ve doğrulanmış danışan e-postası gerekir."); return {ok:true};
 });

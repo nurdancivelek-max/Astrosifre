@@ -22,3 +22,5 @@
 - Load message history with a timestamp-plus-ID cursor and fetch each inbox preview independently in batches of at most six; busy conversations must not hide other clients.
 - Use unique IDs for every birth-form instance and invalidate selected place coordinates when its text changes; labels and calculations must target the same person/place.
 - Mark composite windows active beyond the selected date range; clipped dates must not appear to be the true beginning or ending.
+
+- Keep preregistration separate from VIP activation: enforce paused paid sales in both decision validation and approve_vip; consulting gifts remain admin-only so direct calls cannot bypass the launch restriction.

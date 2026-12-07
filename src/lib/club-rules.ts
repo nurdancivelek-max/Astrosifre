@@ -8,6 +8,7 @@ export const MEMBERSHIP_PLANS = [
   { id: "annual", label: "1 Yıllık", price: 1200, months: 12 },
 ] as const;
 export const planSchema = z.enum(["monthly", "quarterly", "halfyear", "annual"]);
+export const vipDecisionSchema = z.enum(["gift", "decline"], { error: "Ücretli üyelikler şimdilik kapalı; yalnızca ücretsiz ön kayıt alınır." });
 export const clubBirthSchema = z.object({
   name: z.string().trim().max(80).optional(),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(d => {

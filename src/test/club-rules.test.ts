@@ -1,13 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { QueryClient } from "@tanstack/react-query";
 import { endAccountSession } from "@/lib/auth-session";
-import { activeVip, canAddPartner, clubBirthSchema, MEMBERSHIP_PLANS } from "@/lib/club-rules";
+import { activeVip, canAddPartner, clubBirthSchema, MEMBERSHIP_PLANS, vipDecisionSchema } from "@/lib/club-rules";
 import { mergeMessages, olderMessagesSchema } from "@/lib/club-messages";
 import type { Tables } from "@/integrations/supabase/types";
 
 describe("club access rules", () => {
  it("uses the agreed membership prices and durations", () => {
   expect(MEMBERSHIP_PLANS.map(p => [p.months,p.price])).toEqual([[1,200],[3,500],[6,850],[12,1200]]);
+ });
+ it("blocks all paid activations while keeping consulting gifts and declines available", () => {
+  for (const plan of MEMBERSHIP_PLANS) expect(vipDecisionSchema.safeParse(plan.id).success).toBe(false);
+  expect(vipDecisionSchema.parse("gift")).toBe("gift");
+  expect(vipDecisionSchema.parse("decline")).toBe("decline");
  });
  it("expired membership no longer grants VIP", () => {
   const now=new Date("2026-12-07T12:00:00Z");

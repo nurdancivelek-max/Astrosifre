@@ -127,7 +127,7 @@ function Index() {
         </div>
       </div>
       <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
-        <div className="mb-10 rounded-2xl border border-border bg-card p-6 sm:p-8"><h2 className="font-display text-2xl">AstroŞifre VIP Kulübü</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">1 ay 200 TL · 3 ay 500 TL · 6 ay 850 TL · 1 yıl 1.200 TL. Özel danışanlara 1 yıl hediye erişim. Başvurular ödeme teyidi ve AstroŞifre onayıyla açılır.</p><Button asChild className="mt-5"><Link to="/portal" hash="uyelik">Üyelik seçeneklerini gör</Link></Button></div>
+        <div className="mb-10 rounded-2xl border border-border bg-card p-6 sm:p-8"><h2 className="font-display text-2xl">AstroŞifre VIP Kulübü</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">Şimdilik yalnızca ücretsiz ön kayıt alıyoruz. Ödeme alınmaz; ön kayıt VIP erişimi başlatmaz. Özel danışanlara AstroŞifre onayıyla 1 yıl hediye erişim verilebilir.</p><Button asChild className="mt-5"><Link to="/portal" hash="uyelik">VIP ön kayıt seçeneklerini gör</Link></Button></div>
         <div className="grid gap-7 sm:grid-cols-3">
           {[
             { title: "Sorunuzu getirin", text: "Merakınız, keşfinizin başlangıcı." },

@@ -7,8 +7,12 @@
 - [x] Ayrıntılı güvenlik taraması — bulgular düzeltildi; erişim ve paket kontrolleri tekrar doğrulandı
 - [ ] Güncel sürümü yayınlama — kullanıcının açık onayı bekleniyor
 
+## Ücretsiz ön kayıt düzenlemesi
+- [ ] Üyelik ekranları ve ücretli etkinleştirme engeli
+- [ ] Ön kayıt, danışan hediyesi ve mobil / masaüstü kontrolleri
+
 ## Sonraki aşama (bu kontrolün dışında)
-- Kartlı ödeme — ilk sürüm dışarıdan ödeme teyidi ve yönetici onayı
+- Ücretli satış / ödeme — kullanıcının satışları yeniden açma kararı bekleniyor
 - Rapor e-postası gönderimi
 - Kullanıcının kendi yorum metinleri — metinler bekleniyor
 - Instagram yayın takvimi ve sesli / görsel rehber
