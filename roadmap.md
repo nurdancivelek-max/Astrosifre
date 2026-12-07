@@ -15,3 +15,6 @@
 - [x] Sinastri sonunda mevcut açı puanlamasına dayanan özet ve tavsiye
 - [x] AstroŞifre Masası PDF hazırlama alanı ve mevcut kompozit/Horary raporlarını indirme
 - [x] 107 test; oturumlu sinastri özeti, masa PDF, kompozit/Horary PDF indirmeleri ve yetkisiz erişim kontrolü; 375px/1280px
+
+- [x] Masa ana sayfa tarihli trafik özeti: yönetici erişimi, ülke dağılımı ve güncel analiz bağlantısı; 124 test, masaüstü/375px kontrolü
+- [ ] Şehir ve otomatik masa güncellemesi — mevcut Lovable ölçümü şehir alanı ve uygulama içi sorgulama bağlantısı sağlamıyor

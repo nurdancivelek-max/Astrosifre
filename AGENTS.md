@@ -46,3 +46,5 @@
 - Compose composite summaries locally from unambiguous calculated aspects; share one text between screen and PDF to avoid invented narrative.
 - Show reports in the in-page viewer (copy, share, print); never open a blob URL in a new tab, because iOS Safari fails with WebKitBlobResource.
 - Build client-facing report text in src/lib/client-report.ts: aspect names stay, calculation jargon and position tables stay on the desk screen only.
+
+- Keep homepage traffic reports admin-authorized server-side; label captured reports with their period and never imply live counts, unique people, or unsupported city data.
