@@ -160,7 +160,7 @@ export function CompositeWorkspace() {
           ✦ İlişkinin Şifresini Çöz
         </Button>
         <p className="mt-2 text-xs text-muted-foreground">
-          Doğum bilgileri bu cihazda hesaplanır ve kaydedilmez. Şehir aramasında yalnızca yazdığınız yer adı arama hizmetine gönderilir.
+          Doğum bilgileri bu cihazda hesaplanır ve kaydedilmez.
         </p>
       </div>
 
@@ -206,7 +206,7 @@ export function CompositeWorkspace() {
 
           <section className="border-t border-border pt-6">
             <h2 className="font-display text-2xl font-semibold">İlişki Temaları ve Açılar</h2>
-            <p className="mt-2 text-sm text-muted-foreground">Gezegenler arasındaki hesaplanan majör açılar. Açıklamalar astrolojik sembolizmdir; uyum yüzdesi veya ilişkinin geleceğine dair kesin hüküm değildir.</p>
+            <p className="mt-2 text-sm text-muted-foreground">Gezegenler arasındaki majör açılar.</p>
             {!result.isExact && <p className="mt-2 text-sm text-primary">Açılar 12:00 referansına bağlıdır; gerçek doğum saatinde değişebilir veya hiç oluşmayabilir.</p>}
             <ul className="mt-5 divide-y divide-border">
               {result.aspects.map((aspect) => (
@@ -232,7 +232,7 @@ export function CompositeWorkspace() {
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={quincunx} onChange={e=>{setQuincunx(e.target.checked);setTransits(null);}}/>150° uyumlama açılarını dahil et</label>
             </fieldset>
             <Button className="mt-4" disabled={scanning} onClick={scan}>{scanning?`Transitler hesaplanıyor · %${progress}`:"Seçili dönem transitlerini hesapla"}</Button>
-            <p className="mt-3 text-xs text-muted-foreground">Geniş tarih aralıklarının taranması daha uzun sürer. Yorumlar sembolik fırsat ve dikkat temalarıdır; somut güzellik veya tehlike garantisi değildir.</p>
+            <p className="mt-3 text-xs text-muted-foreground">Geniş tarih aralıklarının taranması daha uzun sürer.</p>
             {transits?.length===0&&<p className="mt-4 text-sm">Bu dönemde kullanılan sınırlar içinde transit bulunamadı; bu, olay yaşanmayacağı anlamına gelmez.</p>}
             {transits&&<ul className="mt-5 grid gap-3">{transits.map((t,i)=>{const a=planetName(t.transit),b=planetName(t.target),fmt=(d:Date)=>d.toLocaleDateString('tr-TR',{timeZone:'UTC'});return <li key={i} className="min-w-0 rounded-xl border border-border bg-card p-5"><h3 className="font-semibold">{a.glyph} Transit {a.name} {t.aspect.glyph} {t.aspect.name} · Kompozit {b.name}</h3><p className="mt-2 text-sm text-primary">{fmt(t.start)} – {fmt(t.end)} · En yakın günlük örnek: {fmt(t.exact)} ({t.minOrb.toFixed(2)}°)</p>{t.startsBeforeRange&&<p className="mt-2 text-xs text-muted-foreground">Seçtiğiniz dönemden önce başlamış bir etki; gösterilen başlangıç tarama sınırıdır.</p>}{t.endsAfterRange&&<p className="mt-2 text-xs text-muted-foreground">Seçtiğiniz dönemden sonra da devam ediyor; gösterilen bitiş tarama sınırıdır.</p>}<p className="mt-2 text-sm leading-6">{t.text}</p>{(t.targetUncertain||result.planets.find(p=>p.key===t.target)?.alternateMidpoint!==undefined)&&<p className="mt-2 text-xs text-muted-foreground">Kompozit konumu belirsiz veya alternatifli; bu transit seçili referans dalına aittir. Tarihler değişebilir.</p>}</li>})}</ul>}
           </section>
