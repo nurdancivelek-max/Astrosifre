@@ -1,2 +1,2 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-export const Route = createFileRoute("/yukselen")({ beforeLoad: () => { throw redirect({ to: "/portal", replace: true }); } });
+export const Route = createFileRoute("/yukselen")({ head: () => ({ meta: [{ name: "robots", content: "noindex, nofollow" }] }), beforeLoad: () => { throw redirect({ to: "/portal", replace: true }); } });

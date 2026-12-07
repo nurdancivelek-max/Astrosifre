@@ -14,6 +14,46 @@ export type Database = {
   }
   public: {
     Tables: {
+      client_invitations: {
+        Row: {
+          claimed_at: string | null
+          claimed_by: string | null
+          code_hash: string
+          created_at: string
+          created_by: string
+          email: string
+          expires_at: string
+          id: string
+          referrer_id: string | null
+          revoked_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          claimed_at?: string | null
+          claimed_by?: string | null
+          code_hash: string
+          created_at?: string
+          created_by: string
+          email: string
+          expires_at?: string
+          id?: string
+          referrer_id?: string | null
+          revoked_at?: string | null
+        }
+        Update: {
+          claimed_at?: string | null
+          claimed_by?: string | null
+          code_hash?: string
+          created_at?: string
+          created_by?: string
+          email?: string
+          expires_at?: string
+          id?: string
+          referrer_id?: string | null
+          revoked_at?: string | null
+        }
+        Relationships: []
+      }
       club_memberships: {
         Row: {
           approved_by: string | null
@@ -92,26 +132,74 @@ export type Database = {
           },
         ]
       }
+      friend_invite_requests: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          invitation_id: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          invitation_id?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          invitation_id?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "friend_invite_requests_invitation_id_fkey"
+            columns: ["invitation_id"]
+            isOneToOne: false
+            referencedRelation: "client_invitations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       partner_charts: {
         Row: {
+          authorization_at: string | null
           birth_data: NonNullable<Json>
           created_at: string
           id: string
+          notice_version: string | null
           slot: number
           user_id: string
         }
         ComputedFields: never
         Insert: {
+          authorization_at?: string | null
           birth_data: NonNullable<Json>
           created_at?: string
           id?: string
+          notice_version?: string | null
           slot: number
           user_id: string
         }
         Update: {
+          authorization_at?: string | null
           birth_data?: NonNullable<Json>
           created_at?: string
           id?: string
+          notice_version?: string | null
           slot?: number
           user_id?: string
         }
@@ -124,6 +212,43 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      privacy_requests: {
+        Row: {
+          created_at: string
+          details: string
+          id: string
+          kind: string
+          response: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          details?: string
+          id?: string
+          kind: string
+          response?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          details?: string
+          id?: string
+          kind?: string
+          response?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       profiles: {
         Row: {
@@ -357,7 +482,12 @@ export type Database = {
         Args: { _plan: string; _user_id: string }
         Returns: undefined
       }
+      claim_client_invitation: { Args: { _code: string }; Returns: undefined }
       confirmed_account: { Args: { _user_id: string }; Returns: boolean }
+      consume_client_invitation: {
+        Args: { _code: string; _email: string; _user_id: string }
+        Returns: undefined
+      }
       decline_vip: { Args: { _user_id: string }; Returns: undefined }
       has_role: {
         Args: {
@@ -367,7 +497,25 @@ export type Database = {
         Returns: boolean
       }
       is_vip: { Args: { _user_id: string }; Returns: boolean }
+      issue_client_invitation: {
+        Args: { _email: string; _request_id?: string }
+        Returns: Json
+      }
+      reject_friend_invitation: { Args: { _id: string }; Returns: undefined }
+      request_friend_invitation: {
+        Args: { _email: string }
+        Returns: undefined
+      }
       request_vip: { Args: { _plan: string }; Returns: undefined }
+      review_privacy_request: {
+        Args: { _id: string; _response?: string; _status: string }
+        Returns: undefined
+      }
+      revoke_client_invitation: { Args: { _id: string }; Returns: undefined }
+      submit_privacy_request: {
+        Args: { _details?: string; _kind: string }
+        Returns: undefined
+      }
       validate_club_birth: { Args: { b: Json }; Returns: undefined }
     }
     Enums: {

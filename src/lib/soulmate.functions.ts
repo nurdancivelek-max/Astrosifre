@@ -60,6 +60,8 @@ export const joinSoulmatePool = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => joinSchema.parse(input))
   .handler(async ({ data, context }) => {
+    const { requireClubAccess } = await import("./club-access.server");
+    await requireClubAccess(context.supabase, context.userId, "admin");
     const { supabase, userId } = context;
     const utc = localToUtc(data.date, data.time || "12:00", data.timezone);
     const chart = computeChart(utc, data.latitude, data.longitude);
@@ -89,6 +91,8 @@ export const joinSoulmatePool = createServerFn({ method: "POST" })
 export const getMySoulmateProfile = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
+    const { requireClubAccess } = await import("./club-access.server");
+    await requireClubAccess(context.supabase, context.userId, "admin");
     const { supabase, userId } = context;
     const { data } = await supabase
       .from("soulmate_profiles")
@@ -111,6 +115,8 @@ export const getMySoulmateProfile = createServerFn({ method: "GET" })
 export const leaveSoulmatePool = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
+    const { requireClubAccess } = await import("./club-access.server");
+    await requireClubAccess(context.supabase, context.userId, "admin");
     const { supabase, userId } = context;
     await supabase.from("soulmate_profiles").delete().eq("user_id", userId);
     return { ok: true as const };
@@ -119,6 +125,8 @@ export const leaveSoulmatePool = createServerFn({ method: "POST" })
 export const getSoulmateMatches = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
+    const { requireClubAccess } = await import("./club-access.server");
+    await requireClubAccess(context.supabase, context.userId, "admin");
     const { supabase, userId } = context;
     const { data: mine } = await supabase
       .from("soulmate_profiles")

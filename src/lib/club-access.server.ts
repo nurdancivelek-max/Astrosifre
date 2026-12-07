@@ -5,5 +5,9 @@ export async function requireClubAccess(db: SupabaseClient<Database>, userId: st
   const result = access === "admin"
     ? await db.rpc("has_role", { _user_id: userId, _role: "admin" })
     : await db.rpc("is_vip", { _user_id: userId });
+  if (access === "vip" && !result.error && result.data !== true) {
+    const admin = await db.rpc("has_role", { _user_id: userId, _role: "admin" });
+    if (!admin.error && admin.data === true) return;
+  }
   if (result.error || result.data !== true) throw new Error(access === "admin" ? "Bu alan yalnızca AstroŞifre Ekibi’ne açıktır." : "Bu rapor için aktif VIP üyeliği gerekir.");
 }

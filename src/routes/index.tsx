@@ -1,23 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Heart, Sun, Compass, DoorOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { MiniAnalysis } from "@/components/MiniAnalysis";
-import { SkyToday } from "@/components/SkyToday";
 import hero from "@/assets/astrosifre-light-hero.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AstroŞifre — Gökyüzü, sorularınız ve siz" },
+      { title: "AstroŞifre — Özel danışan keşif alanı" },
       {
         name: "description",
         content:
-          "Günün gökyüzü herkese açık. Onaylı AstroŞifre üyelerine özel günlük harita, sinastri ve danışma hattını keşfedin.",
+          "AstroŞifre özel danışanlarına davet ve yönetici onayıyla sunulan dijital bir keşif alanıdır.",
       },
-      { property: "og:title", content: "AstroŞifre — Gökyüzü, sorularınız ve siz" },
+      { property: "og:title", content: "AstroŞifre — Özel danışan keşif alanı" },
       {
         property: "og:description",
-        content: "Günlük gökyüzü rehberi ve size özel AstroŞifre Danışan Alanı.",
+        content: "Özel davet, kişisel harita ve AstroŞifre ile sürdürülen danışan bağı.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -27,7 +25,7 @@ export const Route = createFileRoute("/")({
 });
 
 const DOORS = [
-  { num: "01", title: "AstroŞifre Danışan Alanı", subtitle: "Size özel gökyüzü", icon: DoorOpen, text: "E-posta hesabınızla içeri girin. Kişisel doğum haritanız ve bugünün transitleri AstroŞifre Danışan Alanı’nda sizi bekliyor.", to: "/portal" as const, label: "Danışan Alanı’na gir" },
+  { num: "01", title: "AstroŞifre Danışan Alanı", subtitle: "Size özel gökyüzü", icon: DoorOpen, text: "Kişisel davetiniz ve AstroŞifre onayıyla içeri girin. Kişisel doğum haritanız ve bugünün transitleri AstroŞifre Danışan Alanı’nda sizi bekliyor.", to: "/portal" as const, label: "Danışan Alanı’na gir" },
   { num: "02", title: "Bizden Ne Olur?", subtitle: "İki harita · Sinastri", icon: Heart, text: "Kendi haritanız ve en fazla iki partner ile ilişkinizin sevgi, iletişim ve denge temalarını keşfedin.", to: "/portal/sinastri" as const, label: "Sinastri alanına gir" },
   { num: "03", title: "AstroŞifre Danışma Hattı", subtitle: "Yalnızca size özel", icon: Sun, text: "AstroŞifre Danışan Alanı’nda AstroŞifre Ekibi ile doğrudan, özel olarak yazışın. Kişisel sorularınız ortak bir alanda görünmez.", to: "/portal/mesajlar" as const, label: "Danışma hattını aç" },
 ];
@@ -58,26 +56,25 @@ function Index() {
               göksel bir pencere.
             </p>
             <p className="mt-4 max-w-sm text-sm leading-7 text-muted-foreground sm:text-base">
-              Aklınızdaki o soru için gökyüzüne bir de birlikte bakalım. Bugünün gökyüzü herkese açık. Kendi haritanız ve ilişkiniz için ücretsiz ön kayıt bırakabilirsiniz.
+              AstroŞifre, özel danışanlara sunulan dijital bir keşif alanıdır. Kişisel haritanız, ilişkinizin dinamikleri ve AstroŞifre ile özel yazışmalarınız tek bir yerde; yalnızca kişisel davet ve onayla.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button asChild size="lg" className="h-12 bg-gold text-primary-foreground">
                 <a href="#uc-kapi">
-                  Üç kapıyı gör <ArrowDown aria-hidden="true" />
+                  Danışan alanını tanıyın <ArrowDown aria-hidden="true" />
                 </a>
               </Button>
               <Button asChild variant="outline" className="h-12 bg-background/80">
-                <a href="#bugunun-gokyuzu">Bugünün gökyüzü</a>
+                <Link to="/auth">Davetli giriş</Link>
               </Button>
             </div>
             <p className="mt-5 text-xs text-muted-foreground">
-              Günün gökyüzü ücretsiz · Ön kayıt erişim başlatmaz; özel danışanlara AstroŞifre onayıyla 1 yıl hediye erişim verilebilir.
+              Kişisel davetle ücretsiz ön kayıt · Ön kayıt erişim başlatmaz; özel danışanlara AstroŞifre onayıyla 1 yıl hediye erişim verilebilir.
             </p>
           </div>
         </div>
       </section>
 
-      <MiniAnalysis />
 
       <section id="uc-kapi" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-12 sm:px-8 lg:py-16">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -123,14 +120,9 @@ function Index() {
         </div>
       </section>
 
-      <div id="bugunun-gokyuzu" className="scroll-mt-24 border-y border-border bg-background">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <SkyToday />
-        </div>
-      </div>
       <section aria-label="AstroŞifre Hakkında" className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
         <div className="mb-10 max-w-3xl"><h2 className="font-display text-2xl">AstroŞifre Yaklaşımı</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">Gökyüzünün sembollerine birlikte bakmak için bir alan. Kendi haritanız, günlük gezegen döngüleri ve ilişkinizin dinamikleri üzerine düşünmenize eşlik eder; kesin bir kader veya gelecek vaadi sunmaz.</p><p className="mt-3 text-sm leading-7 text-muted-foreground">Yorumların bir bölümü otomatik hazırlanır. Yorum bir pusuladır; karar her zaman sizindir.</p></div>
-        <div className="mb-10 rounded-2xl border border-border bg-card p-6 sm:p-8"><h2 className="font-display text-2xl">AstroŞifre Danışan Alanı</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">Ücretsiz ön kayıt bırakabilirsiniz. Ön kayıt erişim başlatmaz; özel danışanlara AstroŞifre onayıyla 1 yıl hediye erişim verilebilir. Ödeme alınmaz.</p><Button asChild className="mt-5"><Link to="/portal" hash="uyelik">Ön kayıt seçeneklerini gör</Link></Button></div>
+        <div className="mb-10 rounded-2xl border border-border bg-card p-6 sm:p-8"><h2 className="font-display text-2xl">AstroŞifre Danışan Alanı</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">Kişisel davet kodunuzla ücretsiz ön kayıt bırakabilirsiniz. Ön kayıt erişim başlatmaz; özel danışanlara AstroŞifre onayıyla 1 yıl hediye erişim verilebilir. Ödeme alınmaz.</p><Button asChild className="mt-5"><Link to="/portal" hash="uyelik">Davetli giriş / ön kayıt</Link></Button></div>
         <div className="grid gap-7 sm:grid-cols-3">
           {[
             { title: "Sorunuzu getirin", text: "Merakınız, keşfinizin başlangıcı." },

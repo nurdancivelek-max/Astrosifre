@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { REPORTS, deliverAfter } from "./report-rules";
 import { analystCodeSchema } from "./analysis-desks";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const schema = z.object({
   email: z.string().trim().email().max(255),
@@ -16,8 +17,11 @@ const schema = z.object({
 });
 
 export const requestFreeReport = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => schema.parse(input))
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
+    const { requireClubAccess } = await import("./club-access.server");
+    await requireClubAccess(context.supabase, context.userId, "admin");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     // Simple abuse guard: one pending request per email + report type.
     const { count, error: countError } = await supabaseAdmin

@@ -7,7 +7,10 @@ export const getDailyClubReport = createServerFn({ method: "GET" })
   .handler(async ({ context }) => {
     const { data: vip, error } = await context.supabase.rpc("is_vip", { _user_id: context.userId });
     if (error) throw new Error("Üyeliğiniz kontrol edilemedi.");
-    if (!vip) return null;
+    if (!vip) {
+      const admin = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+      if (admin.error || admin.data !== true) return null;
+    }
     const { data: profile, error: profileError } = await context.supabase.from("profiles").select("birth_data").eq("id", context.userId).single();
     if (profileError) throw new Error("Haritanız yüklenemedi.");
     const { readBirth, birthChart } = await import("@/lib/club-rules");

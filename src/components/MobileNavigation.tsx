@@ -6,7 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 export function MobileNavigation() {
   const { user } = useAuth();
   const items = [
-    { to: "/", label: "Gökyüzü", icon: Home },
+    { to: "/", label: "AstroŞifre", icon: Home },
     { to: "/portal/sinastri", label: "Bizden Ne Olur?", icon: Heart },
     { to: "/portal/mesajlar", label: "Danışma Hattı", icon: ScrollText },
     { to: user ? "/portal" : "/auth", label: user ? "AstroŞifre Danışan Alanı" : "Giriş", icon: UserRound },
@@ -17,7 +17,7 @@ export function MobileNavigation() {
       className="mobile-navigation fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur lg:hidden"
     >
       <div className="mx-auto grid max-w-lg grid-cols-4 gap-1 px-2 pt-2">
-        {items.map(({ to, label, icon: Icon }) => (
+        {items.filter(item => user || item.to === "/" || item.to === "/auth").map(({ to, label, icon: Icon }) => (
           <Button
             key={to}
             asChild

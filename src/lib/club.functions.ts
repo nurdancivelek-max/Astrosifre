@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { clubBirthSchema, planSchema, vipDecisionSchema } from "@/lib/club-rules";
 import { MESSAGE_PAGE_SIZE, olderMessagesSchema } from "@/lib/club-messages";
+import { partnerInputSchema, PARTNER_NOTICE_VERSION } from "./private-client-rules";
 
 export const getClub = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const { supabase: db, userId } = context;
@@ -17,6 +18,8 @@ export const getClub = createServerFn({ method: "GET" }).middleware([requireSupa
   return { profile: profile.data!, membership: membership.data!, isAdmin: role.data === true, partners: partners.data ?? [], messages: (messages.data ?? []).reverse() };
 });
 export const saveClubProfile = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((d) => clubBirthSchema.parse(d)).handler(async ({ data, context }) => {
+  const { requireClubAccess } = await import("./club-access.server");
+  await requireClubAccess(context.supabase, context.userId, "vip");
   const { error } = await context.supabase.from("profiles").update({ birth_data: data, display_name: data.name || "Danışan" }).eq("id",context.userId);
   if (error) throw new Error("Haritanız kaydedilemedi. Kayıtlı doğum bilgileri yalnızca AstroŞifre tarafından düzeltilebilir.");
   return { ok: true };
@@ -25,8 +28,10 @@ export const requestVip = createServerFn({ method: "POST" }).middleware([require
   const { error } = await context.supabase.rpc("request_vip", { _plan: data.plan });
   if (error) throw new Error("Ön kayıt alınamadı. Önce e-posta adresinizi doğrulayın."); return { ok: true };
 });
-export const savePartner = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((d) => z.object({ slot: z.union([z.literal(1),z.literal(2)]), birth: clubBirthSchema }).parse(d)).handler(async ({data,context}) => {
-  const { error } = await context.supabase.from("partner_charts").insert({ user_id: context.userId, slot: data.slot, birth_data: data.birth });
+export const savePartner = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((d) => partnerInputSchema.parse(d)).handler(async ({data,context}) => {
+  const { requireClubAccess } = await import("./club-access.server");
+  await requireClubAccess(context.supabase, context.userId, "vip");
+  const { error } = await context.supabase.from("partner_charts").insert({ user_id: context.userId, slot: data.slot, birth_data: data.birth, notice_version: PARTNER_NOTICE_VERSION, authorization_at: new Date().toISOString() });
   if (error) throw new Error("Partner kaydedilemedi. Aktif VIP üyeliği ve boş bir partner yuvası gerekir."); return { ok: true };
 });
 export const sendClubMessage = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((d) => z.object({ body: z.string().trim().min(1).max(4000), userId: z.string().uuid().optional() }).parse(d)).handler(async ({data,context}) => {

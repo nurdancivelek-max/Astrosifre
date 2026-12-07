@@ -18,7 +18,6 @@ import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { MobileNavigation } from "@/components/MobileNavigation";
-import { useReferralCapture } from "@/hooks/useReferralCapture";
 
 function NotFoundComponent() {
   return (
@@ -71,7 +70,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "AstroŞifre" },
-      { name: "description", content: "Günlük gökyüzü rehberi ve onaylı danışanlara özel AstroŞifre Kulübü." },
+      { name: "description", content: "Özel davet ve AstroŞifre onayıyla erişilen dijital danışan keşif alanı." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -107,7 +106,7 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 const NAV = [
-  { to: "/", label: "Günün Gökyüzü" },
+  { to: "/", label: "AstroŞifre" },
   { to: "/portal", label: "AstroŞifre Danışan Alanı" },
   { to: "/portal/sinastri", label: "Bizden Ne Olur?" },
   { to: "/portal/mesajlar", label: "Danışma Hattı" },
@@ -168,7 +167,7 @@ function Header() {
           </span>
         </Link>
         <nav aria-label="Ana menü" className="hidden items-center gap-0 text-xs lg:flex">
-          {NAV.map((n) => (
+          {NAV.filter(n => user || n.to === "/" || n.to === "/portal").map((n) => (
             <Link
               key={n.to}
               to={n.to}
@@ -221,7 +220,6 @@ function RootComponent() {
     });
     return () => data.subscription.unsubscribe();
   }, [router, queryClient]);
-  useReferralCapture();
 
   return (
     <QueryClientProvider client={queryClient}>
