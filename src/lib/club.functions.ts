@@ -24,9 +24,8 @@ export const saveClubProfile = createServerFn({ method: "POST" }).middleware([re
   if (error) throw new Error("Haritanız kaydedilemedi. Kayıtlı doğum bilgileri yalnızca AstroŞifre tarafından düzeltilebilir.");
   return { ok: true };
 });
-export const requestVip = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((d) => z.object({ plan: planSchema }).parse(d)).handler(async ({data,context}) => {
-  const { error } = await context.supabase.rpc("request_vip", { _plan: data.plan });
-  if (error) throw new Error("Ön kayıt alınamadı. Önce e-posta adresinizi doğrulayın."); return { ok: true };
+export const requestVip = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((d) => z.object({ plan: planSchema }).parse(d)).handler(async () => {
+  throw new Error("Herkese açık kayıt ve ön kayıt kapalıdır. Kulüp davetle üye alır.");
 });
 export const savePartner = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((d) => partnerInputSchema.parse(d)).handler(async ({data,context}) => {
   const { requireClubAccess } = await import("./club-access.server");
@@ -63,6 +62,7 @@ export const getAstrolog = createServerFn({ method: "GET" }).middleware([require
   return { allowed: true as const, profiles: p.data ?? [], memberships: m.data ?? [], messages };
 });
 export const decideVip = createServerFn({method:"POST"}).middleware([requireSupabaseAuth]).inputValidator((d) => z.object({ userId:z.string().uuid(), plan:vipDecisionSchema }).parse(d)).handler(async ({data,context}) => {
+  if(data.plan === "gift" && data.userId === context.userId) throw new Error("Yönetici erişimi danışan üyeliğinden ayrıdır.");
   const r = data.plan === "decline" ? await context.supabase.rpc("decline_vip",{_user_id:data.userId}) : await context.supabase.rpc("approve_vip",{_user_id:data.userId,_plan:data.plan});
   if (r.error) throw new Error("Onay verilemedi. Yönetici yetkisi ve doğrulanmış danışan e-postası gerekir."); return {ok:true};
 });

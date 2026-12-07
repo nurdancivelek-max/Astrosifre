@@ -85,6 +85,27 @@
       "when": 1796654843991,
       "tag": "0011_private_client_invitations",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796655374105,
+      "tag": "0012_separate_admin_membership_decisions",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796655408271,
+      "tag": "0013_align_admin_client_entitlements",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796655638486,
+      "tag": "0014_close_public_preregistration",
+      "breakpoints": true
     }
   ]
 }

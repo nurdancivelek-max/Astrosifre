@@ -23,9 +23,15 @@
 - Use unique IDs for every birth-form instance and invalidate selected place coordinates when its text changes; labels and calculations must target the same person/place.
 - Mark composite windows active beyond the selected date range; clipped dates must not appear to be the true beginning or ending.
 
-- Keep preregistration separate from VIP activation: enforce paused paid sales in both decision validation and approve_vip; consulting gifts remain admin-only so direct calls cannot bypass the launch restriction.
+- Keep public signup/preregistration closed and paid activation rejected in decision validation and approve_vip; consulting gifts remain admin-only so direct calls cannot bypass owner-controlled access.
 - Keep legal pages in public routes with a shared LegalPage layout; retain draft notices until controller identity, retention and transfer terms are verified. Describe actual providers and analytics settings rather than promising no third-party sharing.
 
-- Keep the public mini analysis pure and browser-local with transient React state only; show no ascendant without time and check the full local calendar day for lunar sign uncertainty. Geocoding may send only the city query, never birth data.
+- Public pages expose daily sky only, no personal astrology computation entry; keep dormant mini-analysis code pure and browser-local, with city-only geocoding, so it cannot store birth data if reused.
 
 - Preserve the client platform with its original table grants and row-level access; reverse temporary access suspensions through forward migrations, never by deleting legacy client rows.
+
+- Keep hosted public signup disabled (all providers) and preregistration RPC revoked; invitation codes alone never provision an account. Enforce personal invitations in the auth signup trigger as defense in depth: bind hashed, expiring, single-use codes to normalized email; consume with row locking, and keep invitation separate from admin-granted client entitlement.
+- Disable legacy shared referral access; friends submit requests and administrators issue personal codes to prevent uncontrolled registration.
+- Strip partner names before persistence and require separate notice/authority declarations with version/timestamp; these declarations never substitute for the partner’s legal consent.
+- Track deletion requests with owner/admin RLS and administrator responses; status changes are not deletion fulfillment and must never claim otherwise.
+- Administrator tool entitlement is role-derived, separate from client gifts; reject gifts to administrator accounts so self-approval cannot mint membership.

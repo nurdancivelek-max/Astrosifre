@@ -3,22 +3,23 @@ import { LegalPage, LegalSection } from "@/components/LegalPage";
 import { legalHead } from "@/lib/legal-head";
 
 export const Route = createFileRoute("/kullanim-kosullari")({
-  head: () => legalHead("Kullanım Koşulları", "AstroŞifre ücretsiz ön kayıt, danışan erişimi ve astrolojik yorumların sınırları hakkında kullanım koşulları taslağı.", "/kullanim-kosullari"),
+  head: () => legalHead("Kullanım Koşulları", "AstroŞifre davetli danışan erişimi ve astrolojik yorumların sınırları hakkında kullanım koşulları taslağı.", "/kullanim-kosullari"),
   component: TermsPage,
 });
 
 function TermsPage() {
-  return <LegalPage title="Kullanım Koşulları" intro="Özel davetli AstroŞifre Danışan Alanı’nın kullanım çerçevesi.">
+  return <LegalPage title="Kullanım Koşulları" intro="Özel davetli AstroŞifre Kulübü’nün kullanım çerçevesi.">
+    <p>Veri sorumlusu: [Adınız Soyadınız]. Resmi kimlik ve başvuru adresi henüz doğrulanmamıştır.</p>
     <LegalSection title="1. Astrolojik yorumların sınırları">
       <p>AstroŞifre’deki hesaplamalar ve yorumlar astrolojik sembolizm, eğlence ve kişisel keşif amaçlıdır. Bilimsel olarak doğrulanmış gelecek öngörüsü, kesin sonuç veya ilişki başarısı garantisi sunmaz. Otomatik yorumlar birebir insan değerlendirmesi anlamına gelmez.</p>
       <p>İçerikler tıbbi, psikolojik, hukuki veya finansal tavsiye yerine geçmez. Önemli kararlar için ilgili alandaki yetkin uzmana başvurun. Doğum saati bilinmiyorsa veya bilgiler hatalıysa hesaplama belirsizliği artar.</p>
     </LegalSection>
-    <LegalSection title="2. Hesap ve ücretsiz ön kayıt">
-      <p>AstroŞifre özel danışanlara sunulan dijital keşif alanıdır; herkese açık kişisel analiz girişi bulunmaz. Yeni hesap yalnızca kendi e-posta adresinize tanımlanmış tek kullanımlık ve 14 gün geçerli davet koduyla açılır. Davet, ön kayıttır; araç erişimi ayrıca AstroŞifre onayı gerektirir. Arkadaş davetleri de yönetici onayıyla kişiye özel oluşturulur; ortak paylaşım kodu yoktur. Şu anda ücretli üyelik satışı ve ödeme toplama kapalıdır; yalnızca ücretsiz ön kayıt alınır. Ön kayıt, ödeme yükümlülüğü, ücretli üyelik veya tam danışan erişimi başlatmaz.</p>
-      <p>Özel danışanlara AstroŞifre Ekibi tarafından bir yıllık hediye erişim tanımlanabilir. E-posta doğrulaması tek başına VIP erişimi sağlamaz. Ön kayıt otomatik ücretli üyeliğe dönüştürülmez; otomatik ücretlendirme yoktur.</p>
+    <LegalSection title="2. Davetli hesap ve erişim">
+      <p>Günün gökyüzü ve tanıtım herkese açıktır. AstroŞifre Kulübü davetle üye alır. Herkese açık kayıt ve ön kayıt, Google dahil kapalıdır. Özel araçlar yalnızca AstroŞifre’nin davet edip erişim verdiği mevcut hesaplara açıktır. Davet kodu veya e-posta doğrulaması tek başına yeni hesap ya da araç erişimi sağlamaz.</p>
+      <p>Özel danışanlara yönetici tarafından bir yıllık hediye erişim tanımlanabilir. Ücretli üyelik satışı, ödeme toplama, otomatik ücretlendirme ve ücretli üyeliğe otomatik geçiş yoktur.</p>
     </LegalSection>
-    <LegalSection title="3. AstroŞifre Danışan Alanı’nın kullanımı">
-      <p>AstroŞifre Danışan Alanı kişisel kullanım içindir. Kendi sabit doğum haritanız ve günlük transitleriniz ile sinastri için en fazla iki partner kaydı kullanılır. Kaydedilen doğum bilgilerinin düzeltilmesi için AstroŞifre Ekibi’ne başvurabilirsiniz.</p>
+    <LegalSection title="3. AstroŞifre Kulübü’nün kullanımı">
+      <p>AstroŞifre Kulübü kişisel kullanım içindir. Kendi sabit doğum haritanız ve günlük transitleriniz ile sinastri için en fazla iki partner kaydı kullanılır. Kaydedilen doğum bilgilerinin düzeltilmesi için AstroŞifre Ekibi’ne başvurabilirsiniz.</p>
       <p>Horary ve kompozit çalışma masası danışanlara açık değildir; yetkili AstroŞifre Ekibi’nin özel alanıdır. Hediye veya VIP süresi sona erdiğinde özel özelliklere erişim kapanır; bu durum kayıtlarınızı kendiliğinden silmez.</p>
     </LegalSection>
     <LegalSection title="4. Hesap güvenliği ve üçüncü kişilerin bilgileri">

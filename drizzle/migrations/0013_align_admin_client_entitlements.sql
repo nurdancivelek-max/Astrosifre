@@ -1,0 +1,1 @@
+ALTER POLICY partner_insert ON public.partner_charts WITH CHECK (user_id=auth.uid() AND (public.is_vip(auth.uid()) OR public.has_role(auth.uid(),'admin')) AND public.confirmed_account(auth.uid()));

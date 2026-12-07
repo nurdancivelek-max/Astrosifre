@@ -9,8 +9,9 @@ export const Route = createFileRoute("/gizlilik")({
 
 function PrivacyPage() {
   return <LegalPage title="Gizlilik Politikası" intro="Hesap bilgileriniz, tarayıcıda tutulan oturum verileri ve siteyi çalıştırmak için kullanılan hizmetler hakkında açık bilgi.">
-    <LegalSection title="1. Hesap ve AstroŞifre Danışan Alanı bilgileri">
-      <p>Herkese açık mini analiz kaldırılmıştır. Kişisel hesaplamalar özel davet ve AstroŞifre onayıyla erişilir. Davetli ön kayıt, tek kullanımlık kod ve e-posta adresiyle ilişkilendirilir; davet veya e-posta doğrulaması araç erişimini kendiliğinden başlatmaz.</p>
+    <p>Veri sorumlusu: [Adınız Soyadınız]. Resmi kimlik ve başvuru adresi henüz doğrulanmamıştır.</p>
+    <LegalSection title="1. Hesap ve AstroŞifre Kulübü bilgileri">
+      <p>Herkese açık mini analiz kaldırılmıştır. Kişisel hesaplamalar özel davet ve AstroŞifre onayıyla erişilir. Herkese açık kayıt ve ön kayıt Google dahil kapalıdır. Davet kodu veya e-posta doğrulaması tek başına yeni hesap ya da araç erişimi sağlamaz. Mevcut hesapların erişimini yalnızca AstroŞifre yönetir.</p>
       <p>E-posta, profil, doğum ve partner bilgileri, üyelik kayıtları, mesajlar ve kullanılan özelliğe göre rapor talepleri Lovable Cloud üzerinde işlenir. Giriş ve hesap doğrulaması da bu hizmet üzerinden yürütülür. Google ile giriş yapmayı seçerseniz Google kimlik doğrulama sürecine katılır ve hesap bilgileri giriş hizmetiyle paylaşılır.</p>
       <p>Şifrenizi veya sağlık, finans, kimlik belgesi gibi gereksiz hassas bilgileri mesajlara yazmayın. Yeni partner kayıtlarında gerçek ad yerine Partner 1/2 etiketi kullanılır. Doğum tarihi, isteğe bağlı saat, şehir ve hesaplamanın gerektirdiği koordinat/saat dilimi alınır. Partner bilgilendirme taslağını okuma ve ekleme yetkisi beyanı ayrı alınır; sürüm ve tarih kaydedilir. Bu beyan partnerin açık rızasını tek başına kanıtlamaz. Gereken açık rıza süreçleri uzman değerlendirmesi bekliyor.</p>
     </LegalSection>
