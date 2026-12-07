@@ -30,7 +30,8 @@
 
 - Preserve the client platform with its original table grants and row-level access; reverse temporary access suspensions through forward migrations, never by deleting legacy client rows.
 
-- Keep hosted public signup disabled (all providers) and preregistration RPC revoked; invitation codes alone never provision an account. Enforce personal invitations in the auth signup trigger as defense in depth: bind hashed, expiring, single-use codes to normalized email; consume with row locking, and keep invitation separate from admin-granted client entitlement.
+- Keep hosted public signup disabled (all providers) and preregistration RPC revoked; only the invitation-registration server handler may provision an unconfirmed account after validating the email-bound code. The signup trigger repeats validation and consumes hashed, expiring, single-use codes with row locking; email confirmation and admin-granted entitlement remain separate.
+- Keep WhatsApp contact and personal invitation message construction in the browser-safe whatsapp-contact module; send manually, never include codes in app URLs or claim provider delivery.
 - Disable legacy shared referral access; friends submit requests and administrators issue personal codes to prevent uncontrolled registration.
 - Strip partner names before persistence and require separate notice/authority declarations with version/timestamp; these declarations never substitute for the partner’s legal consent.
 - Track deletion requests with owner/admin RLS and administrator responses; status changes are not deletion fulfillment and must never claim otherwise.

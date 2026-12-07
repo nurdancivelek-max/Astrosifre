@@ -1,7 +1,15 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { invitationCodeSchema, invitationEmailSchema, privacyRequestSchema } from "./private-client-rules";
+import { invitationCodeSchema, invitationEmailSchema, invitationRegistrationSchema, privacyRequestSchema } from "./private-client-rules";
+
+export const registerWithPersonalInvitation = createServerFn({ method: "POST" })
+  .inputValidator(d => invitationRegistrationSchema.parse(d))
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { registerInvitedAccount } = await import("./invitation-registration.server");
+    return registerInvitedAccount(supabaseAdmin, data);
+  });
 
 export const getPrivateClientSettings = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const [friends, requests] = await Promise.all([
