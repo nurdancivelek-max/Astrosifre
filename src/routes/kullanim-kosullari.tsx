@@ -9,7 +9,7 @@ export const Route = createFileRoute("/kullanim-kosullari")({
 
 function TermsPage() {
   return <LegalPage title="Kullanım Koşulları" intro="Özel davetli AstroŞifre Kulübü’nün kullanım çerçevesi.">
-    <p>Veri sorumlusu: [Adınız Soyadınız]. Resmi kimlik ve başvuru adresi henüz doğrulanmamıştır.</p>
+    <p>Site / kulüp adı: AstroŞifre. İletişim: astrosifre@gmail.com. Veri sorumlusunun resmi kimliği ve başvuru adresi henüz belirlenmemiştir.</p>
     <LegalSection title="1. Astrolojik yorumların sınırları">
       <p>AstroŞifre’deki hesaplamalar ve yorumlar astrolojik sembolizm, eğlence ve kişisel keşif amaçlıdır. Bilimsel olarak doğrulanmış gelecek öngörüsü, kesin sonuç veya ilişki başarısı garantisi sunmaz. Otomatik yorumlar birebir insan değerlendirmesi anlamına gelmez.</p>
       <p>İçerikler tıbbi, psikolojik, hukuki veya finansal tavsiye yerine geçmez. Önemli kararlar için ilgili alandaki yetkin uzmana başvurun. Doğum saati bilinmiyorsa veya bilgiler hatalıysa hesaplama belirsizliği artar.</p>

@@ -10,7 +10,7 @@ export const Route = createFileRoute("/kvkk")({
 function KvkkPage() {
   return <LegalPage title="KVKK Aydınlatma Metni" intro="Kişisel bilgilerinizin hangi işlemler için kullanıldığını ve taleplerinizi nasıl iletebileceğinizi açıklıyoruz.">
     <LegalSection title="1. Veri sorumlusu hakkında">
-      <p>Veri sorumlusu: [Adınız Soyadınız]. Bu bir yer tutucudur; resmi kimlik henüz doğrulanmamıştır. AstroŞifre bir marka adıdır; tek başına resmi veri sorumlusu kimliği yerine geçmez. Veri sorumlusunun resmi kimliği ve başvuru adresi doğrulandıktan sonra bu bölüm tamamlanacaktır. İletişim kanalı: astrosifre@gmail.com.</p>
+      <p>Site / kulüp adı: AstroŞifre. İletişim: astrosifre@gmail.com. Veri sorumlusunun resmi kimliği ve başvuru adresi henüz belirlenmemiştir; bu bölüm hukuki değerlendirme sonrasında tamamlanacaktır.</p>
     </LegalSection>
     <LegalSection title="2. İşlenen bilgi kategorileri">
       <p>Hesap açarken e-posta ve giriş bilgileri; profil oluştururken verdiğiniz ad, doğum tarihi, varsa doğum saati, doğum yeri, koordinatlar ve saat dilimi kullanılır. Davet edilen e-posta, tek kullanımlık davet kodunun özeti, davet/kullanım tarihleri, arkadaş davet isteği, üyelik durumu ve erişim tarihleri kaydedilir. Yeni partner kayıtlarında ad istenmez; Partner 1/2 etiketi kullanılır. Bilgilendirme okuma ve ekleme yetkisi beyanının tarih/sürümü kaydedilir.</p>

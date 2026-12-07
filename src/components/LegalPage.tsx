@@ -10,9 +10,9 @@ export function LegalPage({ title, intro, children }: { title: string; intro: st
       <p className="mt-4 leading-7 text-muted-foreground">{intro}</p>
       <p className="mt-4 text-xs text-muted-foreground">Taslak tarihi: 7 Aralık 2026</p>
     </header>
-    <aside aria-label="Taslak bilgilendirmesi" className="mb-8 rounded-xl border border-primary/30 bg-primary/5 p-5 text-sm leading-6">
-      <strong>Yayın öncesi taslak.</strong> Resmi veri sorumlusu kimliği, adresi, saklama süreleri ve veri aktarım şartları henüz kesinleştirilmemiştir. Bu metinler hukuki uygunluk garantisi değildir; yayından önce yetkin bir hukuk uzmanıyla değerlendirilmelidir.
-    </aside>
+    <p className="mb-8 text-sm leading-7 text-muted-foreground">
+      Bu bilgilendirme metinleri taslaktır. Resmi veri sorumlusu kimliği, başvuru adresi, saklama süreleri ve veri aktarım şartları henüz kesinleştirilmemiştir. AstroŞifre marka adıdır; tek başına resmi veri sorumlusu kimliği yerine geçmez. Bu metinler hukuki uygunluk garantisi değildir.
+    </p>
     <div className="space-y-8 text-sm leading-7 sm:text-base">{children}</div>
     <section className="mt-10 rounded-xl border border-border bg-card p-5">
       <h2 className="font-display text-lg font-semibold">İletişim ve veri talepleri</h2>

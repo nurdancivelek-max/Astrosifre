@@ -9,7 +9,7 @@ export const Route = createFileRoute("/gizlilik")({
 
 function PrivacyPage() {
   return <LegalPage title="Gizlilik Politikası" intro="Hesap bilgileriniz, tarayıcıda tutulan oturum verileri ve siteyi çalıştırmak için kullanılan hizmetler hakkında açık bilgi.">
-    <p>Veri sorumlusu: [Adınız Soyadınız]. Resmi kimlik ve başvuru adresi henüz doğrulanmamıştır.</p>
+    <p>Site / kulüp adı: AstroŞifre. İletişim: astrosifre@gmail.com. Veri sorumlusunun resmi kimliği ve başvuru adresi henüz belirlenmemiştir.</p>
     <LegalSection title="1. Hesap ve AstroŞifre Kulübü bilgileri">
       <p>Herkese açık mini analiz kaldırılmıştır. Kişisel hesaplamalar özel davet ve AstroŞifre onayıyla erişilir. Herkese açık kayıt ve ön kayıt Google dahil kapalıdır. Davet kodu veya e-posta doğrulaması tek başına yeni hesap ya da araç erişimi sağlamaz. Mevcut hesapların erişimini yalnızca AstroŞifre yönetir.</p>
       <p>E-posta, profil, doğum ve partner bilgileri, üyelik kayıtları, mesajlar ve kullanılan özelliğe göre rapor talepleri Lovable Cloud üzerinde işlenir. Giriş ve hesap doğrulaması da bu hizmet üzerinden yürütülür. Google ile giriş yapmayı seçerseniz Google kimlik doğrulama sürecine katılır ve hesap bilgileri giriş hizmetiyle paylaşılır.</p>
