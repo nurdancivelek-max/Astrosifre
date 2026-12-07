@@ -1,5 +1,8 @@
+import { getDailyClubReport } from "@/lib/club-reports.functions";
 import { queryOptions } from "@tanstack/react-query";
 import { getClub, getAstrolog } from "@/lib/club.functions";
 export const clubQuery = () => queryOptions({ queryKey: ["club"], queryFn: () => getClub(), staleTime: 15000 });
 export const astrologQuery = (page=0,search="") => queryOptions({ queryKey: ["astrolog",page,search], queryFn: () => getAstrolog({data:{page,search}}), staleTime: 15000 });
 export function clubHead(title:string,description:string) { return {meta:[{title:`${title} — AstroŞifre`},{name:"description",content:description},{property:"og:title",content:`${title} — AstroŞifre`},{property:"og:description",content:description},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"},{name:"robots",content:"noindex"}]}; }
+
+export const dailyReportQuery = () => queryOptions({queryKey:["club-daily"],queryFn:()=>getDailyClubReport(),staleTime:15000});

@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
@@ -8,7 +8,9 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { toast } from "sonner";
+import { endAccountSession } from "@/lib/auth-session";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -114,6 +116,7 @@ const NAV = [
 function Header() {
   const { user } = useAuth();
   const router = useRouter();
+  const queryClient = useQueryClient();
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/80 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-center px-4 py-3 lg:justify-between lg:gap-4">
@@ -190,7 +193,7 @@ function Header() {
               Giriş
             </Link>
           )}
-          {user && <button className="ml-3 text-xs text-muted-foreground" onClick={async () => { const { error } = await supabase.auth.signOut(); if (!error) { router.navigate({ to: "/" }); } }}>Çıkış yap</button>}
+          {user && <button className="ml-3 text-xs text-muted-foreground" onClick={() => endAccountSession(queryClient, () => supabase.auth.signOut(), () => router.navigate({ to: "/auth", replace: true })).catch(e => toast.error(e.message))}>Çıkış yap</button>}
         </nav>
       </div>
     </header>
@@ -200,11 +203,21 @@ function Header() {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
+  const accountId = useRef<string | null>(null);
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "INITIAL_SESSION") { accountId.current = session?.user.id ?? null; return; }
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-      router.invalidate();
-      if (event === "SIGNED_OUT") queryClient.clear(); else queryClient.invalidateQueries();
+      const nextId = session?.user.id ?? null;
+      const changed = accountId.current !== nextId;
+      accountId.current = nextId;
+      // Erase account-bound caches on identity changes, not token refreshes.
+      if (changed || event === "SIGNED_OUT") {
+        void queryClient.cancelQueries();
+        queryClient.clear();
+      }
+      void router.invalidate();
+      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
     });
     return () => data.subscription.unsubscribe();
   }, [router, queryClient]);

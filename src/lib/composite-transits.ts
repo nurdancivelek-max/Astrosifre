@@ -15,6 +15,8 @@ export interface CompositeTransit {
   exact: Date;
   minOrb: number;
   targetUncertain: boolean;
+  startsBeforeRange: boolean;
+  endsAfterRange: boolean;
   text: string;
 }
 
@@ -50,7 +52,7 @@ export function calculateCompositeTransits(planets: CompositePlanet[], from: Dat
   if (!Number.isFinite(from.getTime()) || !Number.isInteger(days) || days < 0) throw new Error("Geçerli bir transit tarih aralığı seçin.");
   const targets = planets.filter((p) => p.key !== "Node");
   const daily: Record<string, number>[] = [];
-  for (let d = 0; d <= days; d++) {
+  for (let d = -1; d <= days + 1; d++) {
     const date = new Date(from.getTime() + d * 86400000);
     const row: Record<string, number> = {};
     for (const p of computeChart(date, 0, 0).planets) if (TRANSITING.includes(p.key)) row[p.key] = p.lon;
@@ -68,12 +70,14 @@ export function calculateCompositeTransits(planets: CompositePlanet[], from: Dat
         end: new Date(from.getTime() + endIdx * 86400000),
         exact: new Date(from.getTime() + open.best * 86400000),
         minOrb: open.bestOrb, targetUncertain: !target.isExact,
+        startsBeforeRange: open.s === 0 && Math.abs(sepOf(daily[0][t], target.lon) - asp.angle) <= TRANSIT_ORB,
+        endsAfterRange: endIdx === days && Math.abs(sepOf(daily[days + 2][t], target.lon) - asp.angle) <= TRANSIT_ORB,
         text: transitText(t, target.key, asp.name),
       });
       open = null;
     };
     for (let d = 0; d <= days; d++) {
-      const orb = Math.abs(sepOf(daily[d][t], target.lon) - asp.angle);
+      const orb = Math.abs(sepOf(daily[d + 1][t], target.lon) - asp.angle);
       if (orb <= TRANSIT_ORB) {
         if (!open) open = { s: d, best: d, bestOrb: orb };
         else if (orb < open.bestOrb) { open.best = d; open.bestOrb = orb; }
@@ -97,6 +101,7 @@ export async function scanCompositeRange(planets: CompositePlanet[], from: Date,
       const previous = [...result].reverse().find(t => t.transit === row.transit && t.target === row.target && t.aspect.angle === row.aspect.angle);
       if (previous && row.start.getTime() - previous.end.getTime() === 86400000) {
         previous.end = row.end;
+        previous.endsAfterRange = row.endsAfterRange;
         if (row.minOrb < previous.minOrb) { previous.minOrb = row.minOrb; previous.exact = row.exact; }
       } else result.push(row);
     }

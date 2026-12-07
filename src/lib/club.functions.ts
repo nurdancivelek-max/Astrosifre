@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { clubBirthSchema, planSchema } from "@/lib/club-rules";
+import { MESSAGE_PAGE_SIZE, olderMessagesSchema } from "@/lib/club-messages";
 
 export const getClub = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const { supabase: db, userId } = context;
@@ -10,7 +11,7 @@ export const getClub = createServerFn({ method: "GET" }).middleware([requireSupa
     db.from("club_memberships").select("*").eq("user_id", userId).single(),
     db.rpc("has_role", { _user_id: userId, _role: "admin" }),
     db.from("partner_charts").select("*").eq("user_id", userId).order("slot"),
-    db.from("club_messages").select("*").eq("user_id", userId).order("created_at", { ascending: false }).limit(100),
+    db.from("club_messages").select("*").eq("user_id", userId).order("created_at", { ascending: false }).order("id", { ascending: false }).limit(MESSAGE_PAGE_SIZE),
   ]);
   for (const r of [profile, membership, role, partners, messages]) if (r.error) throw new Error("Hesap bilgileri yüklenemedi.");
   return { profile: profile.data!, membership: membership.data!, isAdmin: role.data === true, partners: partners.data ?? [], messages: (messages.data ?? []).reverse() };
@@ -41,12 +42,20 @@ export const getAstrolog = createServerFn({ method: "GET" }).middleware([require
   if (data.search) q = q.ilike("email", `%${data.search.replace(/[%_]/g, "")}%`);
   const p = await q; if (p.error) throw new Error("Danışan listesi yüklenemedi.");
   const ids = (p.data ?? []).map(x => x.id);
-  const [m, msgs] = ids.length ? await Promise.all([
-    context.supabase.from("club_memberships").select("*").in("user_id", ids),
-    context.supabase.from("club_messages").select("*").in("user_id", ids).order("created_at", { ascending: false }).limit(100),
-  ]) : [{ data: [], error: null },{ data: [], error: null }];
-  if (m.error || msgs.error) throw new Error("Üyelikler veya mesajlar yüklenemedi.");
-  return { allowed: true as const, profiles: p.data ?? [], memberships: m.data ?? [], messages: (msgs.data ?? []).reverse() };
+  const m = ids.length ? await context.supabase.from("club_memberships").select("*").in("user_id", ids) : { data: [], error: null };
+  if (m.error) throw new Error("Üyelikler yüklenemedi.");
+  // Each client gets their own latest preview; a busy thread cannot hide others.
+  const messages: import("@/integrations/supabase/types").Tables<"club_messages">[] = [];
+  for (let offset = 0; offset < ids.length; offset += 6) {
+    const latest = await Promise.all(ids.slice(offset, offset + 6).map(id =>
+      context.supabase.from("club_messages").select("*").eq("user_id", id)
+        .order("created_at", { ascending: false }).order("id", { ascending: false }).limit(1)));
+    for (const r of latest) {
+      if (r.error) throw new Error("Mesajlar yüklenemedi.");
+      messages.push(...(r.data ?? []));
+    }
+  }
+  return { allowed: true as const, profiles: p.data ?? [], memberships: m.data ?? [], messages };
 });
 export const decideVip = createServerFn({method:"POST"}).middleware([requireSupabaseAuth]).inputValidator((d) => z.object({ userId:z.string().uuid(), plan:z.union([planSchema,z.literal("gift"),z.literal("decline")]) }).parse(d)).handler(async ({data,context}) => {
   const r = data.plan === "decline" ? await context.supabase.rpc("decline_vip",{_user_id:data.userId}) : await context.supabase.rpc("approve_vip",{_user_id:data.userId,_plan:data.plan});
@@ -56,7 +65,25 @@ export const decideVip = createServerFn({method:"POST"}).middleware([requireSupa
 export const getClubThread = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).inputValidator(d=>z.object({userId:z.string().uuid()}).parse(d)).handler(async({data,context})=>{
  const {data:admin,error}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});
  if(error||!admin) throw new Error('Bu görüşmeye erişiminiz yok.');
- const [p,m]=await Promise.all([context.supabase.from('profiles').select('*').eq('id',data.userId).single(),context.supabase.from('club_messages').select('*').eq('user_id',data.userId).order('created_at',{ascending:false}).limit(100)]);
+ const [p,m]=await Promise.all([context.supabase.from('profiles').select('*').eq('id',data.userId).single(),context.supabase.from('club_messages').select('*').eq('user_id',data.userId).order('created_at',{ascending:false}).order('id',{ascending:false}).limit(MESSAGE_PAGE_SIZE)]);
  if(p.error||m.error) throw new Error('Görüşme yüklenemedi.');
  return {profile:p.data,messages:m.data.reverse()};
 });
+
+export const getOlderClubMessages = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(d => olderMessagesSchema.parse(d))
+  .handler(async ({ data, context }) => {
+    if (data.userId !== context.userId) {
+      const { data: admin, error } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+      if (error || !admin) throw new Error("Bu görüşmeye erişiminiz yok.");
+    }
+    const { createdAt, id } = data.before;
+    const { data: rows, error } = await context.supabase.from("club_messages").select("*")
+      .eq("user_id", data.userId)
+      .or(`created_at.lt.${createdAt},and(created_at.eq.${createdAt},id.lt.${id})`)
+      .order("created_at", { ascending: false }).order("id", { ascending: false })
+      .limit(MESSAGE_PAGE_SIZE + 1);
+    if (error) throw new Error("Eski mesajlar yüklenemedi.");
+    return { messages: (rows ?? []).slice(0, MESSAGE_PAGE_SIZE).reverse(), hasMore: (rows?.length ?? 0) > MESSAGE_PAGE_SIZE };
+  });

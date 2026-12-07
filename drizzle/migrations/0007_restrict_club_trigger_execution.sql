@@ -1,0 +1,2 @@
+REVOKE EXECUTE ON FUNCTION public.create_club_profile(), public.protect_profile(), public.validate_partner_birth() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.create_club_profile(), public.protect_profile(), public.validate_partner_birth() TO service_role;

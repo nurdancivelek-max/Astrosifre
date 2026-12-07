@@ -1,11 +1,15 @@
 import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { getHoraryReading } from "@/lib/club-reports.functions";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { PlaceSearch } from "@/components/PlaceSearch";
 import { ChartWheel } from "@/components/ChartWheel";
-import { computeChart, formatDeg, PLANETS, type Chart } from "@/lib/astro";
-import { judgeHorary, QUESTION_TYPES, type HoraryResult } from "@/lib/horary";
+import { formatDeg, PLANETS, type Chart } from "@/lib/astro";
+import { QUESTION_TYPES } from "@/lib/horary-options";
+import type { HoraryResult } from "@/lib/horary";
 import type { Place } from "@/lib/geo";
 
 const VERDICT = {
@@ -21,12 +25,14 @@ export function HoraryWorkspace() {
   const [res, setRes] = useState<{ chart: Chart; judge: HoraryResult; q: string } | null>(null);
   const [err, setErr] = useState("");
 
+  const call = useServerFn(getHoraryReading);
+  const mutation = useMutation({mutationFn:call,onSuccess:r=>setRes(r),onError:e=>setErr(e.message)});
   const ask = () => {
     if (!question.trim() || !place) return setErr("Sorunuzu yazın ve bulunduğunuz şehri seçin.");
     setErr("");
-    const chart = computeChart(new Date(), place.latitude, place.longitude);
+    setRes(null);
     const house = QUESTION_TYPES.find((t) => t.id === type)!.house;
-    setRes({ chart, judge: judgeHorary(chart, house), q: question });
+    mutation.mutate({data:{question,house,latitude:place.latitude,longitude:place.longitude}});
   };
   const pn = (k: string) => PLANETS.find((p) => p.key === k)!;
 
@@ -52,10 +58,10 @@ export function HoraryWorkspace() {
         </div>
         <div className="grid gap-1.5">
           <Label>Şu an bulunduğunuz şehir</Label>
-          <PlaceSearch value={place} onChange={setPlace} />
+          <PlaceSearch value={place} onChange={setPlace} onClear={() => { setPlace(null); setRes(null); }} />
         </div>
         {err && <p className="text-sm text-destructive">{err}</p>}
-        <Button onClick={ask} className="bg-gold text-primary-foreground shadow-glow">Soruyu şimdi sor</Button>
+        <Button disabled={mutation.isPending} onClick={ask} className="bg-gold text-primary-foreground shadow-glow">Soruyu şimdi sor</Button>
       </div>
 
       {res && (

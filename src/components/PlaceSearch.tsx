@@ -2,15 +2,16 @@ import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { searchPlaces, type Place } from "@/lib/geo";
 
-export function PlaceSearch({ value, onChange }: { value: Place | null; onChange: (p: Place) => void }) {
+export function PlaceSearch({ value, onChange, onClear }: { value: Place | null; onChange: (p: Place) => void; onClear?: () => void }) {
   const [q, setQ] = useState(value?.name ?? "");
   const [results, setResults] = useState<Place[]>([]);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     if (!open) return;
-    const t = setTimeout(() => searchPlaces(q).then(setResults).catch(() => setResults([])), 300);
-    return () => clearTimeout(t);
+    let active = true;
+    const t = setTimeout(() => searchPlaces(q).then(r => { if (active) setResults(r); }).catch(() => { if (active) setResults([]); }), 300);
+    return () => { active = false; clearTimeout(t); };
   }, [q, open]);
 
   return (
@@ -18,7 +19,7 @@ export function PlaceSearch({ value, onChange }: { value: Place | null; onChange
       <Input
         value={q}
         placeholder="Şehir yazın, örn. İzmir"
-        onChange={(e) => { setQ(e.target.value); setOpen(true); }}
+        onChange={(e) => { setQ(e.target.value); setResults([]); setOpen(true); onClear?.(); }}
         aria-label="Doğum yeri"
       />
       {open && results.length > 0 && (

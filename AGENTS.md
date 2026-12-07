@@ -15,3 +15,10 @@
 - Scope opening-page visual treatments under .homepage-light; keep tool-page tokens unchanged so homepage revisions do not restyle calculations.
 - Calculate Composite page results locally with the existing composite engine; show its uncertainty and alternatives without inventing houses, compatibility scores, or transits.
 - Composite 12-month transits: daily scan of Jupiter–Pluto against composite points (1.5° orb) in src/lib/composite-transits.ts; texts are deterministic templates, no AI.
+
+- End sessions through the shared account-session helper and clear account-bound query caches on identity changes; private state must never survive account switching.
+- Generate VIP daily/synastry reports and staff Horary in authenticated server functions with current entitlement checks; UI visibility is not authorization.
+- Keep partner and message reads gated by active VIP or admin in database policies; expired accounts retain rows but not access.
+- Load message history with a timestamp-plus-ID cursor and fetch each inbox preview independently in batches of at most six; busy conversations must not hide other clients.
+- Use unique IDs for every birth-form instance and invalidate selected place coordinates when its text changes; labels and calculations must target the same person/place.
+- Mark composite windows active beyond the selected date range; clipped dates must not appear to be the true beginning or ending.

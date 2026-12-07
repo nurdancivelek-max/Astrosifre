@@ -1,13 +1,19 @@
-# AstroŞifre — bütünleşik özel kulüp
-- [ ] Kamusal gökyüzü vitrini, VIP kapısı ve dört üyelik paketi
-- [ ] E-posta doğrulaması, sabit danışan profili, VIP başvurusu ve güvenli yönetici onayı
-- [ ] Danışan portalı: günlük natal + transit çift çember, ücretsiz kısa özet
-- [ ] Sinastri: kişinin kendi haritası ve iki sabit partner yuvası
-- [ ] AstroŞifre Danışma Hattı ve harita önizlemeli yönetici mesaj kutusu
-- [ ] Özel astrolog masası: Kompozit, seçilebilir transit tarihleri, 150° ve Horary
-- [ ] Telefon / bilgisayar, erişim güvenliği ve hesaplama testleri
-- [ ] Yönetici hesabını tanımlama — kullanıcının e-posta yanıtı bekleniyor
-- [ ] Gerçek ödeme alma — ödeme hizmeti ve hesap bağlantısı bekleniyor; ilk sürüm manuel ödeme teyidi
-- [ ] Rapor e-postası gönderimi — kullanıcının e-posta alan adı ve gönderim bağlantısı bekleniyor
-- [ ] Kullanıcının kendi yorum metinleri — metinler bekleniyor
-- [ ] Sesli / görsel rehber — sonraki aşama, bu çalışmanın dışında
+# AstroŞifre — yayın öncesi kontrol
+- [x] Giriş, çıkış ve hesaplar arası özel veri temizliği
+- [x] Ortak doğum formlarında seçilen şehir ve partner alanları
+- [x] Mesaj kutusunda her danışanın son mesajı ve eski görüşmeleri yükleme
+- [x] Günlük haritayı yenileme ve kompozit dönem sınırlarını doğru açıklama
+- [x] Gerçek test hesabıyla danışan / yönetici akışları, mobil / masaüstü kontrolleri ve testler
+- [x] Ayrıntılı güvenlik taraması — bulgular düzeltildi; erişim ve paket kontrolleri tekrar doğrulandı
+- [ ] Güncel sürümü yayınlama — kullanıcının açık onayı bekleniyor
+
+## Sonraki aşama (bu kontrolün dışında)
+- Kartlı ödeme — ilk sürüm dışarıdan ödeme teyidi ve yönetici onayı
+- Rapor e-postası gönderimi
+- Kullanıcının kendi yorum metinleri — metinler bekleniyor
+- Instagram yayın takvimi ve sesli / görsel rehber
+
+## Kontrol sınırları
+- Denemeler geçici danışan ve yönetici hesabıyla yapıldı; gerçek hesap verileri değiştirilmedi.
+- Google ile canlı giriş ve gerçek e-posta doğrulama teslimatı bu kontrolde denenmedi.
+- Kalan danışman kontrolleri bilerek yalnızca doğrulanmış hesaplardan çağrılabilir; referans/rapor tabloları hizmet hesabı dışında kilitli.
