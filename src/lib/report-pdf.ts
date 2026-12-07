@@ -39,26 +39,18 @@ export async function buildReportPdf(report:PdfReport, fontBytes?:Uint8Array):Pr
  const pages=doc.getPages();pages.forEach((p,i)=>p.drawText(`AstroŞifre · ${i+1} / ${pages.length}`,{x:margin,y:24,size:8,font,color:gold}));
  const bytes=await doc.save();return new Blob([new Uint8Array(bytes).buffer],{type:'application/pdf'});
 }
-export async function deliverReportPdf(blob:Blob){
- const filename='AstroSifre-rapor.pdf';const file=new File([blob],filename,{type:blob.type});
- if(matchMedia('(pointer: coarse)').matches&&navigator.share&&navigator.canShare?.({files:[file]})){
-  try{await navigator.share({files:[file],title:'AstroŞifre raporu'});return;}catch(e){if((e as DOMException).name==='AbortError')return;throw e;}
- }
- // No awaited fallback: Safari may lose user activation after a failed share.
- if(isAppleMobile()) { openReportPdf(blob); return; }
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
-}
-
+const FILENAME='AstroSifre-rapor.pdf';
 export function isAppleMobile() {
  return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
 }
-
-/** Invoke synchronously from a click, never after generation or a failed share. */
-export function openReportPdf(blob:Blob) {
- const url=URL.createObjectURL(blob);
- const tab=window.open(url,'_blank');
- if(tab) tab.opener=null;
- else window.location.assign(url);
- // A PDF reader can fetch pages after navigation; do not revoke immediately.
- setTimeout(()=>URL.revokeObjectURL(url),300000);
+/** True when the device can hand a PDF file to its own share sheet. */
+export function canSharePdfFile(blob?:Blob) {
+ try{return typeof navigator.share==='function'&&!!navigator.canShare?.({files:[new File([blob??''],FILENAME,{type:'application/pdf'})]});}catch{return false;}
+}
+/** Never opens a blob URL in a new tab: iOS Safari answers that with "WebKitBlobResource error 1". */
+export async function deliverReportPdf(blob:Blob){
+ if(matchMedia('(pointer: coarse)').matches&&canSharePdfFile(blob)){
+  try{await navigator.share({files:[new File([blob],FILENAME,{type:blob.type})],title:'AstroŞifre raporu'});return;}catch(e){if((e as DOMException).name==='AbortError')return;throw e;}
+ }
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=FILENAME;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }

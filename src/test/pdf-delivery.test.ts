@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { deliverReportPdf, openReportPdf } from '@/lib/report-pdf';
+import { deliverReportPdf } from '@/lib/report-pdf';
 
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers(); });
 function setup(apple = false) {
@@ -11,11 +11,12 @@ function setup(apple = false) {
   return { open, blob: new Blob(['%PDF-1.7'], { type: 'application/pdf' }) };
 }
 describe('PDF teslimi', () => {
-  it('iPhone paylaşım desteği yoksa yeni sekmeyi eşzamanlı açar', async () => {
+  it('iPhone paylaşım desteği yoksa yeni sekme açmaz', async () => {
     const { blob, open } = setup(true);
-    const pending = deliverReportPdf(blob);
-    expect(open).toHaveBeenCalledWith('blob:report', '_blank');
-    await pending;
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    await deliverReportPdf(blob);
+    expect(open).not.toHaveBeenCalled();
+    expect(click).toHaveBeenCalledOnce();
   });
   it('paylaşım mevcutsa dosyayı doğrudan paylaşır', async () => {
     const { blob, open } = setup(true);
@@ -38,15 +39,6 @@ describe('PDF teslimi', () => {
     vi.stubGlobal('navigator', { canShare: () => true, share: vi.fn().mockRejectedValue(new DOMException('Cancel', 'AbortError')) });
     await expect(deliverReportPdf(blob)).resolves.toBeUndefined();
     expect(open).not.toHaveBeenCalled();
-  });
-  it('PDF açarken okuyucunun bağlantısını hemen iptal etmez', () => {
-    const { blob, open } = setup();
-    openReportPdf(blob);
-    expect(open).toHaveBeenCalled();
-    vi.advanceTimersByTime(30000);
-    expect(URL.revokeObjectURL).not.toHaveBeenCalled();
-    vi.advanceTimersByTime(270000);
-    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:report');
   });
   it('masaüstünde dosya indirmeyi korur', async () => {
     const { blob, open } = setup();

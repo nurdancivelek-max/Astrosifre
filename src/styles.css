@@ -223,3 +223,14 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* Printing an open report: only the report, dark ink on white paper. */
+@media print {
+  html, body { background: #fff !important; overflow: visible !important; height: auto !important; }
+  body:has([data-print-report]) > *:not([data-print-report]) { display: none !important; }
+  [data-print-hide] { display: none !important; }
+  [data-print-report] { position: static !important; overflow: visible !important; padding: 0 !important; background: #fff !important; }
+  [data-print-report] * { color: #16203a !important; background: transparent !important; box-shadow: none !important; backdrop-filter: none !important; }
+  [data-print-report] h3, [data-print-report] article > p:first-child { color: #7a5c29 !important; }
+  [data-print-report] article { border: 0 !important; padding: 0 !important; }
+}

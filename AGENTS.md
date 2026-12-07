@@ -44,4 +44,5 @@
 - Derive synastry conclusions from the existing weighted aspect model; label scores as symbolic balance, never success probability, and omit scores without aspects.
 - Build PDF reports from plain data in browser event handlers with embedded Unicode fonts; prepare before download/share, preserve uncertainty, and never persist or auto-send drafts.
 - Compose composite summaries locally from unambiguous calculated aspects; share one text between screen and PDF to avoid invented narrative.
-- Open prepared PDFs synchronously from a separate click; failed native sharing must offer an explicit open action rather than lose Safari user activation.
+- Show reports in the in-page viewer (copy, share, print); never open a blob URL in a new tab, because iOS Safari fails with WebKitBlobResource.
+- Build client-facing report text in src/lib/client-report.ts: aspect names stay, calculation jargon and position tables stay on the desk screen only.

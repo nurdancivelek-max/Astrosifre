@@ -12,6 +12,7 @@ import { QUESTION_TYPES } from "@/lib/horary-options";
 import type { HoraryResult } from "@/lib/horary";
 import type { Place } from "@/lib/geo";
 import { PdfReportButton } from './PdfReportButton';
+import { horaryClientReport } from '@/lib/client-report';
 
 const VERDICT = {
   olumlu: { title: "Evet'e yakın", cls: "text-chart-4" },
@@ -25,12 +26,7 @@ export function HoraryWorkspace() {
   const [place, setPlace] = useState<Place | null>(null);
   const [res, setRes] = useState<{ chart: Chart; judge: HoraryResult; q: string } | null>(null);
   const [err, setErr] = useState("");
-  const pdfReport=useMemo(()=>res?({title:'Horary · Soru astrolojisi',subtitle:res.q,sections:[
-    {title:'Değerlendirme',text:`${VERDICT[res.judge.verdict].title}\nYükselen ${formatDeg(res.chart.angles.asc)} · ${res.chart.date.toLocaleString('tr-TR')}\nSiz: ${PLANETS.find(p=>p.key===res.judge.querent)?.name} · Sorulan (${res.judge.quesitedHouse}. ev): ${PLANETS.find(p=>p.key===res.judge.quesited)?.name}`},
-    {title:'Gerekçeler',text:res.judge.reasons.join('\n\n')},
-    {title:'Uyarılar',text:res.judge.cautions.join('\n\n')||'Ek uyarı yok.'},
-    {title:'Gezegen konumları',text:res.chart.planets.map(p=>`${p.name} · ${formatDeg(p.lon)}`).join('\n')},
-  ]}):null,[res]);
+  const pdfReport=useMemo(()=>res?horaryClientReport(res.q,res.judge,res.chart.date):null,[res]);
 
   const call = useServerFn(getHoraryReading);
   const mutation = useMutation({mutationFn:call,onSuccess:r=>setRes(r),onError:e=>setErr(e.message)});
