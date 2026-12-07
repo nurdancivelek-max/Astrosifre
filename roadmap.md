@@ -11,6 +11,11 @@
 - [ ] Üyelik ekranları ve ücretli etkinleştirme engeli
 - [ ] Ön kayıt, danışan hediyesi ve mobil / masaüstü kontrolleri
 
+## Yasal bilgilendirme
+- [x] KVKK, gizlilik ve kullanım koşulları taslakları; ortak alt bağlantılar; 1280px / 390px ekran kontrolleri ve 64 test
+- [x] Yasal sayfalarda yalnızca AstroŞifre marka adını kullanma; resmi kimlik yerine marka unvanını doğrulanmış gibi sunmama
+- [ ] Yasal metinlerin yayın onayı — resmi veri sorumlusu kimliği/adresi, saklama süreleri, hukuki işleme ve aktarım şartları ile hukuk uzmanı değerlendirmesi bekleniyor
+
 ## Sonraki aşama (bu kontrolün dışında)
 - Ücretli satış / ödeme — kullanıcının satışları yeniden açma kararı bekleniyor
 - Rapor e-postası gönderimi

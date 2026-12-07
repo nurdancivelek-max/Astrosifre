@@ -14,7 +14,10 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BizdenNeOlurRouteImport } from './routes/bizden-ne-olur'
 import { Route as DogumHaritasiRouteImport } from './routes/dogum-haritasi'
+import { Route as GizlilikRouteImport } from './routes/gizlilik'
 import { Route as HoraryRouteImport } from './routes/horary'
+import { Route as KullanimKosullariRouteImport } from './routes/kullanim-kosullari'
+import { Route as KvkkRouteImport } from './routes/kvkk'
 import { Route as RaporlarRouteImport } from './routes/raporlar'
 import { Route as RuhEsimRouteImport } from './routes/ruh-esim'
 import { Route as YukselenRouteImport } from './routes/yukselen'
@@ -55,9 +58,24 @@ const DogumHaritasiRoute = DogumHaritasiRouteImport.update({
   path: '/dogum-haritasi',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GizlilikRoute = GizlilikRouteImport.update({
+  id: '/gizlilik',
+  path: '/gizlilik',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HoraryRoute = HoraryRouteImport.update({
   id: '/horary',
   path: '/horary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KullanimKosullariRoute = KullanimKosullariRouteImport.update({
+  id: '/kullanim-kosullari',
+  path: '/kullanim-kosullari',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KvkkRoute = KvkkRouteImport.update({
+  id: '/kvkk',
+  path: '/kvkk',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RaporlarRoute = RaporlarRouteImport.update({
@@ -151,7 +169,10 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/bizden-ne-olur': typeof BizdenNeOlurRoute
   '/dogum-haritasi': typeof DogumHaritasiRoute
+  '/gizlilik': typeof GizlilikRoute
   '/horary': typeof HoraryRoute
+  '/kullanim-kosullari': typeof KullanimKosullariRoute
+  '/kvkk': typeof KvkkRoute
   '/raporlar': typeof RaporlarRoute
   '/ruh-esim': typeof RuhEsimRoute
   '/yukselen': typeof YukselenRoute
@@ -173,7 +194,10 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/bizden-ne-olur': typeof BizdenNeOlurRoute
   '/dogum-haritasi': typeof DogumHaritasiRoute
+  '/gizlilik': typeof GizlilikRoute
   '/horary': typeof HoraryRoute
+  '/kullanim-kosullari': typeof KullanimKosullariRoute
+  '/kvkk': typeof KvkkRoute
   '/raporlar': typeof RaporlarRoute
   '/ruh-esim': typeof RuhEsimRoute
   '/yukselen': typeof YukselenRoute
@@ -194,7 +218,10 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/bizden-ne-olur': typeof BizdenNeOlurRoute
   '/dogum-haritasi': typeof DogumHaritasiRoute
+  '/gizlilik': typeof GizlilikRoute
   '/horary': typeof HoraryRoute
+  '/kullanim-kosullari': typeof KullanimKosullariRoute
+  '/kvkk': typeof KvkkRoute
   '/raporlar': typeof RaporlarRoute
   '/ruh-esim': typeof RuhEsimRoute
   '/yukselen': typeof YukselenRoute
@@ -218,7 +245,10 @@ export interface FileRouteTypes {
     | '/auth'
     | '/bizden-ne-olur'
     | '/dogum-haritasi'
+    | '/gizlilik'
     | '/horary'
+    | '/kullanim-kosullari'
+    | '/kvkk'
     | '/raporlar'
     | '/ruh-esim'
     | '/yukselen'
@@ -240,7 +270,10 @@ export interface FileRouteTypes {
     | '/auth'
     | '/bizden-ne-olur'
     | '/dogum-haritasi'
+    | '/gizlilik'
     | '/horary'
+    | '/kullanim-kosullari'
+    | '/kvkk'
     | '/raporlar'
     | '/ruh-esim'
     | '/yukselen'
@@ -260,7 +293,10 @@ export interface FileRouteTypes {
     | '/auth'
     | '/bizden-ne-olur'
     | '/dogum-haritasi'
+    | '/gizlilik'
     | '/horary'
+    | '/kullanim-kosullari'
+    | '/kvkk'
     | '/raporlar'
     | '/ruh-esim'
     | '/yukselen'
@@ -284,7 +320,10 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   BizdenNeOlurRoute: typeof BizdenNeOlurRoute
   DogumHaritasiRoute: typeof DogumHaritasiRoute
+  GizlilikRoute: typeof GizlilikRoute
   HoraryRoute: typeof HoraryRoute
+  KullanimKosullariRoute: typeof KullanimKosullariRoute
+  KvkkRoute: typeof KvkkRoute
   RaporlarRoute: typeof RaporlarRoute
   RuhEsimRoute: typeof RuhEsimRoute
   YukselenRoute: typeof YukselenRoute
@@ -327,11 +366,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DogumHaritasiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gizlilik': {
+      id: '/gizlilik'
+      path: '/gizlilik'
+      fullPath: '/gizlilik'
+      preLoaderRoute: typeof GizlilikRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/horary': {
       id: '/horary'
       path: '/horary'
       fullPath: '/horary'
       preLoaderRoute: typeof HoraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kullanim-kosullari': {
+      id: '/kullanim-kosullari'
+      path: '/kullanim-kosullari'
+      fullPath: '/kullanim-kosullari'
+      preLoaderRoute: typeof KullanimKosullariRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kvkk': {
+      id: '/kvkk'
+      path: '/kvkk'
+      fullPath: '/kvkk'
+      preLoaderRoute: typeof KvkkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/raporlar': {
@@ -516,7 +576,10 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   BizdenNeOlurRoute: BizdenNeOlurRoute,
   DogumHaritasiRoute: DogumHaritasiRoute,
+  GizlilikRoute: GizlilikRoute,
   HoraryRoute: HoraryRoute,
+  KullanimKosullariRoute: KullanimKosullariRoute,
+  KvkkRoute: KvkkRoute,
   RaporlarRoute: RaporlarRoute,
   RuhEsimRoute: RuhEsimRoute,
   YukselenRoute: YukselenRoute,

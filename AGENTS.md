@@ -24,3 +24,4 @@
 - Mark composite windows active beyond the selected date range; clipped dates must not appear to be the true beginning or ending.
 
 - Keep preregistration separate from VIP activation: enforce paused paid sales in both decision validation and approve_vip; consulting gifts remain admin-only so direct calls cannot bypass the launch restriction.
+- Keep legal pages in public routes with a shared LegalPage layout; retain draft notices until controller identity, retention and transfer terms are verified. Describe actual providers and analytics settings rather than promising no third-party sharing.

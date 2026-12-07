@@ -230,8 +230,18 @@ function RootComponent() {
         <main>
           <Outlet />
         </main>
-        <footer className="mt-24 border-t border-border py-8 text-center text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Astrosifre · Hesaplamalar eğlence ve kişisel keşif amaçlıdır.
+        <footer className="mt-24 border-t border-border px-4 py-8 text-center text-xs text-muted-foreground">
+          <div className="mx-auto max-w-3xl">
+            <p className="font-display text-base font-semibold text-foreground">AstroŞifre</p>
+            <p className="mt-3 leading-6">Astrolojik yorumlar eğlence ve kişisel keşif amaçlıdır; tıbbi, hukuki veya finansal tavsiye değildir.</p>
+            <nav aria-label="Yasal bilgiler" className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2">
+              <Link to="/kvkk" className="py-2 underline underline-offset-4 hover:text-foreground">KVKK Aydınlatma Metni</Link>
+              <Link to="/gizlilik" className="py-2 underline underline-offset-4 hover:text-foreground">Gizlilik Politikası</Link>
+              <Link to="/kullanim-kosullari" className="py-2 underline underline-offset-4 hover:text-foreground">Kullanım Koşulları</Link>
+            </nav>
+            <a href="mailto:astrosifre@gmail.com" className="mt-4 inline-block break-all py-2 text-primary underline underline-offset-4">astrosifre@gmail.com</a>
+            <p className="mt-4">© {new Date().getFullYear()} AstroŞifre</p>
+          </div>
         </footer>
         <MobileNavigation />
       </div>
