@@ -1,0 +1,12 @@
+REVOKE ALL ON TABLE public.profiles, public.club_memberships, public.club_messages, public.partner_charts, public.saved_charts, public.report_requests, public.soulmate_profiles, public.referral_codes, public.referrals, public.user_roles FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.approve_vip(uuid,text), public.decline_vip(uuid), public.request_vip(text), public.validate_club_birth(jsonb) FROM PUBLIC, anon, authenticated;
+COMMENT ON TABLE public.profiles IS 'DEPRECATED in simplified launch: preserved legacy accounts; visitor table access suspended.';
+COMMENT ON TABLE public.club_memberships IS 'DEPRECATED in simplified launch: preserved legacy memberships; visitor table access suspended.';
+COMMENT ON TABLE public.club_messages IS 'DEPRECATED in simplified launch: preserved legacy private messages; visitor table access suspended.';
+COMMENT ON TABLE public.partner_charts IS 'DEPRECATED in simplified launch: preserved legacy partners; visitor table access suspended.';
+COMMENT ON TABLE public.saved_charts IS 'DEPRECATED in simplified launch: preserved legacy charts; visitor table access suspended.';
+COMMENT ON TABLE public.report_requests IS 'DEPRECATED in simplified launch: preserved legacy report requests; visitor table access suspended.';
+COMMENT ON TABLE public.soulmate_profiles IS 'DEPRECATED in simplified launch: preserved legacy match profiles; visitor table access suspended.';
+COMMENT ON TABLE public.referral_codes IS 'DEPRECATED in simplified launch: preserved legacy referrals; visitor table access suspended.';
+COMMENT ON TABLE public.referrals IS 'DEPRECATED in simplified launch: preserved legacy referrals; visitor table access suspended.';
+COMMENT ON TABLE public.user_roles IS 'DEPRECATED in simplified launch: preserved legacy roles; visitor table access suspended.';

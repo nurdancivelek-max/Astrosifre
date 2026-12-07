@@ -1,0 +1,15 @@
+GRANT SELECT, UPDATE ON TABLE public.profiles TO authenticated;
+GRANT SELECT ON TABLE public.club_memberships, public.user_roles TO authenticated;
+GRANT SELECT, INSERT ON TABLE public.club_messages, public.partner_charts TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.saved_charts, public.soulmate_profiles TO authenticated;
+GRANT EXECUTE ON FUNCTION public.request_vip(text), public.approve_vip(uuid,text), public.decline_vip(uuid) TO authenticated;
+COMMENT ON TABLE public.profiles IS 'Client platform accounts; row-level owner/admin access restored after owner confirmation.';
+COMMENT ON TABLE public.club_memberships IS 'Client platform membership and free preregistration; paid activation remains paused.';
+COMMENT ON TABLE public.club_messages IS 'Private client-team messages; row-level entitlement rules remain enforced.';
+COMMENT ON TABLE public.partner_charts IS 'Client partner charts; active entitlement and two-slot rules remain enforced.';
+COMMENT ON TABLE public.saved_charts IS 'Personal saved charts; existing owner/admin policies remain enforced.';
+COMMENT ON TABLE public.soulmate_profiles IS 'Legacy match profiles; existing owner/admin policies remain enforced.';
+COMMENT ON TABLE public.report_requests IS 'Legacy report queue; service-role-only access remains enforced.';
+COMMENT ON TABLE public.referral_codes IS 'Client referral codes; service-role-only access remains enforced.';
+COMMENT ON TABLE public.referrals IS 'Client referral credit records; service-role-only access remains enforced.';
+COMMENT ON TABLE public.user_roles IS 'Protected client platform roles; owner read access restored.';

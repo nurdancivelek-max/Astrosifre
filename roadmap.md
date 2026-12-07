@@ -31,4 +31,14 @@
 - [x] Üç kapıyı gör, AstroŞifre Danışan Alanı adı ve onaylanan açıklamalar
 - [x] Yerel mini analiz, isteğe bağlı saat ve Ay belirsizliği
 - [x] Mini analiz veri akışı, 375px / 1280px ekran kontrolleri, gerçek Ay burcu geçişi ve 70 test; doğum tarihi/saatinin ağ isteklerine veya tarayıcı depolamasına yazılmadığı doğrulandı (şehir sonuçları denemede sabitlendi).
-- [ ] Yeni kayıtları geçici durdurma — kullanıcı kararı bekleniyor
+- [x] Kısa süreli kayıt durdurması kaldırıldı; danışan platformu korunuyor
+
+## Danışan platformunu koruma (güncel kapsam)
+- [x] Kullanıcı danışan platformunu korumayı seçti; üyeliksiz günlük sürüm ve tek yasal metin önerisi iptal
+- [x] Geçici hesap/tablo erişim kısıtları 0010 migration ile önceki güvenli izinlere döndü
+- [x] Yeni kayıtlar yeniden açıldı; anonim hesap ve ücretli satış kapalı
+- [x] Geçici test hesabıyla giriş, ücretsiz ön kayıt, onaysız mesaj engeli, özel masa ve hediye onayı; 375px / 1280px özel mesaj gönderme/okuma; 70 test başarılı. Gerçek kullanıcı hesabı ve canlı e-posta teslimi denenmedi.
+- [x] Eski kayıt envanteri: 2 hesap/profil, 2 üyelik, 1 mesaj, 2 rapor talebi, 1 referans kodu, 1 yetki kaydı; doğum profili, partner, kaydedilmiş harita, eşleşme ve referans eşleştirmesi yok. Hiçbir kayıt silinmedi.
+- Ziyaret ölçümünü kapatma izni reddedildi; mevcut ayar değişmedi.
+- Yasal resmi kimlik/adres, saklama ve aktarım şartları kullanıcı bilgisi/uzman değerlendirmesi bekliyor. Taslaklar korunur.
+- Yeni yayın yapılmaz; kullanıcıya hedef ve mevcut durum açıklanır.

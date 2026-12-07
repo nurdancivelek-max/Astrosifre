@@ -27,3 +27,5 @@
 - Keep legal pages in public routes with a shared LegalPage layout; retain draft notices until controller identity, retention and transfer terms are verified. Describe actual providers and analytics settings rather than promising no third-party sharing.
 
 - Keep the public mini analysis pure and browser-local with transient React state only; show no ascendant without time and check the full local calendar day for lunar sign uncertainty. Geocoding may send only the city query, never birth data.
+
+- Preserve the client platform with its original table grants and row-level access; reverse temporary access suspensions through forward migrations, never by deleting legacy client rows.

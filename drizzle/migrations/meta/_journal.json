@@ -64,6 +64,20 @@
       "when": 1796651511607,
       "tag": "0008_vip_preregistration_only",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796654228955,
+      "tag": "0009_suspend_legacy_accounts_for_simple_site",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796654337719,
+      "tag": "0010_restore_client_platform_access",
+      "breakpoints": true
     }
   ]
 }
