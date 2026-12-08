@@ -109,7 +109,6 @@ const NAV = [
   { to: "/", label: "AstroŞifre" },
   { to: "/portal", label: "AstroŞifre Kulübü" },
   { to: "/portal/sinastri", label: "Bizden Ne Olur?" },
-  { to: "/portal/mesajlar", label: "Danışma Hattı" },
 ] as const;
 
 function Header() {
@@ -235,6 +234,7 @@ function RootComponent() {
             <Link to="/gizlilik" className="py-2 hover:text-foreground">Gizlilik</Link>
             <Link to="/kullanim-kosullari" className="py-2 hover:text-foreground">Kullanım Koşulları</Link>
             <Link to="/kvkk" className="py-2 hover:text-foreground">KVKK</Link>
+            <Link to="/astrolog" className="py-2 hover:text-foreground">Yönetici Masası</Link>
             <a href="mailto:astrosifre@gmail.com" className="py-2 hover:text-foreground">İletişim</a>
           </nav>
           <p className="mt-2 opacity-70">Yorumlar kişisel keşif amaçlıdır; profesyonel tavsiye değildir.</p>

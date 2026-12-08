@@ -50,3 +50,5 @@
 - Keep homepage traffic reports admin-authorized server-side; label captured reports with their period and never imply live counts, unique people, or unsupported city data.
 
 - Keep the homepage a compact tool directory with the shared daily-sky summary; full sky details belong at /gokyuzu. Public tools use browser-local calculations, and only the administrator workspace retains its route gate.
+
+- Keep administrator tools out of the public homepage directory and messaging links only in the entitled member portal navigation; visibility must not replace server authorization.

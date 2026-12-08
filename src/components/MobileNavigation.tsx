@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Compass, Heart, Home, ScrollText, UserRound } from "lucide-react";
+import { Heart, Home, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -8,7 +8,6 @@ export function MobileNavigation() {
   const items = [
     { to: "/", label: "AstroŞifre", icon: Home },
     { to: "/portal/sinastri", label: "Bizden Ne Olur?", icon: Heart },
-    { to: "/portal/mesajlar", label: "Danışma Hattı", icon: ScrollText },
     { to: user ? "/portal" : "/auth", label: user ? "AstroŞifre Kulübü" : "Giriş", icon: UserRound },
   ] as const;
   return (

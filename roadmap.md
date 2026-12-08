@@ -25,3 +25,5 @@
 
 - [x] Compact homepage directory and separate daily-sky detail page; keep engines unchanged and visitor tools public
 - [x] Desktop/mobile navigation and calculation display checks for the new homepage
+
+- [x] Özel masa araçları vitrinden kaldırıldı; Danışma Hattı yalnız onaylı danışanın kendi menüsünde; 375px/1280px ziyaretçi gezinmesi ve hata kontrolü geçti.
