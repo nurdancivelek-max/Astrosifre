@@ -14,4 +14,17 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it.each(["/portal", "/portal/sinastri", "/portal/mesajlar", "/portal/hesap"])("keeps %s outside the authenticated layout", (path) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes(path);
+    expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+    expect(matches.some(match => match.routeId === "/_authenticated")).toBe(false);
+  });
+
+  it("keeps the administrator workspace inside the authenticated layout", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes("/astrolog");
+    expect(matches.some(match => match.routeId === "/_authenticated")).toBe(true);
+  });
 });

@@ -1,8 +1,12 @@
 # AstroŞifre — güncel işler
+- [x] Şifre alanlarını kaldır; e-posta bağlantısıyla giriş/başvuru ve bekleyen üyelik
+- [x] Yönetici masası dışındaki sayfaları aç; kişisel kayıtları ve mesajları gizli tut
+- [x] Ziyaretçi doğum haritası ve sinastrisini tarayıcıda, kaydetmeden hesapla
+- [x] Herkese açık akışları, üye korumasını ve telefon görünümünü doğrula; yayınlama
 - [x] Gerçek kompozit göstergelerine dayalı tek metin özet ve AstroŞifre imzası; ekran ve PDF
 - [x] Rapor sayfa içinde açılır (kopyala, yazdır/PDF kaydet); danışan diliyle kompozit, Horary ve serbest rapor; 121 test ve telefon görünümü kontrolü
 - [ ] Gerçek iPhone’da “Yazdır / PDF kaydet” denemesi — kullanıcı kontrolünü bekliyor
-- [x] Davet kodlarını ekranlardan kaldır; e-posta/şifre ile başvuruyu aç
+- [x] Davet kodlarını ve şifre alanlarını ekranlardan kaldır; e-posta bağlantısıyla başvuruyu aç
 - [x] Yeni hesapları beklemede tut; yalnız yönetici onayıyla 1 yıllık erişim ver
 - [x] Masada tek Onayla / Reddet; mevcut veriler ve hesaplamalar korunur
 - [x] 101 test; gerçek başvuru, tek onay, ret ve izinsiz veri erişimi kontrolleri; 375px / 1280px ekranlar; geçici hesaplar temizlendi
@@ -19,5 +23,5 @@
 - [x] Masa ana sayfa tarihli trafik özeti: yönetici erişimi, ülke dağılımı ve güncel analiz bağlantısı; 124 test, masaüstü/375px kontrolü
 - [ ] Şehir ve otomatik masa güncellemesi — mevcut Lovable ölçümü şehir alanı ve uygulama içi sorgulama bağlantısı sağlamıyor
 
-- [x] Compact homepage directory and separate daily-sky detail page; keep engines and private access unchanged
+- [x] Compact homepage directory and separate daily-sky detail page; keep engines unchanged and visitor tools public
 - [x] Desktop/mobile navigation and calculation display checks for the new homepage

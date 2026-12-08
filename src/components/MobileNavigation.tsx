@@ -17,7 +17,7 @@ export function MobileNavigation() {
       className="mobile-navigation fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/85 backdrop-blur-md lg:hidden"
     >
       <div className="mx-auto flex max-w-lg justify-around gap-1 px-2 pt-2">
-        {items.filter(item => user || item.to === "/" || item.to === "/auth").map(({ to, label, icon: Icon }) => (
+        {items.map(({ to, label, icon: Icon }) => (
           <Button
             key={to}
             asChild

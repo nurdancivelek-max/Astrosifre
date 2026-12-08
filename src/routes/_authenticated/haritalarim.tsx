@@ -1,2 +1,0 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
-export const Route = createFileRoute("/_authenticated/haritalarim")({ beforeLoad: () => { throw redirect({ to: "/portal", replace: true }); } });

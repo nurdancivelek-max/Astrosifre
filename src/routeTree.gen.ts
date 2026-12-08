@@ -16,25 +16,25 @@ import { Route as BizdenNeOlurRouteImport } from './routes/bizden-ne-olur'
 import { Route as DogumHaritasiRouteImport } from './routes/dogum-haritasi'
 import { Route as GizlilikRouteImport } from './routes/gizlilik'
 import { Route as GokyuzuRouteImport } from './routes/gokyuzu'
+import { Route as HaritalarimRouteImport } from './routes/haritalarim'
 import { Route as HoraryRouteImport } from './routes/horary'
 import { Route as KullanimKosullariRouteImport } from './routes/kullanim-kosullari'
 import { Route as KvkkRouteImport } from './routes/kvkk'
 import { Route as PartnerBilgilendirmeRouteImport } from './routes/partner-bilgilendirme'
+import { Route as PortalRouteImport } from './routes/portal'
 import { Route as RaporlarRouteImport } from './routes/raporlar'
 import { Route as RuhEsimRouteImport } from './routes/ruh-esim'
 import { Route as YukselenRouteImport } from './routes/yukselen'
 import { Route as AuthenticatedAstrologRouteImport } from './routes/_authenticated/astrolog'
-import { Route as AuthenticatedHaritalarimRouteImport } from './routes/_authenticated/haritalarim'
-import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated/portal'
+import { Route as PortalIndexRouteImport } from './routes/portal.index'
+import { Route as PortalHesapRouteImport } from './routes/portal.hesap'
+import { Route as PortalMesajlarRouteImport } from './routes/portal.mesajlar'
+import { Route as PortalSinastriRouteImport } from './routes/portal.sinastri'
 import { Route as AuthenticatedAstrologIndexRouteImport } from './routes/_authenticated/astrolog.index'
 import { Route as AuthenticatedAstrologHoraryRouteImport } from './routes/_authenticated/astrolog.horary'
 import { Route as AuthenticatedAstrologKompozitRouteImport } from './routes/_authenticated/astrolog.kompozit'
 import { Route as AuthenticatedAstrologMesajlarRouteImport } from './routes/_authenticated/astrolog.mesajlar'
 import { Route as AuthenticatedAstrologPdfRouteImport } from './routes/_authenticated/astrolog.pdf'
-import { Route as AuthenticatedPortalIndexRouteImport } from './routes/_authenticated/portal.index'
-import { Route as AuthenticatedPortalHesapRouteImport } from './routes/_authenticated/portal.hesap'
-import { Route as AuthenticatedPortalMesajlarRouteImport } from './routes/_authenticated/portal.mesajlar'
-import { Route as AuthenticatedPortalSinastriRouteImport } from './routes/_authenticated/portal.sinastri'
 import { Route as AuthenticatedAstrologMesajlarIndexRouteImport } from './routes/_authenticated/astrolog.mesajlar.index'
 import { Route as AuthenticatedAstrologMesajlarUserIdRouteImport } from './routes/_authenticated/astrolog.mesajlar.$userId'
 
@@ -72,6 +72,11 @@ const GokyuzuRoute = GokyuzuRouteImport.update({
   path: '/gokyuzu',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HaritalarimRoute = HaritalarimRouteImport.update({
+  id: '/haritalarim',
+  path: '/haritalarim',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HoraryRoute = HoraryRouteImport.update({
   id: '/horary',
   path: '/horary',
@@ -90,6 +95,11 @@ const KvkkRoute = KvkkRouteImport.update({
 const PartnerBilgilendirmeRoute = PartnerBilgilendirmeRouteImport.update({
   id: '/partner-bilgilendirme',
   path: '/partner-bilgilendirme',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortalRoute = PortalRouteImport.update({
+  id: '/portal',
+  path: '/portal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RaporlarRoute = RaporlarRouteImport.update({
@@ -112,16 +122,25 @@ const AuthenticatedAstrologRoute = AuthenticatedAstrologRouteImport.update({
   path: '/astrolog',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedHaritalarimRoute =
-  AuthenticatedHaritalarimRouteImport.update({
-    id: '/haritalarim',
-    path: '/haritalarim',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedPortalRoute = AuthenticatedPortalRouteImport.update({
-  id: '/portal',
-  path: '/portal',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const PortalIndexRoute = PortalIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalHesapRoute = PortalHesapRouteImport.update({
+  id: '/hesap',
+  path: '/hesap',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalMesajlarRoute = PortalMesajlarRouteImport.update({
+  id: '/mesajlar',
+  path: '/mesajlar',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalSinastriRoute = PortalSinastriRouteImport.update({
+  id: '/sinastri',
+  path: '/sinastri',
+  getParentRoute: () => PortalRoute,
 } as any)
 const AuthenticatedAstrologIndexRoute =
   AuthenticatedAstrologIndexRouteImport.update({
@@ -153,30 +172,6 @@ const AuthenticatedAstrologPdfRoute =
     path: '/pdf',
     getParentRoute: () => AuthenticatedAstrologRoute,
   } as any)
-const AuthenticatedPortalIndexRoute =
-  AuthenticatedPortalIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
-const AuthenticatedPortalHesapRoute =
-  AuthenticatedPortalHesapRouteImport.update({
-    id: '/hesap',
-    path: '/hesap',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
-const AuthenticatedPortalMesajlarRoute =
-  AuthenticatedPortalMesajlarRouteImport.update({
-    id: '/mesajlar',
-    path: '/mesajlar',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
-const AuthenticatedPortalSinastriRoute =
-  AuthenticatedPortalSinastriRouteImport.update({
-    id: '/sinastri',
-    path: '/sinastri',
-    getParentRoute: () => AuthenticatedPortalRoute,
-  } as any)
 const AuthenticatedAstrologMesajlarIndexRoute =
   AuthenticatedAstrologMesajlarIndexRouteImport.update({
     id: '/',
@@ -197,25 +192,25 @@ export interface FileRoutesByFullPath {
   '/dogum-haritasi': typeof DogumHaritasiRoute
   '/gizlilik': typeof GizlilikRoute
   '/gokyuzu': typeof GokyuzuRoute
+  '/haritalarim': typeof HaritalarimRoute
   '/horary': typeof HoraryRoute
   '/kullanim-kosullari': typeof KullanimKosullariRoute
   '/kvkk': typeof KvkkRoute
   '/partner-bilgilendirme': typeof PartnerBilgilendirmeRoute
+  '/portal': typeof PortalRouteWithChildren
   '/raporlar': typeof RaporlarRoute
   '/ruh-esim': typeof RuhEsimRoute
   '/yukselen': typeof YukselenRoute
   '/astrolog': typeof AuthenticatedAstrologRouteWithChildren
-  '/haritalarim': typeof AuthenticatedHaritalarimRoute
-  '/portal': typeof AuthenticatedPortalRouteWithChildren
+  '/portal/hesap': typeof PortalHesapRoute
+  '/portal/mesajlar': typeof PortalMesajlarRoute
+  '/portal/sinastri': typeof PortalSinastriRoute
+  '/portal/': typeof PortalIndexRoute
   '/astrolog/horary': typeof AuthenticatedAstrologHoraryRoute
   '/astrolog/kompozit': typeof AuthenticatedAstrologKompozitRoute
   '/astrolog/mesajlar': typeof AuthenticatedAstrologMesajlarRouteWithChildren
   '/astrolog/pdf': typeof AuthenticatedAstrologPdfRoute
-  '/portal/hesap': typeof AuthenticatedPortalHesapRoute
-  '/portal/mesajlar': typeof AuthenticatedPortalMesajlarRoute
-  '/portal/sinastri': typeof AuthenticatedPortalSinastriRoute
   '/astrolog/': typeof AuthenticatedAstrologIndexRoute
-  '/portal/': typeof AuthenticatedPortalIndexRoute
   '/astrolog/mesajlar/$userId': typeof AuthenticatedAstrologMesajlarUserIdRoute
   '/astrolog/mesajlar/': typeof AuthenticatedAstrologMesajlarIndexRoute
 }
@@ -226,6 +221,7 @@ export interface FileRoutesByTo {
   '/dogum-haritasi': typeof DogumHaritasiRoute
   '/gizlilik': typeof GizlilikRoute
   '/gokyuzu': typeof GokyuzuRoute
+  '/haritalarim': typeof HaritalarimRoute
   '/horary': typeof HoraryRoute
   '/kullanim-kosullari': typeof KullanimKosullariRoute
   '/kvkk': typeof KvkkRoute
@@ -233,15 +229,14 @@ export interface FileRoutesByTo {
   '/raporlar': typeof RaporlarRoute
   '/ruh-esim': typeof RuhEsimRoute
   '/yukselen': typeof YukselenRoute
-  '/haritalarim': typeof AuthenticatedHaritalarimRoute
+  '/portal/hesap': typeof PortalHesapRoute
+  '/portal/mesajlar': typeof PortalMesajlarRoute
+  '/portal/sinastri': typeof PortalSinastriRoute
+  '/portal': typeof PortalIndexRoute
   '/astrolog/horary': typeof AuthenticatedAstrologHoraryRoute
   '/astrolog/kompozit': typeof AuthenticatedAstrologKompozitRoute
   '/astrolog/pdf': typeof AuthenticatedAstrologPdfRoute
-  '/portal/hesap': typeof AuthenticatedPortalHesapRoute
-  '/portal/mesajlar': typeof AuthenticatedPortalMesajlarRoute
-  '/portal/sinastri': typeof AuthenticatedPortalSinastriRoute
   '/astrolog': typeof AuthenticatedAstrologIndexRoute
-  '/portal': typeof AuthenticatedPortalIndexRoute
   '/astrolog/mesajlar/$userId': typeof AuthenticatedAstrologMesajlarUserIdRoute
   '/astrolog/mesajlar': typeof AuthenticatedAstrologMesajlarIndexRoute
 }
@@ -254,25 +249,25 @@ export interface FileRoutesById {
   '/dogum-haritasi': typeof DogumHaritasiRoute
   '/gizlilik': typeof GizlilikRoute
   '/gokyuzu': typeof GokyuzuRoute
+  '/haritalarim': typeof HaritalarimRoute
   '/horary': typeof HoraryRoute
   '/kullanim-kosullari': typeof KullanimKosullariRoute
   '/kvkk': typeof KvkkRoute
   '/partner-bilgilendirme': typeof PartnerBilgilendirmeRoute
+  '/portal': typeof PortalRouteWithChildren
   '/raporlar': typeof RaporlarRoute
   '/ruh-esim': typeof RuhEsimRoute
   '/yukselen': typeof YukselenRoute
   '/_authenticated/astrolog': typeof AuthenticatedAstrologRouteWithChildren
-  '/_authenticated/haritalarim': typeof AuthenticatedHaritalarimRoute
-  '/_authenticated/portal': typeof AuthenticatedPortalRouteWithChildren
+  '/portal/hesap': typeof PortalHesapRoute
+  '/portal/mesajlar': typeof PortalMesajlarRoute
+  '/portal/sinastri': typeof PortalSinastriRoute
+  '/portal/': typeof PortalIndexRoute
   '/_authenticated/astrolog/horary': typeof AuthenticatedAstrologHoraryRoute
   '/_authenticated/astrolog/kompozit': typeof AuthenticatedAstrologKompozitRoute
   '/_authenticated/astrolog/mesajlar': typeof AuthenticatedAstrologMesajlarRouteWithChildren
   '/_authenticated/astrolog/pdf': typeof AuthenticatedAstrologPdfRoute
-  '/_authenticated/portal/hesap': typeof AuthenticatedPortalHesapRoute
-  '/_authenticated/portal/mesajlar': typeof AuthenticatedPortalMesajlarRoute
-  '/_authenticated/portal/sinastri': typeof AuthenticatedPortalSinastriRoute
   '/_authenticated/astrolog/': typeof AuthenticatedAstrologIndexRoute
-  '/_authenticated/portal/': typeof AuthenticatedPortalIndexRoute
   '/_authenticated/astrolog/mesajlar/$userId': typeof AuthenticatedAstrologMesajlarUserIdRoute
   '/_authenticated/astrolog/mesajlar/': typeof AuthenticatedAstrologMesajlarIndexRoute
 }
@@ -285,25 +280,25 @@ export interface FileRouteTypes {
     | '/dogum-haritasi'
     | '/gizlilik'
     | '/gokyuzu'
+    | '/haritalarim'
     | '/horary'
     | '/kullanim-kosullari'
     | '/kvkk'
     | '/partner-bilgilendirme'
+    | '/portal'
     | '/raporlar'
     | '/ruh-esim'
     | '/yukselen'
     | '/astrolog'
-    | '/haritalarim'
-    | '/portal'
+    | '/portal/hesap'
+    | '/portal/mesajlar'
+    | '/portal/sinastri'
+    | '/portal/'
     | '/astrolog/horary'
     | '/astrolog/kompozit'
     | '/astrolog/mesajlar'
     | '/astrolog/pdf'
-    | '/portal/hesap'
-    | '/portal/mesajlar'
-    | '/portal/sinastri'
     | '/astrolog/'
-    | '/portal/'
     | '/astrolog/mesajlar/$userId'
     | '/astrolog/mesajlar/'
   fileRoutesByTo: FileRoutesByTo
@@ -314,6 +309,7 @@ export interface FileRouteTypes {
     | '/dogum-haritasi'
     | '/gizlilik'
     | '/gokyuzu'
+    | '/haritalarim'
     | '/horary'
     | '/kullanim-kosullari'
     | '/kvkk'
@@ -321,15 +317,14 @@ export interface FileRouteTypes {
     | '/raporlar'
     | '/ruh-esim'
     | '/yukselen'
-    | '/haritalarim'
-    | '/astrolog/horary'
-    | '/astrolog/kompozit'
-    | '/astrolog/pdf'
     | '/portal/hesap'
     | '/portal/mesajlar'
     | '/portal/sinastri'
-    | '/astrolog'
     | '/portal'
+    | '/astrolog/horary'
+    | '/astrolog/kompozit'
+    | '/astrolog/pdf'
+    | '/astrolog'
     | '/astrolog/mesajlar/$userId'
     | '/astrolog/mesajlar'
   id:
@@ -341,25 +336,25 @@ export interface FileRouteTypes {
     | '/dogum-haritasi'
     | '/gizlilik'
     | '/gokyuzu'
+    | '/haritalarim'
     | '/horary'
     | '/kullanim-kosullari'
     | '/kvkk'
     | '/partner-bilgilendirme'
+    | '/portal'
     | '/raporlar'
     | '/ruh-esim'
     | '/yukselen'
     | '/_authenticated/astrolog'
-    | '/_authenticated/haritalarim'
-    | '/_authenticated/portal'
+    | '/portal/hesap'
+    | '/portal/mesajlar'
+    | '/portal/sinastri'
+    | '/portal/'
     | '/_authenticated/astrolog/horary'
     | '/_authenticated/astrolog/kompozit'
     | '/_authenticated/astrolog/mesajlar'
     | '/_authenticated/astrolog/pdf'
-    | '/_authenticated/portal/hesap'
-    | '/_authenticated/portal/mesajlar'
-    | '/_authenticated/portal/sinastri'
     | '/_authenticated/astrolog/'
-    | '/_authenticated/portal/'
     | '/_authenticated/astrolog/mesajlar/$userId'
     | '/_authenticated/astrolog/mesajlar/'
   fileRoutesById: FileRoutesById
@@ -372,10 +367,12 @@ export interface RootRouteChildren {
   DogumHaritasiRoute: typeof DogumHaritasiRoute
   GizlilikRoute: typeof GizlilikRoute
   GokyuzuRoute: typeof GokyuzuRoute
+  HaritalarimRoute: typeof HaritalarimRoute
   HoraryRoute: typeof HoraryRoute
   KullanimKosullariRoute: typeof KullanimKosullariRoute
   KvkkRoute: typeof KvkkRoute
   PartnerBilgilendirmeRoute: typeof PartnerBilgilendirmeRoute
+  PortalRoute: typeof PortalRouteWithChildren
   RaporlarRoute: typeof RaporlarRoute
   RuhEsimRoute: typeof RuhEsimRoute
   YukselenRoute: typeof YukselenRoute
@@ -432,6 +429,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GokyuzuRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/haritalarim': {
+      id: '/haritalarim'
+      path: '/haritalarim'
+      fullPath: '/haritalarim'
+      preLoaderRoute: typeof HaritalarimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/horary': {
       id: '/horary'
       path: '/horary'
@@ -458,6 +462,13 @@ declare module '@tanstack/react-router' {
       path: '/partner-bilgilendirme'
       fullPath: '/partner-bilgilendirme'
       preLoaderRoute: typeof PartnerBilgilendirmeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portal': {
+      id: '/portal'
+      path: '/portal'
+      fullPath: '/portal'
+      preLoaderRoute: typeof PortalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/raporlar': {
@@ -488,19 +499,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAstrologRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/haritalarim': {
-      id: '/_authenticated/haritalarim'
-      path: '/haritalarim'
-      fullPath: '/haritalarim'
-      preLoaderRoute: typeof AuthenticatedHaritalarimRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/portal/': {
+      id: '/portal/'
+      path: '/'
+      fullPath: '/portal/'
+      preLoaderRoute: typeof PortalIndexRouteImport
+      parentRoute: typeof PortalRoute
     }
-    '/_authenticated/portal': {
-      id: '/_authenticated/portal'
-      path: '/portal'
-      fullPath: '/portal'
-      preLoaderRoute: typeof AuthenticatedPortalRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/portal/hesap': {
+      id: '/portal/hesap'
+      path: '/hesap'
+      fullPath: '/portal/hesap'
+      preLoaderRoute: typeof PortalHesapRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/mesajlar': {
+      id: '/portal/mesajlar'
+      path: '/mesajlar'
+      fullPath: '/portal/mesajlar'
+      preLoaderRoute: typeof PortalMesajlarRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/sinastri': {
+      id: '/portal/sinastri'
+      path: '/sinastri'
+      fullPath: '/portal/sinastri'
+      preLoaderRoute: typeof PortalSinastriRouteImport
+      parentRoute: typeof PortalRoute
     }
     '/_authenticated/astrolog/': {
       id: '/_authenticated/astrolog/'
@@ -536,34 +561,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/astrolog/pdf'
       preLoaderRoute: typeof AuthenticatedAstrologPdfRouteImport
       parentRoute: typeof AuthenticatedAstrologRoute
-    }
-    '/_authenticated/portal/': {
-      id: '/_authenticated/portal/'
-      path: '/'
-      fullPath: '/portal/'
-      preLoaderRoute: typeof AuthenticatedPortalIndexRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/hesap': {
-      id: '/_authenticated/portal/hesap'
-      path: '/hesap'
-      fullPath: '/portal/hesap'
-      preLoaderRoute: typeof AuthenticatedPortalHesapRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/mesajlar': {
-      id: '/_authenticated/portal/mesajlar'
-      path: '/mesajlar'
-      fullPath: '/portal/mesajlar'
-      preLoaderRoute: typeof AuthenticatedPortalMesajlarRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
-    }
-    '/_authenticated/portal/sinastri': {
-      id: '/_authenticated/portal/sinastri'
-      path: '/sinastri'
-      fullPath: '/portal/sinastri'
-      preLoaderRoute: typeof AuthenticatedPortalSinastriRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
     }
     '/_authenticated/astrolog/mesajlar/': {
       id: '/_authenticated/astrolog/mesajlar/'
@@ -622,37 +619,33 @@ const AuthenticatedAstrologRouteWithChildren =
     AuthenticatedAstrologRouteChildren,
   )
 
-interface AuthenticatedPortalRouteChildren {
-  AuthenticatedPortalHesapRoute: typeof AuthenticatedPortalHesapRoute
-  AuthenticatedPortalMesajlarRoute: typeof AuthenticatedPortalMesajlarRoute
-  AuthenticatedPortalSinastriRoute: typeof AuthenticatedPortalSinastriRoute
-  AuthenticatedPortalIndexRoute: typeof AuthenticatedPortalIndexRoute
-}
-
-const AuthenticatedPortalRouteChildren: AuthenticatedPortalRouteChildren = {
-  AuthenticatedPortalHesapRoute: AuthenticatedPortalHesapRoute,
-  AuthenticatedPortalMesajlarRoute: AuthenticatedPortalMesajlarRoute,
-  AuthenticatedPortalSinastriRoute: AuthenticatedPortalSinastriRoute,
-  AuthenticatedPortalIndexRoute: AuthenticatedPortalIndexRoute,
-}
-
-const AuthenticatedPortalRouteWithChildren =
-  AuthenticatedPortalRoute._addFileChildren(AuthenticatedPortalRouteChildren)
-
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAstrologRoute: typeof AuthenticatedAstrologRouteWithChildren
-  AuthenticatedHaritalarimRoute: typeof AuthenticatedHaritalarimRoute
-  AuthenticatedPortalRoute: typeof AuthenticatedPortalRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAstrologRoute: AuthenticatedAstrologRouteWithChildren,
-  AuthenticatedHaritalarimRoute: AuthenticatedHaritalarimRoute,
-  AuthenticatedPortalRoute: AuthenticatedPortalRouteWithChildren,
 }
 
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+interface PortalRouteChildren {
+  PortalHesapRoute: typeof PortalHesapRoute
+  PortalMesajlarRoute: typeof PortalMesajlarRoute
+  PortalSinastriRoute: typeof PortalSinastriRoute
+  PortalIndexRoute: typeof PortalIndexRoute
+}
+
+const PortalRouteChildren: PortalRouteChildren = {
+  PortalHesapRoute: PortalHesapRoute,
+  PortalMesajlarRoute: PortalMesajlarRoute,
+  PortalSinastriRoute: PortalSinastriRoute,
+  PortalIndexRoute: PortalIndexRoute,
+}
+
+const PortalRouteWithChildren =
+  PortalRoute._addFileChildren(PortalRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -662,10 +655,12 @@ const rootRouteChildren: RootRouteChildren = {
   DogumHaritasiRoute: DogumHaritasiRoute,
   GizlilikRoute: GizlilikRoute,
   GokyuzuRoute: GokyuzuRoute,
+  HaritalarimRoute: HaritalarimRoute,
   HoraryRoute: HoraryRoute,
   KullanimKosullariRoute: KullanimKosullariRoute,
   KvkkRoute: KvkkRoute,
   PartnerBilgilendirmeRoute: PartnerBilgilendirmeRoute,
+  PortalRoute: PortalRouteWithChildren,
   RaporlarRoute: RaporlarRoute,
   RuhEsimRoute: RuhEsimRoute,
   YukselenRoute: YukselenRoute,

@@ -167,7 +167,7 @@ function Header() {
           </span>
         </Link>
         <nav aria-label="Ana menü" className="hidden items-center gap-2 text-sm lg:flex">
-          {NAV.filter(n => user || n.to === "/" || n.to === "/portal").map((n) => (
+          {NAV.map((n) => (
             <Link
               key={n.to}
               to={n.to}
