@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Keep mobile navigation in the shared root layout with safe-area spacing so every page remains reachable without hiding its content.
+- Use stable label keys for mobile navigation items because the chart and signed-in account shortcuts may share a destination.
 - Validate analysis code names in a shared browser-safe module and persist the selected code with report requests; code names are styles, not claims of human review.
 - Referral credit is granted server-side only for email-confirmed accounts under 7 days old; referral tables are service-role only so users cannot inflate counts.
 - Define the site-wide look only through semantic tokens in src/styles.css; pages never hard-code colors, so public pages and tools change theme together.

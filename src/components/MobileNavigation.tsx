@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
-import { Heart, Home, UserRound } from "lucide-react";
+import { Heart, Home, Orbit, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 
 export function MobileNavigation() {
   const { user } = useAuth();
   const items = [
-    { to: "/", label: "AstroŞifre", icon: Home },
+    { to: "/", label: "Ana Sayfa", icon: Home },
+    { to: "/portal", label: "Benim Haritam", icon: Orbit },
     { to: "/portal/sinastri", label: "Bizden Ne Olur?", icon: Heart },
     { to: user ? "/portal" : "/auth", label: user ? "AstroŞifre Kulübü" : "Giriş", icon: UserRound },
   ] as const;
@@ -18,7 +19,7 @@ export function MobileNavigation() {
       <div className="mx-auto flex max-w-lg justify-around gap-1 px-2 pt-2">
         {items.map(({ to, label, icon: Icon }) => (
           <Button
-            key={to}
+            key={label}
             asChild
             variant="ghost"
             className="h-14 min-w-0 flex-1 flex-col gap-1 px-0 text-muted-foreground"
