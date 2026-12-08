@@ -18,7 +18,7 @@ export const Route = createFileRoute("/portal")({
 });
 
 const links = [
-  { to: "/portal", name: "Günlük Harita", icon: Sun },
+  { to: "/portal", name: "Benim Haritam", icon: Sun },
   { to: "/portal/sinastri", name: "Bizden Ne Olur?", icon: Heart },
   { to: "/portal/mesajlar", name: "Danışma Hattı", icon: MessageCircle },
   { to: "/portal/hesap", name: "Hesap ve veri talepleri", icon: UserRound },

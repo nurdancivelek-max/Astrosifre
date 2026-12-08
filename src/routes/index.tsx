@@ -15,7 +15,7 @@ export const Route = createFileRoute("/")({
 });
 
 const CLIENT_TOOLS = [
-  { to: "/portal", title: "Doğum Haritam & Günlük Transitler", text: "Doğum haritanız ve bugünün gezegenleri." },
+  { to: "/portal", title: "Benim Haritam", text: "Doğum haritanız ve bugünün gezegenleri." },
   { to: "/portal/sinastri", title: "Bizden Ne Olur?", text: "İki haritanın sinastri açıları ve ilişki özeti." },
 ] as const;
 

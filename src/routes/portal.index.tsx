@@ -15,7 +15,7 @@ import { signOf, formatDeg } from "@/lib/astro";
 import { useAuth } from "@/hooks/useAuth";
 
 export const Route = createFileRoute("/portal/")({
-  head: () => publicClubHead("Doğum Haritası ve Günlük Transitler", "Doğum haritanızın üzerinde bugünün gerçek gezegen konumlarını kayıt olmadan hesaplayın."),
+  head: () => publicClubHead("Benim Haritam", "Doğum haritanızın üzerinde bugünün gerçek gezegen konumlarını kayıt olmadan hesaplayın."),
   errorComponent: ClubError,
   notFoundComponent: ClubMissing,
   component: DailyAccess,
