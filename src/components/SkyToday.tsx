@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { ChartWheel } from "@/components/ChartWheel";
 import { PlaceSearch } from "@/components/PlaceSearch";
 import { computeChart, formatDeg, moonVoidOfCourse, PLANETS, signOf, type Chart } from "@/lib/astro";
@@ -8,7 +9,7 @@ import { ASPECT_TONE, aspectAdvice, aspectRemainingDays, aspectSentence, aspectS
 const ISTANBUL: Place = { name: "İstanbul", latitude: 41.0082, longitude: 28.9784, timezone: "Europe/Istanbul" };
 const nameOf = (k: string) => PLANETS.find((p) => p.key === k)!;
 
-export function SkyToday() {
+export function SkyToday({ compact = false }: { compact?: boolean }) {
   const [now, setNow] = useState<Date | null>(null);
   const [place, setPlace] = useState<Place>(ISTANBUL);
 
@@ -22,7 +23,7 @@ export function SkyToday() {
   const voc = useMemo(() => (now ? moonVoidOfCourse(now) : null), [now]);
 
   if (!chart || !now || !voc) {
-    return <div className="flex h-[520px] items-center justify-center rounded-xl border border-border bg-card/50 text-muted-foreground">Gökyüzü hesaplanıyor…</div>;
+    return <div className={`flex ${compact ? "h-40" : "h-[520px]"} items-center justify-center rounded-xl border border-border bg-card/50 text-muted-foreground`}>Gökyüzü hesaplanıyor…</div>;
   }
 
   const sun = chart.planets.find((p) => p.key === "Sun")!;
@@ -35,8 +36,17 @@ export function SkyToday() {
   const tense = chart.aspects.filter((a) => ASPECT_TONE[a.type.name].kind === "zorlayıcı").length;
   const mood = harmonious > tense ? "akıcı ve destekleyici" : tense > harmonious ? "hareketli ve zorlayıcı" : "dengeli";
 
+  if (compact) return <section aria-label="Günün gökyüzü özeti" className="rounded-xl border border-border bg-card/40 p-5 sm:p-7">
+    <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 className="font-display text-2xl sm:text-3xl">Günün Gökyüzü</h2>
+      <p className="text-xs text-muted-foreground">{new Intl.DateTimeFormat("tr-TR", { timeZone: place.timezone, day: "numeric", month: "long", year: "numeric" }).format(now)}</p>
+    </div>
+    <p className="mt-3 text-base leading-7">Güneş {signOf(sun.lon).name}, Ay {signOf(moon.lon).name} burcunda; günün genel tonu {mood}.</p>
+    <Link to="/gokyuzu" className="mt-4 inline-flex items-center gap-2 rounded-md border border-primary/40 px-4 py-2 text-sm text-primary hover:bg-secondary">Detayları gör <span aria-hidden="true">↗</span></Link>
+  </section>;
+
   return (
-    <section className="py-16 sm:py-24">
+    <section className="py-8 sm:py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs uppercase tracking-[0.35em] text-primary">Bugünün Gökyüzü</p>

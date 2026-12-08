@@ -228,8 +228,8 @@ function RootComponent() {
         <main>
           <Outlet />
         </main>
-        <footer className="mt-24 px-5 pb-8 text-center text-xs text-muted-foreground">
-          <div className="hairline-gold mx-auto mb-8 max-w-3xl" />
+        <footer className="mt-6 px-5 pb-6 text-center text-xs text-muted-foreground">
+          <div className="hairline-gold mx-auto mb-4 max-w-3xl" />
           <nav aria-label="Yasal bilgiler" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
             <span>© {new Date().getFullYear()} AstroŞifre</span>
             <Link to="/gizlilik" className="py-2 hover:text-foreground">Gizlilik</Link>

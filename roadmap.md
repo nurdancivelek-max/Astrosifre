@@ -18,3 +18,6 @@
 
 - [x] Masa ana sayfa tarihli trafik özeti: yönetici erişimi, ülke dağılımı ve güncel analiz bağlantısı; 124 test, masaüstü/375px kontrolü
 - [ ] Şehir ve otomatik masa güncellemesi — mevcut Lovable ölçümü şehir alanı ve uygulama içi sorgulama bağlantısı sağlamıyor
+
+- [x] Compact homepage directory and separate daily-sky detail page; keep engines and private access unchanged
+- [x] Desktop/mobile navigation and calculation display checks for the new homepage

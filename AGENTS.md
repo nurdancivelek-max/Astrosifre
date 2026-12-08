@@ -48,3 +48,5 @@
 - Build client-facing report text in src/lib/client-report.ts: aspect names stay, calculation jargon and position tables stay on the desk screen only.
 
 - Keep homepage traffic reports admin-authorized server-side; label captured reports with their period and never imply live counts, unique people, or unsupported city data.
+
+- Keep the homepage a compact tool directory with the shared daily-sky summary; full sky details belong at /gokyuzu, and private tools retain their existing gates. This separates navigation from computation without duplicating engines.
