@@ -62,9 +62,11 @@ export const getAstrolog = createServerFn({ method: "GET" }).middleware([require
   return { allowed: true as const, viewerId: context.userId, profiles: p.data ?? [], memberships: m.data ?? [], messages };
 });
 export const decideVip = createServerFn({method:"POST"}).middleware([requireSupabaseAuth]).inputValidator((d) => z.object({ userId:z.string().uuid(), plan:vipDecisionSchema }).parse(d)).handler(async ({data,context}) => {
+  const { requireClubAccess } = await import('./club-access.server');
+  await requireClubAccess(context.supabase, context.userId, 'admin');
   if(data.plan === "gift" && data.userId === context.userId) throw new Error("Yönetici erişimi danışan üyeliğinden ayrıdır.");
   const r = data.plan === "decline" ? await context.supabase.rpc("decline_vip",{_user_id:data.userId}) : await context.supabase.rpc("approve_vip",{_user_id:data.userId,_plan:data.plan});
-  if (r.error) throw new Error("Onay verilemedi. Yönetici yetkisi ve doğrulanmış danışan e-postası gerekir."); return {ok:true};
+  if (r.error) throw new Error(data.plan === 'decline' ? 'Danışan erişimi kapatılamadı.' : 'Danışan onaylanamadı; kayıt bulunamadı veya yönetici hesabına danışan erişimi isteniyor.'); return {ok:true};
 });
 
 export const getClubThread = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).inputValidator(d=>z.object({userId:z.string().uuid()}).parse(d)).handler(async({data,context})=>{

@@ -174,6 +174,28 @@ export type Database = {
           },
         ]
       }
+      managed_clients: {
+        Row: {
+          created_at: string
+          created_by: string
+          email: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          email: string
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          email?: string
+          id?: string
+        }
+        Relationships: []
+      }
       partner_charts: {
         Row: {
           authorization_at: string | null

@@ -25,14 +25,14 @@
 - Use unique IDs for every birth-form instance and invalidate selected place coordinates when its text changes; labels and calculations must target the same person/place.
 - Mark composite windows active beyond the selected date range; clipped dates must not appear to be the true beginning or ending.
 
-- Passwordless email-link applications create pending memberships; keep paid activation rejected in decision validation and approve_vip; consulting gifts remain admin-only so direct calls cannot bypass owner-controlled access.
+- Email/password applications create pending memberships without mandatory activation links; keep paid activation rejected and gifts admin-only.
 - Keep legal pages in public routes with a shared LegalPage layout; retain draft notices until controller identity, retention and transfer terms are verified. Describe actual providers and analytics settings rather than promising no third-party sharing.
 
 - Public pages may expose personal astrology calculators; visitor birth data stays browser-local and unsaved, while stored charts, account details and messages remain owner-only.
 
 - Preserve the client platform with its original table grants and row-level access; reverse temporary access suspensions through forward migrations, never by deleting legacy client rows.
 
-- Email-link signup uses the standard confirmed-email flow; create_club_profile always creates a pending membership regardless of user metadata. Only administrator approve_vip may grant saved client access; Google remains disabled.
+- Signup creates pending memberships regardless of metadata; administrator approval does not depend on email confirmation. Google remains disabled.
 - Keep any WhatsApp contact construction browser-safe; never claim automatic provider delivery.
 - Retire invitation-code and shared-referral entry points without deleting historical rows; friends apply directly and administrators approve access.
 - Strip partner names before persistence and require separate notice/authority declarations with version/timestamp; these declarations never substitute for the partner’s legal consent.
@@ -53,3 +53,5 @@
 - Keep the homepage a compact tool directory with the shared daily-sky summary; full sky details belong at /gokyuzu. Public tools use browser-local calculations, and only the administrator workspace retains its route gate.
 
 - Keep administrator tools out of the public homepage directory and messaging links only in the entitled member portal navigation; visibility must not replace server authorization.
+
+- Store nonmember email contacts separately in admin-only managed_clients; never create credentials or attach private records to accounts automatically by email.

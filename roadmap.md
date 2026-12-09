@@ -29,4 +29,7 @@
 - [x] Özel masa araçları vitrinden kaldırıldı; Danışma Hattı yalnız onaylı danışanın kendi menüsünde; 375px/1280px ziyaretçi gezinmesi ve hata kontrolü geçti.
 
 - [x] Harita aracının adı ana sayfa, araç sayfası ve alt menüde “Benim Haritam”
-- [ ] Giriş / şifre sorunu: giriş ekranını ve e-posta bağlantısını baştan sona dene, nedeni bul ve düzelt
+- [ ] E-posta/şifre ile kayıt ve giriş; zorunlu bağlantıyı kaldır
+- [ ] Yönetici onayından e-posta doğrulama engelini kaldır; yetki denetimini koru
+- [ ] Yöneticiye üye olmayan danışanı e-postayla kaydetme alanı ekle
+- [ ] Kayıt, giriş, onay ve yetkisiz erişimi test et; yayınlama
