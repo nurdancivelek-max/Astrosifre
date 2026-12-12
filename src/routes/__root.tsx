@@ -234,6 +234,7 @@ function RootComponent() {
             <Link to="/gizlilik" className="py-2 hover:text-foreground">Gizlilik</Link>
             <Link to="/kullanim-kosullari" className="py-2 hover:text-foreground">Kullanım Koşulları</Link>
             <Link to="/kvkk" className="py-2 hover:text-foreground">KVKK</Link>
+            <a href="https://rektifikasyon.lovable.app" target="_blank" rel="noopener noreferrer" className="py-2 hover:text-foreground">Rektifikasyon</a>
             <Link to="/astrolog" className="py-2 hover:text-foreground">Yönetici Masası</Link>
             <a href="mailto:astrosifre@gmail.com" className="py-2 hover:text-foreground">İletişim</a>
           </nav>
