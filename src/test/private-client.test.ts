@@ -68,6 +68,9 @@ describe('private client boundaries',()=>{
   const db={rpc:vi.fn().mockResolvedValue({error:new Error('Administrator required')})};await expect(call(reviewPrivacyRequest,db,{id:userId,status:'reviewing',response:''})).rejects.toThrow();
  });
  it('prevents an administrator from giving themselves a client gift',async()=>{
-  const db=denied();await expect(call(decideVip,db,{userId,plan:'gift'})).rejects.toThrow();expect(db.rpc).not.toHaveBeenCalled();
+  const db={rpc:vi.fn().mockResolvedValue({data:true,error:null}),from:vi.fn()};
+  await expect(call(decideVip,db,{userId,plan:'gift'})).rejects.toThrow('Yönetici erişimi danışan üyeliğinden ayrıdır.');
+  expect(db.rpc).toHaveBeenCalledExactlyOnceWith('has_role',{_user_id:userId,_role:'admin'});
+  expect(db.from).not.toHaveBeenCalled();
  });
 });

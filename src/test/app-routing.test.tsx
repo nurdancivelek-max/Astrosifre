@@ -27,4 +27,14 @@ describe("App routing", () => {
     const matches = router.matchRoutes("/astrolog");
     expect(matches.some(match => match.routeId === "/_authenticated")).toBe(true);
   });
+
+  it("opens rectification information publicly without account guards or data loaders", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes("/rektifikasyon");
+    expect(matches.at(-1)?.routeId).toBe("/rektifikasyon");
+    expect(matches.some(match => match.routeId === "/_authenticated")).toBe(false);
+    const route = router.routesById["/rektifikasyon"];
+    expect(route.options.beforeLoad).toBeUndefined();
+    expect(route.options.loader).toBeUndefined();
+  });
 });

@@ -1,4 +1,7 @@
 # AstroŞifre — güncel işler
+- [x] Danışan Alanı altında rektifikasyon tanıtımı ve bağımsız /rektifikasyon bilgi sayfası ekle; mevcut işlevleri değiştirme
+- [x] Rektifikasyon bağlantısı, 375px/1280px görünümü ve üretim derlemesi geçti; mevcut işlevler değişmedi
+- [x] Son TypeScript kontrolü ve 141 test geçti; yayınlanmadı
 - [x] Şifre alanlarını kaldır; e-posta bağlantısıyla giriş/başvuru ve bekleyen üyelik
 - [x] Yönetici masası dışındaki sayfaları aç; kişisel kayıtları ve mesajları gizli tut
 - [x] Ziyaretçi doğum haritası ve sinastrisini tarayıcıda, kaydetmeden hesapla

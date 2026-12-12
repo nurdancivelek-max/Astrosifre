@@ -23,6 +23,7 @@ import { Route as KvkkRouteImport } from './routes/kvkk'
 import { Route as PartnerBilgilendirmeRouteImport } from './routes/partner-bilgilendirme'
 import { Route as PortalRouteImport } from './routes/portal'
 import { Route as RaporlarRouteImport } from './routes/raporlar'
+import { Route as RektifikasyonRouteImport } from './routes/rektifikasyon'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RuhEsimRouteImport } from './routes/ruh-esim'
 import { Route as YukselenRouteImport } from './routes/yukselen'
@@ -106,6 +107,11 @@ const PortalRoute = PortalRouteImport.update({
 const RaporlarRoute = RaporlarRouteImport.update({
   id: '/raporlar',
   path: '/raporlar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RektifikasyonRoute = RektifikasyonRouteImport.update({
+  id: '/rektifikasyon',
+  path: '/rektifikasyon',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -205,6 +211,7 @@ export interface FileRoutesByFullPath {
   '/partner-bilgilendirme': typeof PartnerBilgilendirmeRoute
   '/portal': typeof PortalRouteWithChildren
   '/raporlar': typeof RaporlarRoute
+  '/rektifikasyon': typeof RektifikasyonRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ruh-esim': typeof RuhEsimRoute
   '/yukselen': typeof YukselenRoute
@@ -234,6 +241,7 @@ export interface FileRoutesByTo {
   '/kvkk': typeof KvkkRoute
   '/partner-bilgilendirme': typeof PartnerBilgilendirmeRoute
   '/raporlar': typeof RaporlarRoute
+  '/rektifikasyon': typeof RektifikasyonRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ruh-esim': typeof RuhEsimRoute
   '/yukselen': typeof YukselenRoute
@@ -264,6 +272,7 @@ export interface FileRoutesById {
   '/partner-bilgilendirme': typeof PartnerBilgilendirmeRoute
   '/portal': typeof PortalRouteWithChildren
   '/raporlar': typeof RaporlarRoute
+  '/rektifikasyon': typeof RektifikasyonRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ruh-esim': typeof RuhEsimRoute
   '/yukselen': typeof YukselenRoute
@@ -296,6 +305,7 @@ export interface FileRouteTypes {
     | '/partner-bilgilendirme'
     | '/portal'
     | '/raporlar'
+    | '/rektifikasyon'
     | '/reset-password'
     | '/ruh-esim'
     | '/yukselen'
@@ -325,6 +335,7 @@ export interface FileRouteTypes {
     | '/kvkk'
     | '/partner-bilgilendirme'
     | '/raporlar'
+    | '/rektifikasyon'
     | '/reset-password'
     | '/ruh-esim'
     | '/yukselen'
@@ -354,6 +365,7 @@ export interface FileRouteTypes {
     | '/partner-bilgilendirme'
     | '/portal'
     | '/raporlar'
+    | '/rektifikasyon'
     | '/reset-password'
     | '/ruh-esim'
     | '/yukselen'
@@ -386,6 +398,7 @@ export interface RootRouteChildren {
   PartnerBilgilendirmeRoute: typeof PartnerBilgilendirmeRoute
   PortalRoute: typeof PortalRouteWithChildren
   RaporlarRoute: typeof RaporlarRoute
+  RektifikasyonRoute: typeof RektifikasyonRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RuhEsimRoute: typeof RuhEsimRoute
   YukselenRoute: typeof YukselenRoute
@@ -489,6 +502,13 @@ declare module '@tanstack/react-router' {
       path: '/raporlar'
       fullPath: '/raporlar'
       preLoaderRoute: typeof RaporlarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rektifikasyon': {
+      id: '/rektifikasyon'
+      path: '/rektifikasyon'
+      fullPath: '/rektifikasyon'
+      preLoaderRoute: typeof RektifikasyonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -682,6 +702,7 @@ const rootRouteChildren: RootRouteChildren = {
   PartnerBilgilendirmeRoute: PartnerBilgilendirmeRoute,
   PortalRoute: PortalRouteWithChildren,
   RaporlarRoute: RaporlarRoute,
+  RektifikasyonRoute: RektifikasyonRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RuhEsimRoute: RuhEsimRoute,
   YukselenRoute: YukselenRoute,

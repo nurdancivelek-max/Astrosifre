@@ -55,3 +55,4 @@
 - Keep administrator tools out of the public homepage directory and messaging links only in the entitled member portal navigation; visibility must not replace server authorization.
 
 - Store nonmember email contacts separately in admin-only managed_clients; never create credentials or attach private records to accounts automatically by email.
+- Keep /rektifikasyon as a standalone public information route without loaders or forms, so a future external-project redirect cannot affect account or calculation flows.
